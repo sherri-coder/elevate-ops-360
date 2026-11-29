@@ -12,7 +12,7 @@ Candidate = the commit that contains this file (see Notion handoff for the SHA).
 | Link | Destination | Verified |
 |---|---|---|
 | Book a Demo (nav, hero, Nexus, footer) | #consult on same page | works |
-| Book a Business Systems Assessment | calendly.com/sherri-elevateops360/discovery-call (updated 2026-11-29 per Sherri) | HTTP 200. Event is the onboarding event, wording mismatch, needs Sherri |
+| Book a Business Systems Assessment | calendly.com/sherri-elevateops360/discovery-call (updated 2026-11-29 per Sherri) | HTTP 200. Now the Discovery Call event. Button wording ("Book a Business Systems Assessment") still to be confirmed against the event name |
 | Email | mailto:hello@elevateops360.com | address already live on production |
 | Marblism | www.marblism.com/agencies?type=agency | HTTP 200 |
 | Nexus | ../nexus/ | 200 locally; existing page unchanged |
