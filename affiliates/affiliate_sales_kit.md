@@ -8,7 +8,7 @@ Brand: **Nexus · Elevate Ops 360**. Positioning: **The AI operating layer for r
 
 Core copy: “Your AI already knows how to think. Nexus connects it to your business.” Support it with a concrete demonstration of connected CRM, email, calendar or cloud-file workflows. Personal onboarding is part of the live site's offer. Confirm exact supported connections and Pro entitlements before each demo. Property intelligence and advanced marketing examples on the site may require higher plans and separate services; do not portray them as included with Pro.
 
-Website: https://nexus.elevateops360.com/ . Personal onboarding/demo: https://calendly.com/sherriparsonsrealestate/nexus-onboarding-session . These ordinary links do not establish affiliate attribution. Use only the approved tracked link for commission-bearing referrals after tracking is configured. No guessed referral parameters or raw Stripe links in affiliate materials.
+Website: https://nexus.elevateops360.com/ . Personal onboarding/demo: https://calendly.com/sherri-elevateops360/discovery-call . These ordinary links do not establish affiliate attribution. Use only the approved tracked link for commission-bearing referrals after tracking is configured. No guessed referral parameters or raw Stripe links in affiliate materials.
 
 Use only documented and approved product claims. Say “supported connections” and “compatible AI”; do not promise earnings, ROI or closed deals.
 
