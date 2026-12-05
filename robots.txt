@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /redesign/
+Disallow: /onboard.html
+
+Sitemap: https://www.elevateops360.com/sitemap.xml

@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "label": "Live demonstration",
+  "title": "Marblism for real estate",
+  "date": "2026-12-17",
+  "showUntil": "2026-12-17",
+  "timeText": "1:00 PM ET",
+  "cta": {
+    "text": "Learn more about the event",
+    "href": "https://www.marblism.com/ai-employees-for-real-estate-agents"
+  }
+}
