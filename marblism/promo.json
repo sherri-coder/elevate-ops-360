@@ -5,5 +5,8 @@
   "date": "2026-12-17",
   "showUntil": "2026-12-17",
   "timeText": "",
-  "cta": { "text": "Book an AI Workforce Consultation", "href": "https://calendly.com/sherri-elevateops360/discovery-call" }
+  "cta": {
+    "text": "Learn more about the event",
+    "href": "https://www.marblism.com/ai-employees-for-real-estate-agents"
+  }
 }
