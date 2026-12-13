@@ -137,7 +137,7 @@
     <p class="lead">Imagine being able to ask your business a question and actually get an answer backed by your business data.</p>
     <p>Join an Elevate Live session to see business solutions powered by Nexus at work.</p>
     <p>Our demonstrations use sample real estate business data to show how Nexus-powered solutions can retrieve information, analyze business performance, identify opportunities and support everyday operations. While the demonstration showcases a real estate use case, our solutions can be customized to support businesses across multiple industries.</p>
-    <p>No technical experience required. Choose a date below and reserve your seat.</p>
+    <p>No technical experience required. New demo dates are announced here as they are scheduled.</p>
     <h3 class="lv-prompts-h">What we explore in a live demo</h3>
     <p class="fine">Sample questions, organized by business objective. Demonstrations use sample data, and results in your business depend on your connected systems, permissions and implementation.</p>
     <div class="pairs lv-prompts">
@@ -156,49 +156,7 @@
 <section class="sec" id="upcoming" aria-labelledby="up-h">
   <div class="wrap">
     <div class="sec-head"><h2 id="up-h">Upcoming live <span>demos</span></h2></div>
-    <article class="demo">
-      <div class="demo-date" aria-hidden="true"><b>DEC</b><span>18</span></div>
-      <div class="demo-body">
-        <h3>Elevate Live: Business Solutions Powered by Nexus</h3>
-        <p class="when">Friday, December 18, 2026 &middot; 7:00 PM Eastern &middot; Live on Microsoft Teams</p>
-        <p>A live walkthrough of business solutions powered by Nexus: how they connect your AI assistant to your CRM, what you can ask, and how a person stays in control of every next step. Features vary by CRM and account permissions.</p>
-      </div>
-      <a class="btn btn-gold" href="#signup" data-demo="2026-12-18" data-label="Friday, December 18, 2026" data-time="7:00 PM Eastern">Sign up</a>
-    </article>
     <p class="fine">More demo dates will be added here as they are scheduled.</p>
-  </div>
-</section>
-
-<section class="sec" id="signup" aria-labelledby="su-h">
-  <div class="wrap su-grid">
-    <div>
-      <h2 id="su-h">Reserve your <span>seat</span></h2>
-      <p>Complete the form and you will receive the Microsoft Teams joining information when you sign up. No technical experience is required.</p>
-      <h3>What you will see</h3>
-      <ul class="ticks">
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div>Business questions answered from connected, sample business data</div></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div>Custom dashboards, reporting and workflows built around a business</div></li>
-        <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><div>How setup works with the tools you already use</div></li>
-      </ul>
-    </div>
-    <form id="registration" class="su-form" action="https://formspree.io/f/myekrdro" method="POST">
-      <input type="hidden" name="event_name" value="Nexus Live Demo">
-      <input type="hidden" name="event_date" value="2026-12-18">
-      <input type="hidden" name="event_time" value="7:00 PM Eastern">
-      <p class="fine" id="chosen-demo" aria-live="polite">Registering for: Friday, December 18, 2026 &middot; 7:00 PM Eastern</p>
-      <input type="hidden" name="lead_source" value="Nexus Demo Registration">
-      <label for="first">First name *</label><input id="first" name="first_name" autocomplete="given-name" required>
-      <label for="last">Last name *</label><input id="last" name="last_name" autocomplete="family-name" required>
-      <label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" required>
-      <label for="phone">Cell phone *</label><input id="phone" name="phone" type="tel" autocomplete="tel" required>
-      <label for="company">Business / brokerage (optional)</label><input id="company" name="brokerage">
-      <label for="crm">Which CRM do you use? (optional)</label>
-      <select id="crm" name="crm"><option value="">Select your CRM</option><option>Follow Up Boss</option><option>BoldTrail / kvCORE</option><option>Lofty</option><option>GoHighLevel</option><option>Other</option><option>None yet</option></select>
-      <label for="challenge">What would you like to see? (optional)</label><textarea id="challenge" name="biggest_challenge" rows="3"></textarea>
-      <button class="btn btn-gold" type="submit">Register now</button>
-      <p id="status" role="status" aria-live="polite"></p>
-      <p class="fine">We use your information to manage your registration and send event-related communications. Providing your number does not opt you in to promotional text messages. Registration processing by Formspree.</p>
-    </form>
   </div>
 </section>
 
@@ -240,11 +198,6 @@
 <footer class="foot"><div class="wrap"><div class="foot-grid"><div><a class="brand" href="/"><img src="/assets/mark-official-108.png" alt="" width="54" height="52"><span class="brand-text">Elevate <span>Ops 360</span></span></a><p style="margin-top:14px;max-width:34ch">Business Problems. Smarter Solutions. Real Results.</p></div><div><h3>Explore</h3><ul><li><a href="/solutions/">Solutions</a></li><li><a href="/solutions/real-estate/">Real Estate</a></li><li><a href="/solutions/business/">Business</a></li><li><a href="/solutions/legal/">Legal</a></li><li><a href="/nexus/">Nexus</a></li><li><a href="/marblism/">AI Employees</a></li><li><a href="/academy/">Training</a></li></ul></div><div><h3>Get started</h3><ul><li><a href="https://calendly.com/sherri-elevateops360/discovery-call">Book a Strategy Call</a></li><li><a href="/live/">Live events</a></li><li><a href="mailto:hello@elevateops360.com">hello@elevateops360.com</a></li></ul></div></div><div class="legal"><span>&copy; 2026 Elevate Ops 360.</span><span><a href="/privacy.html">Privacy Policy</a> &middot; <a href="mailto:hello@elevateops360.com">hello@elevateops360.com</a></span></div></div></footer>
 <script>
 (function(){
-var f=document.getElementById('registration');
-f.addEventListener('submit',async function(e){e.preventDefault();var b=f.querySelector('button'),s=document.getElementById('status');b.disabled=true;s.style.color='';s.textContent='Submitting your registration...';
-try{var r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}});if(!r.ok)throw Error('failed');f.reset();s.style.color='#1f6b3a';s.textContent='Thank you! Your registration has been received.';}
-catch(err){s.style.color='#a33131';s.textContent='Registration could not be submitted. Please try again.';}finally{b.disabled=false;}});
-document.querySelectorAll('[data-demo]').forEach(function(a){a.addEventListener('click',function(){f.event_date.value=a.dataset.demo;f.event_time.value=a.dataset.time;document.getElementById('chosen-demo').textContent='Registering for: '+a.dataset.label+' \u00b7 '+a.dataset.time;});});
 var b=document.querySelector('.menu-btn'),n=document.getElementById('primary-nav');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 })();
 </script></body></html>
