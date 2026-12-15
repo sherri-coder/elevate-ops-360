@@ -1,64 +1,136 @@
 {
- "_help": "Edit via /academy/admin/ or directly. Event date format YYYY-MM-DD. Video url = any YouTube link.",
- "events": [
-  {
-   "title": "Train Your Marblism Company Brain (5-day live series)",
-   "date": "2026-10-26",
-   "end": "2026-10-30",
-   "time": "4 PM Eastern",
-   "url": "/trainyourbrain/"
-  },
-  {
-   "title": "CRM Masterclass",
-   "date": "2026-11-17",
-   "time": "",
-   "url": "/live/"
-  },
-  {
-   "title": "Nexus Live Demo",
-   "date": "2026-11-23",
-   "time": "7:00 PM Eastern",
-   "url": "/live/"
-  },
-  {
-   "title": "Elevate Live: Business Solutions Powered by Nexus",
-   "date": "2026-12-03",
-   "time": "7:00 PM Eastern",
-   "url": "/live/"
-  },
-  {
-   "title": "Elevate Live: Business Solutions Powered by Nexus",
-   "date": "2026-12-11",
-   "time": "7:00 PM Eastern",
-   "url": "/live/"
-  },
-  {
-   "title": "Elevate Live: Business Solutions Powered by Nexus",
-   "date": "2026-12-18",
-   "time": "7:00 PM Eastern",
-   "url": "/live/"
-  }
- ],
- "videoSections": [
-  {
-   "id": "elevate-real-estate",
-   "title": "Elevate Real Estate",
-   "videos": []
-  },
-  {
-   "id": "elevate-business",
-   "title": "Elevate Business",
-   "videos": []
-  },
-  {
-   "id": "elevate-legal",
-   "title": "Elevate Legal",
-   "videos": []
-  },
-  {
-   "id": "marblism",
-   "title": "Marblism",
-   "videos": []
-  }
- ]
+  "_help": "Edit via /academy/admin/ or directly. Event date format YYYY-MM-DD. Video url = any YouTube link.",
+  "events": [
+    {
+      "title": "Train Your Marblism Company Brain (5-day live series)",
+      "date": "2026-10-26",
+      "end": "2026-10-30",
+      "time": "4 PM Eastern",
+      "url": "/trainyourbrain/"
+    },
+    {
+      "title": "CRM Masterclass",
+      "date": "2026-11-17",
+      "time": "",
+      "url": "/live/"
+    },
+    {
+      "title": "Nexus Live Demo",
+      "date": "2026-11-23",
+      "time": "7:00 PM Eastern",
+      "url": "/live/"
+    },
+    {
+      "title": "Elevate Live: Business Solutions Powered by Nexus",
+      "date": "2026-12-03",
+      "time": "7:00 PM Eastern",
+      "url": "/live/"
+    },
+    {
+      "title": "Elevate Live: Business Solutions Powered by Nexus",
+      "date": "2026-12-11",
+      "time": "7:00 PM Eastern",
+      "url": "/live/"
+    },
+    {
+      "title": "Elevate Live: Business Solutions Powered by Nexus",
+      "date": "2026-12-18",
+      "time": "7:00 PM Eastern",
+      "url": "/live/"
+    },
+    {
+      "title": "Where Your Week Actually Goes",
+      "date": "2027-01-07",
+      "time": "7:30 PM Eastern",
+      "url": "/live/"
+    },
+    {
+      "title": "Your CRM Is Not Broken",
+      "date": "2027-01-14",
+      "time": "7:30 PM Eastern",
+      "url": "/live/"
+    },
+    {
+      "title": "What an AI Employee Actually Does",
+      "date": "2027-01-21",
+      "time": "7:30 PM Eastern",
+      "url": "/live/"
+    },
+    {
+      "title": "Your First Hire: Choosing the Right Role to Hand Off",
+      "date": "2027-01-28",
+      "time": "7:30 PM Eastern",
+      "url": "/live/"
+    },
+    {
+      "title": "Teaching AI Your Business: Building the Company Brain",
+      "date": "2027-02-04",
+      "time": "7:30 PM Eastern",
+      "url": "/live/"
+    },
+    {
+      "title": "The 10-Minute Morning: Inbox, Calendar, Follow-Up",
+      "date": "2027-02-11",
+      "time": "7:30 PM Eastern",
+      "url": "/live/"
+    },
+    {
+      "title": "Ask Your Business a Question: Live Nexus Demonstration",
+      "date": "2027-02-18",
+      "time": "7:30 PM Eastern",
+      "url": "/live/"
+    },
+    {
+      "title": "The Leads You Already Own",
+      "date": "2027-02-25",
+      "time": "7:30 PM Eastern",
+      "url": "/live/"
+    },
+    {
+      "title": "Dashboards That Answer One Real Question",
+      "date": "2027-03-04",
+      "time": "7:30 PM Eastern",
+      "url": "/live/"
+    },
+    {
+      "title": "Follow-Up That Does Not Slip",
+      "date": "2027-03-11",
+      "time": "7:30 PM Eastern",
+      "url": "/live/"
+    },
+    {
+      "title": "One Idea, Ten Posts: Marketing Without a Content Team",
+      "date": "2027-03-18",
+      "time": "7:30 PM Eastern",
+      "url": "/live/"
+    },
+    {
+      "title": "Your 90-Day Plan: What to Fix First",
+      "date": "2027-03-25",
+      "time": "7:30 PM Eastern",
+      "url": "/live/"
+    }
+  ],
+  "videoSections": [
+    {
+      "id": "elevate-real-estate",
+      "title": "Elevate Real Estate",
+      "videos": []
+    },
+    {
+      "id": "elevate-business",
+      "title": "Elevate Business",
+      "videos": []
+    },
+    {
+      "id": "elevate-legal",
+      "title": "Elevate Legal",
+      "videos": []
+    },
+    {
+      "id": "marblism",
+      "title": "Marblism",
+      "videos": []
+    }
+  ]
 }
