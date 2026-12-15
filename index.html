@@ -16,7 +16,29 @@
 <link rel="stylesheet" href="/solutions.css">
   <link rel="icon" type="image/png" href="assets/favicon-official-64.png">
 <style>
-.training-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:26px;padding:24px 30px;border:1px solid rgba(233,211,162,.68);border-radius:18px;background:linear-gradient(110deg,rgba(12,39,60,.96),rgba(8,70,79,.95));box-shadow:0 14px 34px rgba(0,0,0,.24),0 0 26px rgba(25,211,200,.13);color:#fff;text-decoration:none;transition:transform .18s ease,box-shadow .18s ease}.training-banner:hover{transform:translateY(-2px);box-shadow:0 18px 38px rgba(0,0,0,.29),0 0 34px rgba(25,211,200,.2)}.training-banner-copy{display:grid;gap:4px}.training-banner-kicker{color:#e6cf9f;font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.training-banner-copy strong{font-size:clamp(1.15rem,2vw,1.65rem);line-height:1.2}.training-banner-copy span:last-child{color:#d1e2e8}.training-banner-action{flex:none;display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:10px;background:#e6cf9f;color:#10243a;font-weight:800}.featured-live{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);align-items:center;gap:34px;margin:0 auto;padding:clamp(24px,4vw,42px);border:1px solid rgba(214,191,136,.72);border-radius:22px;background:radial-gradient(ellipse at 90% 10%,rgba(18,123,130,.2),transparent 48%),linear-gradient(125deg,#081c30,#0d3548);box-shadow:0 20px 55px rgba(3,16,30,.22);color:#f6f8fa}.featured-live-section{padding:66px 0;background:#f7f5ef}.featured-live-copy .event-kicker{color:#e6cf9f;font-size:.78rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.featured-live h2{margin:10px 0;color:#fff;font-size:clamp(1.75rem,3.5vw,2.65rem);line-height:1.08}.featured-live h2 em{color:#e6cf9f;font-style:normal}.featured-live-copy p{max-width:58ch;color:#d0e0e7;line-height:1.55}.event-meta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}.event-meta span{padding:8px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.06);font-size:.9rem;font-weight:650;color:#f3f6f7}.featured-live .event-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:10px;background:linear-gradient(135deg,#f1dba9,#c7a461);color:#13263a;font-weight:800;text-decoration:none;box-shadow:0 8px 20px rgba(211,174,103,.2)}.featured-live .event-cta:hover{filter:brightness(1.06)}.featured-live-visual{position:relative;min-height:280px;overflow:hidden;border-radius:16px;background:#071525}.featured-live-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% center}.featured-live-visual:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,19,34,.1),rgba(4,19,34,0) 40%,rgba(4,19,34,.16))}@media(max-width:760px){.training-banner{align-items:flex-start;flex-direction:column;padding:22px}.training-banner-action{width:100%;justify-content:center}.featured-live{grid-template-columns:1fr;gap:22px}.featured-live-visual{min-height:230px;order:-1}.featured-live-section{padding:44px 0}}
+.training-bar{display:block;color:#fff;text-decoration:none;background:linear-gradient(100deg,#0a2236,#08464f);border-top:1px solid rgba(233,211,162,.55);border-bottom:1px solid rgba(233,211,162,.55);box-shadow:0 0 30px rgba(25,211,200,.12)}
+.training-bar-in{display:flex;align-items:center;gap:28px;padding:18px 0}
+.training-bar-copy{display:grid;gap:3px;flex:none}
+.training-bar-kicker{color:#e6cf9f;font-size:.74rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+.training-bar-copy strong{font-size:clamp(1.1rem,1.8vw,1.45rem);line-height:1.2}
+.training-bar-text{flex:1;color:#d1e2e8}
+.training-bar-action{flex:none;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:10px;background:#e6cf9f;color:#10243a;font-weight:800}
+.training-bar:hover .training-bar-action{filter:brightness(1.06)}
+.training-bar:focus-visible{outline:3px solid #e6cf9f;outline-offset:-3px}
+.featured-live-band{margin:0 0 44px;padding:48px 0;background:radial-gradient(ellipse at 90% 10%,rgba(18,123,130,.28),transparent 50%),linear-gradient(125deg,#081c30,#0d3548);border-top:1px solid rgba(214,191,136,.6);border-bottom:1px solid rgba(214,191,136,.6)}
+.featured-live{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);align-items:center;gap:34px;color:#f6f8fa}
+.featured-live-copy .event-kicker{color:#e6cf9f;font-size:.78rem;font-weight:800;letter-spacing:.17em;text-transform:uppercase}
+.featured-live h2{margin:10px 0;color:#fff;font-size:clamp(1.75rem,3.5vw,2.65rem);line-height:1.08}
+.featured-live h2 em{color:#e6cf9f;font-style:normal}
+.featured-live-copy p{max-width:58ch;color:#d0e0e7;line-height:1.55}
+.event-meta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}
+.event-meta span{padding:8px 12px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(255,255,255,.06);font-size:.9rem;font-weight:650;color:#f3f6f7}
+.featured-live .event-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 20px;border-radius:10px;background:linear-gradient(135deg,#f1dba9,#c7a461);color:#13263a;font-weight:800;text-decoration:none;box-shadow:0 8px 20px rgba(211,174,103,.2)}
+.featured-live .event-cta:hover{filter:brightness(1.06)}
+.featured-live-visual{position:relative;min-height:280px;overflow:hidden;border-radius:16px;background:#071525}
+.featured-live-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:75% center}
+@media(max-width:900px){.training-bar-in{flex-wrap:wrap;gap:12px 20px}.training-bar-text{flex-basis:100%;order:3}}
+@media(max-width:760px){.training-bar-in{flex-direction:column;align-items:flex-start}.training-bar-action{width:100%;justify-content:center}.featured-live{grid-template-columns:1fr;gap:22px}.featured-live-visual{min-height:230px;order:-1}.featured-live-band{padding:36px 0}}
 </style>
 </head>
 <body>
@@ -113,26 +135,15 @@
       </div>
       <span class="mock-badge">Illustrative mockup · sample data</span>
     </div>
-    <a class="training-banner" href="https://www.elevateops360.com/live/" aria-label="Explore upcoming training and see live training dates">
-      <span class="training-banner-copy"><span class="training-banner-kicker">Live learning from Elevate Ops 360</span><strong>Explore Upcoming Training</strong><span>Practical sessions to help your business work smarter.</span></span>
-      <span class="training-banner-action">View training dates <span aria-hidden="true">→</span></span>
-    </a>
   </div>
 </section>
-<section class="featured-live-section" id="december-live-event" aria-labelledby="december-event-title">
-  <div class="wrap">
-    <article class="featured-live">
-      <div class="featured-live-copy">
-        <span class="event-kicker">Live Marblism Masterclass · Free · 60 minutes</span>
-        <h2 id="december-event-title">Sherri Parsons: <em>AI Employees for Real Estate Agents</em></h2>
-        <p>See real workflows for real estate agents: AI employees supporting lead follow-up, listing marketing and client communication, with a live Q&amp;A hosted by Sherri.</p>
-        <div class="event-meta"><span>Thursday, December 17</span><span>1:00 PM ET / 10:00 AM PT</span><span>Live online</span></div>
-        <a class="event-cta" href="https://www.marblism.com/ai-employees-for-real-estate-agents#register" target="_blank" rel="noopener">Save your free seat <span aria-hidden="true">→</span></a>
-      </div>
-      <div class="featured-live-visual"><img src="https://cdn.marblism.com/SL5zlmCkF4v.webp" alt="Sherri Parsons, host of the live Marblism masterclass" width="1920" height="1089" loading="lazy" decoding="async"></div>
-    </article>
-  </div>
-</section>
+<a class="training-bar" href="https://www.elevateops360.com/live/" aria-label="Explore upcoming training and see live training dates">
+  <span class="wrap training-bar-in">
+    <span class="training-bar-copy"><span class="training-bar-kicker">Live learning from Elevate Ops 360</span><strong>Explore Upcoming Training</strong></span>
+    <span class="training-bar-text">Practical sessions to help your business work smarter.</span>
+    <span class="training-bar-action">View training dates <span aria-hidden="true">→</span></span>
+  </span>
+</a>
 <section class="sec" id="solutions">
   <div class="wrap"><div class="sec-head"><span class="kicker">Solutions</span><h2>What is slowing you down?</h2><p>Start with the problem. Find a practical path forward.</p></div>
     <div class="sf-grid">
@@ -289,6 +300,22 @@
       <p class="lead"><b>Powered by Marblism. Elevated by Us.</b></p>
       <div class="cta-row" style="justify-content:center"><a class="btn btn-gold" href="/marblism/" data-track="home-meet-workforce">Meet Your AI Workforce</a><a class="btn btn-ghost" href="https://calendly.com/sherri-elevateops360/discovery-call" data-track="home-live-demo">Book a Live Demonstration</a></div>
     </div>
+  </div>
+  <div class="featured-live-band" id="december-live-event" aria-labelledby="december-event-title">
+    <div class="wrap">
+      <article class="featured-live">
+      <div class="featured-live-copy">
+        <span class="event-kicker">Live Marblism Masterclass · Free · 60 minutes</span>
+        <h2 id="december-event-title">Sherri Parsons: <em>AI Employees for Real Estate Agents</em></h2>
+        <p>See real workflows for real estate agents: AI employees supporting lead follow-up, listing marketing and client communication, with a live Q&amp;A hosted by Sherri.</p>
+        <div class="event-meta"><span>Thursday, December 17</span><span>1:00 PM ET / 10:00 AM PT</span><span>Live online</span></div>
+        <a class="event-cta" href="https://www.marblism.com/ai-employees-for-real-estate-agents#register" target="_blank" rel="noopener">Save your free seat <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="featured-live-visual"><img src="https://cdn.marblism.com/SL5zlmCkF4v.webp" alt="Sherri Parsons, host of the live Marblism masterclass" width="1920" height="1089" loading="lazy" decoding="async"></div>
+    </article>
+    </div>
+  </div>
+  <div class="wrap">
     <ul class="agents" aria-label="Marblism AI employees"><li class="agent-card"><span class="face"><img src="assets/marblism/agents/eva.webp" alt="Eva, Marblism AI employee" width="56" height="56" loading="lazy" decoding="async"></span><div><b>Eva</b><span class="role">Executive Assistant</span><span class="what">Emails answered, meetings booked, notes taken.</span></div></li><li class="agent-card"><span class="face"><img src="assets/marblism/agents/sonny.webp" alt="Sonny, Marblism AI employee" width="56" height="56" loading="lazy" decoding="async"></span><div><b>Sonny</b><span class="role">Social Media Manager</span><span class="what">Spots what is trending and creates posts and videos for your business.</span></div></li><li class="agent-card"><span class="face"><img src="assets/marblism/agents/stan.webp" alt="Stan, Marblism AI employee" width="56" height="56" loading="lazy" decoding="async"></span><div><b>Stan</b><span class="role">Lead Generation</span><span class="what">Finds ideal customers and follows up until they reply.</span></div></li><li class="agent-card"><span class="face"><img src="assets/marblism/agents/walter.webp" alt="Walter, Marblism AI employee" width="56" height="56" loading="lazy" decoding="async"></span><div><b>Walter</b><span class="role">Website Builder</span><span class="what">Builds your website and keeps improving it after launch.</span></div></li><li class="agent-card"><span class="face"><img src="assets/marblism/agents/penny.webp" alt="Penny, Marblism AI employee" width="56" height="56" loading="lazy" decoding="async"></span><div><b>Penny</b><span class="role">Blog Writer and SEO Expert</span><span class="what">Writes blog content and helps your business get found on Google and in AI search.</span></div></li><li class="agent-card"><span class="face"><img src="assets/marblism/agents/rachel.webp" alt="Rachel, Marblism AI employee" width="56" height="56" loading="lazy" decoding="async"></span><div><b>Rachel</b><span class="role">Receptionist</span><span class="what">Answers calls day and night and books jobs into your calendar.</span></div></li><li class="agent-card"><span class="face"><img src="assets/marblism/agents/linda.webp" alt="Linda, Marblism AI employee" width="56" height="56" loading="lazy" decoding="async"></span><div><b>Linda</b><span class="role">Legal Assistant</span><span class="what">Handles legal research and contract review.</span></div></li><li class="agent-card"><span class="face"><img src="assets/marblism/agents/allison.webp" alt="Allison, Marblism AI employee" width="56" height="56" loading="lazy" decoding="async"></span><div><b>Allison</b><span class="role">Account Executive</span><span class="what">Answers and makes customer calls and follows up with leads. Now in beta testing.</span></div></li></ul>
     <div class="marb-grid">
       <div class="offer" aria-labelledby="offer-h">
