@@ -1,5 +1,5 @@
 {
-  "_help": "Edit via /academy/admin/ or directly. Event date format YYYY-MM-DD. Video url = any YouTube link.",
+  "_help": "Edit via /academy/admin/ or directly. Event date format YYYY-MM-DD. Video url = any YouTube link. Events with \"series\": \"business-efficiency-lab\" or \"nexus-demo\" also appear on /live/ with their \"description\"; past dates drop off automatically.",
   "events": [
     {
       "title": "Train Your Marblism Company Brain (5-day live series)",
@@ -36,79 +36,105 @@
       "title": "Elevate Live: Business Solutions Powered by Nexus",
       "date": "2026-12-18",
       "time": "7:00 PM Eastern",
-      "url": "/live/"
+      "url": "/live/",
+      "series": "nexus-demo",
+      "description": "A live walkthrough of business solutions powered by Nexus: how they connect your AI assistant to your CRM, what you can ask, and how a person stays in control of every next step. Features vary by CRM and account permissions."
     },
     {
       "title": "Where Your Week Actually Goes",
       "date": "2027-01-07",
       "time": "7:30 PM Eastern",
-      "url": "/live/"
+      "url": "/live/",
+      "series": "business-efficiency-lab",
+      "description": "Start by spotting where time goes and which recurring tasks may be ready for a better workflow."
     },
     {
       "title": "Your CRM Is Not Broken",
       "date": "2027-01-14",
       "time": "7:30 PM Eastern",
-      "url": "/live/"
+      "url": "/live/",
+      "series": "business-efficiency-lab",
+      "description": "Look at everyday CRM habits and practical ways to make follow-up easier to see and manage."
     },
     {
       "title": "What an AI Employee Actually Does",
       "date": "2027-01-21",
       "time": "7:30 PM Eastern",
-      "url": "/live/"
+      "url": "/live/",
+      "series": "business-efficiency-lab",
+      "description": "A plain-language introduction to AI employee roles and the kinds of routine work they can support."
     },
     {
       "title": "Your First Hire: Choosing the Right Role to Hand Off",
       "date": "2027-01-28",
       "time": "7:30 PM Eastern",
-      "url": "/live/"
+      "url": "/live/",
+      "series": "business-efficiency-lab",
+      "description": "Consider which role or task might be a sensible first handoff to an AI employee."
     },
     {
       "title": "Teaching AI Your Business: Building the Company Brain",
       "date": "2027-02-04",
       "time": "7:30 PM Eastern",
-      "url": "/live/"
+      "url": "/live/",
+      "series": "business-efficiency-lab",
+      "description": "Explore how business context and clear guidance can help an AI assistant work in your voice."
     },
     {
       "title": "The 10-Minute Morning: Inbox, Calendar, Follow-Up",
       "date": "2027-02-11",
       "time": "7:30 PM Eastern",
-      "url": "/live/"
+      "url": "/live/",
+      "series": "business-efficiency-lab",
+      "description": "Walk through ways to bring daily communication, calendar priorities and follow-up into a clearer routine."
     },
     {
       "title": "Ask Your Business a Question: Live Nexus Demonstration",
       "date": "2027-02-18",
       "time": "7:30 PM Eastern",
-      "url": "/live/"
+      "url": "/live/",
+      "series": "business-efficiency-lab",
+      "description": "See how Nexus-powered solutions can connect business systems and support questions using sample data."
     },
     {
       "title": "The Leads You Already Own",
       "date": "2027-02-25",
       "time": "7:30 PM Eastern",
-      "url": "/live/"
+      "url": "/live/",
+      "series": "business-efficiency-lab",
+      "description": "Consider how CRM visibility and consistent follow-up can help you review existing leads."
     },
     {
       "title": "Dashboards That Answer One Real Question",
       "date": "2027-03-04",
       "time": "7:30 PM Eastern",
-      "url": "/live/"
+      "url": "/live/",
+      "series": "business-efficiency-lab",
+      "description": "Start with a business question, then think through what a useful dashboard should show."
     },
     {
       "title": "Follow-Up That Does Not Slip",
       "date": "2027-03-11",
       "time": "7:30 PM Eastern",
-      "url": "/live/"
+      "url": "/live/",
+      "series": "business-efficiency-lab",
+      "description": "Map a dependable follow-up process across the first inquiry and the next client conversation."
     },
     {
       "title": "One Idea, Ten Posts: Marketing Without a Content Team",
       "date": "2027-03-18",
       "time": "7:30 PM Eastern",
-      "url": "/live/"
+      "url": "/live/",
+      "series": "business-efficiency-lab",
+      "description": "Explore a repeatable way to develop and adapt one useful idea into multiple social posts."
     },
     {
       "title": "Your 90-Day Plan: What to Fix First",
       "date": "2027-03-25",
       "time": "7:30 PM Eastern",
-      "url": "/live/"
+      "url": "/live/",
+      "series": "business-efficiency-lab",
+      "description": "Turn what you have learned into a focused plan for the next quarter."
     }
   ],
   "videoSections": [
