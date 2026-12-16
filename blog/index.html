@@ -1,0 +1,20 @@
+---
+layout: blog
+title: Blog
+description: Practical guidance on CRM setup, business automation, AI integration and training from Elevate Ops 360.
+---
+<section class="post list">
+  <p class="kicker">Elevate Ops 360 Blog</p>
+  <h1>Practical ideas for running a better business</h1>
+  <p class="lead">CRM setup, automation, AI and training, in plain language.</p>
+  {% for post in site.posts %}
+  <article class="entry">
+    {% if post.image %}<a href="{{ post.url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.image }}" alt="" loading="lazy"></a>{% endif %}
+    <h2><a href="{{ post.url }}">{{ post.title }}</a></h2>
+    <p class="meta">{{ post.date | date: "%B %-d, %Y" }}</p>
+    <p>{{ post.description }}</p>
+  </article>
+  {% else %}
+  <div class="entry"><h2>First article coming soon</h2><p>Check back shortly.</p></div>
+  {% endfor %}
+</section>

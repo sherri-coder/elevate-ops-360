@@ -1,0 +1,8 @@
+# Blog settings. Pages without front matter are published unchanged.
+permalink: /blog/:title/
+timezone: America/New_York
+defaults:
+  - scope: { path: "", type: "posts" }
+    values: { layout: "post", author: "Elevate Ops 360" }
+exclude:
+  - BLOG.md
