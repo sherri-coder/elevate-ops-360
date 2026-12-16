@@ -4,8 +4,27 @@ layout: blog
 <article class="post">
   <p class="kicker"><a href="/blog/">Blog</a></p>
   <h1>{{ page.title }}</h1>
-  <p class="meta">{{ page.date | date: "%B %-d, %Y" }}{% if page.author %} &middot; {{ page.author }}{% endif %}</p>
-  {% if page.image %}<img class="hero-img" src="{{ page.image }}" alt="{{ page.image_alt | escape }}">{% endif %}
+  <p class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>{% if page.author %} &middot; {{ page.author }}{% endif %}</p>
+  {% if page.image %}<img class="hero-img" src="{{ page.image }}" alt="{{ page.image_alt | escape }}" width="1792" height="1008" fetchpriority="high">{% endif %}
   {{ content }}
   <p class="post-cta"><a class="btn btn-gold" href="https://calendly.com/sherri-elevateops360/discovery-call">Book a Strategy Call</a></p>
 </article>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.elevateops360.com{{ page.url }}" },
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "image": {% if page.image contains '://' %}{{ page.image | jsonify }}{% else %}"https://www.elevateops360.com{{ page.image }}"{% endif %},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.date | date_to_xmlschema }}",
+  "author": { "@type": "Person", "name": {{ page.author | jsonify }} },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Elevate Ops 360",
+    "url": "https://www.elevateops360.com/",
+    "logo": { "@type": "ImageObject", "url": "https://www.elevateops360.com/assets/brand/eo360-mark.svg" }
+  }
+}
+</script>
