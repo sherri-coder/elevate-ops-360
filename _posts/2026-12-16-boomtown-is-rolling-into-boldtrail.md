@@ -3,7 +3,7 @@ title: "BoomTown Is Rolling Into BoldTrail: What It Actually Means for Your Acco
 description: "Inside Real Estate is folding standalone BoomTown into BoldTrail. Here is what has actually been announced, what may move, and what to get in writing first."
 image: https://cdn.marblism.com/XFHz5r69XHc.webp
 image_alt: "A planned CRM transition, with contact and data cards moving between workspaces through a review checkpoint, alongside a headshot of Sherri L. Parsons, Implementation & Strategist"
-author: "Sherri L. Parsons, Implementation & Strategist"
+author: "Sherri L. Parsons, Founder and CEO"
 ---
 
 If you’re on BoomTown, hearing that it’s being phased out can raise practical questions: Will your contacts come with you? What happens to your website and phone number? And when do you need to make a decision?
