@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} | Elevate Ops 360</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="https://www.elevateops360.com{{ page.url }}">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="https://www.elevateops360.com{{ page.url }}">
+{% if page.image %}<meta property="og:image" content="https://www.elevateops360.com{{ page.image }}">{% endif %}
+<link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/qa-fixes.css">
+<link rel="stylesheet" href="/hybrid.css">
+<link rel="stylesheet" href="/solutions.css">
+<link rel="icon" type="image/png" href="/assets/favicon-eo360-64.png">
+<link rel="stylesheet" href="/blog/blog.css">
+</head>
+<body class="blog">
+{% include header.html %}
+<main id="main">
+{{ content }}
+</main>
+{% include footer.html %}
+</body>
+</html>
