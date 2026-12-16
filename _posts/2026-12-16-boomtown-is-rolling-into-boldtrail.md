@@ -1,8 +1,8 @@
 ---
 title: "BoomTown Is Rolling Into BoldTrail: What It Actually Means for Your Account"
 description: "Inside Real Estate is folding standalone BoomTown into BoldTrail. Here is what has actually been announced, what may move, and what to get in writing first."
-image: https://cdn.marblism.com/XFHz5r69XHc.webp
-image_alt: "A planned CRM transition, with contact and data cards moving between workspaces through a review checkpoint, alongside a headshot of Sherri L. Parsons, Implementation & Strategist"
+image: /blog/images/boomtown-boldtrail-header.jpg
+image_alt: "BoomTown Is Rolling Into BoldTrail: what it means for your account, by Sherri L. Parsons, Founder and CEO, over a bright office scene"
 author: "Sherri L. Parsons, Founder and CEO"
 ---
 
@@ -48,7 +48,7 @@ Custom workflows, saved searches, website URLs, phone numbers, and lead-source c
 | Phone number | Does my current number move with me? |
 | Lead sources | Which connections need to be re-pointed, and who is responsible for that work? |
 
-![A checklist of separate CRM migration items to review, from contact records to website pages and lead connections](https://cdn.marblism.com/QrSmitHcLRz.webp)
+![Migration checklist: confirm contacts, notes, tags and lead source; follow-up plans and workflows; saved searches; website URLs and pages; phone number; and lead sources. BoomTown and BoldTrail logos.](/blog/images/boomtown-migration-checklist.png)
 
 The goal is to replace assumptions with account-specific answers. If an item matters to your business, ask about it directly and keep the answer in writing.
 
