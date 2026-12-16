@@ -259,6 +259,7 @@ section{position:relative}
   .hero{padding-top:200px!important}
 }
 @media (min-width:1181px){.nav-cta-m{display:none}.nav-links{gap:26px}}
+@media (min-width:1181px) and (max-width:1500px){.nav-links{gap:14px}.nav-links a{font-size:.95rem}.brand{flex-shrink:0}.nav-cta{white-space:nowrap;padding:11px 14px;font-size:.9rem}}
 @media (max-width:640px){
   .wrap{width:min(1240px,100% - 32px)}
   .hero{padding:120px 0 150px}

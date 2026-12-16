@@ -57,3 +57,11 @@
 .pbn{display:inline-block;margin:2px 0 10px;padding:3px 11px;border:1px solid #C8A96B;border-radius:999px;background:#F7F4EF;color:#3F3A37;font:600 .72rem/1.5 var(--font-body,inherit);letter-spacing:.04em;vertical-align:middle;white-space:nowrap}
 li .pbn{display:block;width:max-content;margin:6px 0 0}
 .on-dark li span.pbn,.on-dark span.pbn,li span.pbn{color:#3F3A37}
+
+/* CRM services (Dec 2026) */
+.su-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.su-grid .su-form{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;display:flex;flex-direction:column;gap:8px}
+.su-form label{font-weight:600;color:#0a2745}
+.su-form input,.su-form select,.su-form textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid #b8c6d0;border-radius:10px;background:#fff;color:#0c1a29;min-height:44px}
+@media(max-width:820px){.su-grid{grid-template-columns:1fr}}
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
