@@ -1,13 +1,13 @@
 ---
 title: "Your BoomTown Migration Checklist: 7 Things to Do Before You Move"
 description: "Seven things to do before you move off BoomTown, from exporting your data to documenting pipeline stages, plus what to confirm with Inside Real Estate."
-date: 2026-12-22 09:08:00 -0500
+date: 2026-12-21 09:08:00 -0500
 image: https://cdn.marblism.com/dYExmtwLVY6.webp
-image_alt: "A real estate professional at her desk with a laptop and a printed migration checklist, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons"
+image_alt: "A real estate professional at her desk with a laptop and a printed migration checklist, with a headshot of Sherri L. Parsons in the lower-left corner"
 author: "Sherri L. Parsons, Implementation & Strategist"
 ---
 
-![A real estate professional at her desk with a laptop and a printed migration checklist, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons](https://cdn.marblism.com/dYExmtwLVY6.webp)
+![A real estate professional at her desk with a laptop and a printed migration checklist, with a headshot of Sherri L. Parsons in the lower-left corner](https://cdn.marblism.com/dYExmtwLVY6.webp)
 
 You know a move is coming. You don't know when. That's the part that makes it easy to do nothing.
 

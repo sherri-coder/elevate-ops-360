@@ -1,13 +1,13 @@
 ---
 title: "Are Phone Calls Dead? Do People Still Call a Small Business Before They Buy?"
 description: "Calls did not die, they changed shape. Why high-intent buyers still pick up the phone, which industries depend on it, and what a missed call really costs."
-date: 2026-12-22 09:06:00 -0500
+date: 2026-12-21 09:06:00 -0500
 image: https://cdn.marblism.com/zOdOOB1VZ4z.webp
-image_alt: "A desk phone on a sunlit wooden desk with a notebook, glasses and coffee cup, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons"
+image_alt: "A desk phone on a sunlit wooden desk with a notebook, glasses and coffee cup, with a headshot of Sherri L. Parsons in the lower-left corner"
 author: "Sherri L. Parsons, Implementation & Strategist"
 ---
 
-![A desk phone on a sunlit wooden desk with a notebook, glasses and coffee cup, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons](https://cdn.marblism.com/zOdOOB1VZ4z.webp)
+![A desk phone on a sunlit wooden desk with a notebook, glasses and coffee cup, with a headshot of Sherri L. Parsons in the lower-left corner](https://cdn.marblism.com/zOdOOB1VZ4z.webp)
 
 You have probably said it yourself: nobody calls anymore. Everything happens in a form, a DM, a booking link.
 

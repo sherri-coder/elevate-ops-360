@@ -1,13 +1,13 @@
 ---
 title: "AI for Solopreneurs: 20 Workflows to Get You Started"
 description: "Twenty narrowly scoped AI workflows a solo owner can actually run, grouped by inbox, content, sales and admin, plus how to pick your first three."
-date: 2026-12-22 09:07:00 -0500
+date: 2026-12-21 09:07:00 -0500
 image: https://cdn.marblism.com/KpJa5pN9flB.webp
-image_alt: "A quiet home office at dusk with a laptop glowing teal against a deep navy wall, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons"
+image_alt: "A quiet home office at dusk with a laptop glowing teal against a deep navy wall, with a headshot of Sherri L. Parsons in the lower-left corner"
 author: "Sherri L. Parsons, Implementation & Strategist"
 ---
 
-![A quiet home office at dusk with a laptop glowing teal against a deep navy wall, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons](https://cdn.marblism.com/KpJa5pN9flB.webp)
+![A quiet home office at dusk with a laptop glowing teal against a deep navy wall, with a headshot of Sherri L. Parsons in the lower-left corner](https://cdn.marblism.com/KpJa5pN9flB.webp)
 
 You didn't start a one-person business to spend your mornings sorting email.
 

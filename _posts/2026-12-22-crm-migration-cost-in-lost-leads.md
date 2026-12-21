@@ -1,13 +1,13 @@
 ---
 title: "What a CRM Migration Actually Costs You in Lost Leads"
 description: "A CRM migration costs you the follow-up that dies during the move, not the subscription. How the loss hides, and how to protect lead follow-up through it."
-date: 2026-12-22 09:09:00 -0500
+date: 2026-12-21 09:09:00 -0500
 image: https://cdn.marblism.com/tK-PFFaYIRS.webp
-image_alt: "A real estate agent's desk at dusk with a laptop and monitor showing a CRM pipeline, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons"
+image_alt: "A real estate agent's desk at dusk with a laptop and monitor showing a CRM pipeline, with a headshot of Sherri L. Parsons in the lower-left corner"
 author: "Sherri L. Parsons, Implementation & Strategist"
 ---
 
-![A real estate agent's desk at dusk with a laptop and monitor showing a CRM pipeline, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons](https://cdn.marblism.com/tK-PFFaYIRS.webp)
+![A real estate agent's desk at dusk with a laptop and monitor showing a CRM pipeline, with a headshot of Sherri L. Parsons in the lower-left corner](https://cdn.marblism.com/tK-PFFaYIRS.webp)
 
 You've done the math on the subscription. New platform, cheaper seats, better features, maybe a bundled IDX site. You've compared the monthly line items twice.
 
