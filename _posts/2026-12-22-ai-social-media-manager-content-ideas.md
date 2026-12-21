@@ -1,13 +1,13 @@
 ---
 title: "50+ Content Ideas an AI Social Media Manager Handles for You"
 description: "More than fifty specific post ideas for service businesses, coaches, real estate pros, e-commerce and clinics, plus how the posting pipeline actually runs."
-date: 2026-12-22 09:01:00 -0500
+date: 2026-12-21 09:01:00 -0500
 image: https://cdn.marblism.com/1F2GFUh25Va.webp
-image_alt: "A business owner reviewing a floating teal holographic content calendar with an approval panel, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons"
+image_alt: "A business owner reviewing a floating teal holographic content calendar with an approval panel, with a headshot of Sherri L. Parsons in the lower-left corner"
 author: "Sherri L. Parsons, Implementation & Strategist"
 ---
 
-![A business owner reviewing a floating teal holographic content calendar with an approval panel, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons](https://cdn.marblism.com/1F2GFUh25Va.webp)
+![A business owner reviewing a floating teal holographic content calendar with an approval panel, with a headshot of Sherri L. Parsons in the lower-left corner](https://cdn.marblism.com/1F2GFUh25Va.webp)
 
 You do not have a content idea problem. You have a Tuesday night problem: the one where you're staring at a blank caption box at 9pm, knowing you should post something, and posting nothing.
 

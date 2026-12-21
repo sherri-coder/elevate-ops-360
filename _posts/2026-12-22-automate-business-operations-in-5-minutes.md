@@ -1,13 +1,13 @@
 ---
 title: "How to Automate Your Business Operations in 5 Minutes (No AI Skills Required)"
 description: "Five minutes of automation switches on one narrow workflow, not a transformed business. What genuinely fits in five minutes, and what needs real setup."
-date: 2026-12-22 09:00:00 -0500
+date: 2026-12-21 09:00:00 -0500
 image: https://cdn.marblism.com/AXkVfICE2aa.webp
-image_alt: "A laptop on a walnut desk at dusk showing a two-step Trigger to Action workflow, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons"
+image_alt: "A laptop on a walnut desk at dusk showing a two-step Trigger to Action workflow, with a headshot of Sherri L. Parsons in the lower-left corner"
 author: "Sherri L. Parsons, Implementation & Strategist"
 ---
 
-![A laptop on a walnut desk at dusk showing a two-step Trigger to Action workflow, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons](https://cdn.marblism.com/AXkVfICE2aa.webp)
+![A laptop on a walnut desk at dusk showing a two-step Trigger to Action workflow, with a headshot of Sherri L. Parsons in the lower-left corner](https://cdn.marblism.com/AXkVfICE2aa.webp)
 
 You already know which part of your week is a loop. The same form. The same reply. The same retyping of the same name into the same field.
 

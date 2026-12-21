@@ -1,13 +1,13 @@
 ---
 title: "AI Lead Generation vs. Buying Leads: Which Actually Converts for Real Estate Agents?"
 description: "Cold purchased lists versus inbound capture with AI follow-up: an honest comparison for real estate agents, with no invented conversion rates."
-date: 2026-12-22 09:02:00 -0500
+date: 2026-12-21 09:02:00 -0500
 image: https://cdn.marblism.com/k7tgAdjTUFg.webp
-image_alt: "A split illustration contrasting a stack of purchased contact cards against a CRM pipeline feeding automatic follow-up, with a photo card of Sherri L. Parsons, with a headshot of Sherri L. Parsons"
+image_alt: "A split illustration contrasting a stack of purchased contact cards against a CRM pipeline feeding automatic follow-up, with a headshot of Sherri L. Parsons in the lower-left corner"
 author: "Sherri L. Parsons, Implementation & Strategist"
 ---
 
-![A split illustration contrasting a stack of purchased contact cards against a CRM pipeline feeding automatic follow-up, with a photo card of Sherri L. Parsons, with a headshot of Sherri L. Parsons](https://cdn.marblism.com/k7tgAdjTUFg.webp)
+![A split illustration contrasting a stack of purchased contact cards against a CRM pipeline feeding automatic follow-up, with a headshot of Sherri L. Parsons in the lower-left corner](https://cdn.marblism.com/k7tgAdjTUFg.webp)
 
 You can buy a list of names this afternoon. What you can't buy is the one thing that makes a lead turn into a client: a reply that arrives while the person still remembers filling out the form.
 
