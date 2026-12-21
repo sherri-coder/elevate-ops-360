@@ -1,13 +1,13 @@
 ---
 title: "How to Integrate AI Marketing Automation With the Tools You Already Pay For"
 description: "Where data breaks between your CRM, email, calendar and ads tools, and the five-step order to fix it before adding AI marketing automation."
-date: 2026-12-22 09:04:00 -0500
+date: 2026-12-21 09:04:00 -0500
 image: https://cdn.marblism.com/kovOHMJrG6D.webp
-image_alt: "Glowing dashboard cards for contacts, pipeline, email and calendar connected by teal lines to a central gold data node, with a photo card of Sherri L. Parsons, with a headshot of Sherri L. Parsons"
+image_alt: "Glowing dashboard cards for contacts, pipeline, email and calendar connected by teal lines to a central gold data node, with a headshot of Sherri L. Parsons in the lower-left corner"
 author: "Sherri L. Parsons, Implementation & Strategist"
 ---
 
-![Glowing dashboard cards for contacts, pipeline, email and calendar connected by teal lines to a central gold data node, with a photo card of Sherri L. Parsons, with a headshot of Sherri L. Parsons](https://cdn.marblism.com/kovOHMJrG6D.webp)
+![Glowing dashboard cards for contacts, pipeline, email and calendar connected by teal lines to a central gold data node, with a headshot of Sherri L. Parsons in the lower-left corner](https://cdn.marblism.com/kovOHMJrG6D.webp)
 
 You don't have a tool shortage. You have a connection shortage.
 

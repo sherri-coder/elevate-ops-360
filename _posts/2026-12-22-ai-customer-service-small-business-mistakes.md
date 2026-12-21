@@ -1,13 +1,13 @@
 ---
 title: "7 Mistakes You're Making with AI Customer Service for Small Business"
 description: "Seven setup mistakes that make AI customer service worse than no assistant, including no escalation path and unapproved answers, with a fix for each."
-date: 2026-12-22 09:03:00 -0500
+date: 2026-12-21 09:03:00 -0500
 image: https://cdn.marblism.com/qVcI6TAE7xz.webp
-image_alt: "A small business owner at a desk reviewing an AI customer support inbox, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons"
+image_alt: "A small business owner at a desk reviewing an AI customer support inbox, with a headshot of Sherri L. Parsons in the lower-left corner"
 author: "Sherri L. Parsons, Implementation & Strategist"
 ---
 
-![A small business owner at a desk reviewing an AI customer support inbox, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons](https://cdn.marblism.com/qVcI6TAE7xz.webp)
+![A small business owner at a desk reviewing an AI customer support inbox, with a headshot of Sherri L. Parsons in the lower-left corner](https://cdn.marblism.com/qVcI6TAE7xz.webp)
 
 You turned the assistant on. It answers in seconds, it never sleeps, and somehow your customers sound more frustrated than they did before. That's usually not an AI problem. It's a setup problem.
 

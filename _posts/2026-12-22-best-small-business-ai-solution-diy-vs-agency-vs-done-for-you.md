@@ -1,13 +1,13 @@
 ---
 title: "How to Choose the Best Small Business AI Solution (DIY vs. Agency vs. Done-for-You, Compared)"
 description: "DIY, agency project or done-for-you service? An honest three-way comparison of small business AI solutions, including when doing it yourself is right."
-date: 2026-12-22 09:05:00 -0500
+date: 2026-12-21 09:05:00 -0500
 image: https://cdn.marblism.com/6pmcQMugUCN.webp
-image_alt: "A single teal path forking into three glowing routes, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons"
+image_alt: "A single teal path forking into three glowing routes, with a headshot of Sherri L. Parsons in the lower-left corner"
 author: "Sherri L. Parsons, Implementation & Strategist"
 ---
 
-![A single teal path forking into three glowing routes, with a photo card of Sherri L. Parsons in the lower-left corner, with a headshot of Sherri L. Parsons](https://cdn.marblism.com/6pmcQMugUCN.webp)
+![A single teal path forking into three glowing routes, with a headshot of Sherri L. Parsons in the lower-left corner](https://cdn.marblism.com/6pmcQMugUCN.webp)
 
 You don't have a tool problem. You have an ownership problem.
 
