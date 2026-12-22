@@ -1,7 +1,7 @@
 ---
 title: "Which Business Process Should You Automate First? Score Your Shortlist in 30 Minutes"
 description: "A 30-minute scoring test for your first automation: rank 8 to 10 recurring tasks on frequency, repeatability, cost of error, and whether the answers are in writing."
-date: 2026-12-22 11:40:00 -0500
+date: 2026-12-22 07:15:00 -0500
 image: https://cdn.marblism.com/-qMZGoRL2Xy.webp
 image_alt: "A business owner writing a shortlist of recurring tasks in a notebook at a bright desk, with a headshot of Sherri Parsons in the lower-left corner"
 author: "Sherri L. Parsons, Implementation & Strategist"
