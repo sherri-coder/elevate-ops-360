@@ -1,0 +1,56 @@
+/* AgentLink + Nexus and Custom Software pages, shared service blocks and the Services sub-menu.
+   Uses the existing ivory / gold / teal tokens from styles.css and hybrid.css. */
+.svc-hero{background:radial-gradient(700px 420px at 88% 18%,rgba(37,208,192,.16),transparent 65%),linear-gradient(180deg,#f7f4ef,#efe9dd);padding:150px 0 84px;border-bottom:1px solid rgba(200,169,107,.45)}
+.svc-hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:44px;align-items:center}
+.svc-hero h1{font-size:clamp(2.3rem,4.6vw,3.8rem);font-weight:800;color:#0a2745;margin:14px 0 18px}
+.svc-hero p{font-size:1.14rem;color:#2d3748;margin-bottom:12px;max-width:54ch}
+.svc-hero .cta-row{margin-bottom:0}
+.sec.ivory{background:var(--ivory)}
+.sec h2 em{font-style:normal;color:var(--teal-700)}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;list-style:none;margin:0;padding:0}
+.svc-card{background:#fff;border:1px solid rgba(200,169,107,.55);border-radius:var(--radius);box-shadow:0 10px 28px rgba(60,44,12,.08);padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s}
+.svc-card:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(60,44,12,.13)}
+.svc-card>.icon{font-size:2.6rem;color:var(--teal-700);background:rgba(37,208,192,.12);padding:9px;border-radius:12px;box-sizing:content-box;width:.7em;height:.7em}
+.svc-card h3{font-size:1.14rem;color:#0a2745}
+.svc-card p{color:#2d3748}
+.svc-card .outcome{font-size:.92rem;border-left:3px solid var(--gold);padding-left:10px;color:#4a3a14}
+.svc-card .more{margin-top:auto;font:700 .96rem var(--font-head);color:#7a5a26;display:inline-block;padding:6px 0}
+.svc-card.last{background:linear-gradient(135deg,#e7f7f4,#fbf6ea)}
+.versus{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.plat{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:var(--radius);box-shadow:var(--shadow);padding:30px}
+.plat.nx-plat{border-top-color:var(--teal-500)}
+.plat h3{font-size:1.5rem;color:#0a2745;margin-bottom:10px}
+.plat .ticks{margin-top:16px}
+.center-note{max-width:780px;margin:28px auto 0;text-align:center;color:#2d3748}
+.steps-flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;counter-reset:s}
+.steps-flow li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.steps-flow li::before{content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font:800 1.05rem var(--font-head);color:#241a08;background:linear-gradient(180deg,#e9d3a2,#c8a96b);margin-bottom:12px}
+.steps-flow h3{font-size:1.14rem;color:#0a2745;margin-bottom:6px}
+.chip-list{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;list-style:none;margin:0;padding:0}
+.chip-list li{background:#fff;border:1px solid rgba(200,169,107,.6);border-radius:999px;padding:9px 16px;font:600 .94rem var(--font-head);color:#0a2745}
+.final{background:linear-gradient(135deg,#e7f7f4,#f7f4ef 55%,#f4e9d0);text-align:center}
+.final h2{font-size:clamp(1.9rem,3.6vw,2.8rem);color:#0a2745;max-width:22ch;margin:0 auto 16px}
+.final p{max-width:62ch;margin:0 auto 10px;color:#2d3748}
+.final .cta-row{justify-content:center;margin-bottom:8px}
+.final .mantra,.mantra{font:800 1.05rem var(--font-head);color:#7a5a26;margin-top:14px}
+.sec-head .mantra{color:#7a5a26}
+/* Illustrative mockup (not a product screenshot) */
+.demo{margin:0;background:#fff;border:1px solid rgba(200,169,107,.6);border-radius:22px;box-shadow:0 24px 60px rgba(60,44,12,.14);padding:20px}
+.demo-row{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:#f3f8f8;margin-bottom:10px;font-size:.94rem;color:#0a2745}
+.demo-row .icon{font-size:1.4rem;color:var(--teal-700)}
+.demo-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
+.demo-tiles div{background:#f7f4ef;border-radius:12px;padding:12px;font-size:.78rem;color:#4a5568}
+.demo-tiles b{display:block;font:800 1.4rem var(--font-head);color:#0a2745}
+.demo figcaption{font-size:.8rem;color:#4a5568;text-align:center}
+/* Services sub-menu (added by services.js) */
+.has-sub{position:relative;display:flex;align-items:center}
+.sub-btn{background:none;border:0;color:#fff;cursor:pointer;min-width:24px;min-height:32px;font-size:.7rem;padding:0 4px}
+.sub-menu{position:absolute;top:100%;left:0;min-width:270px;margin:0;padding:8px;list-style:none;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:60;display:none}
+.has-sub.open .sub-menu{display:block}
+.nav-links .sub-menu a{color:#0a2745;font-size:.92rem;display:block;padding:9px 10px;white-space:normal}
+.nav-links .sub-menu a:hover{color:var(--teal-700)}
+@media (min-width:1181px){.has-sub:hover .sub-menu{display:block}}
+@media (max-width:1180px){.has-sub{position:static}.sub-menu{left:12px;right:12px;top:100%;min-width:0}.svc-hero{padding-top:200px}}
+@media (max-width:900px){.svc-hero-grid,.versus{grid-template-columns:1fr}}
+@media (max-width:520px){.svc-hero{padding-top:215px}}
+.svc-hero .cta-row+.fine{margin-top:18px}

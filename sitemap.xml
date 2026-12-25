@@ -15,5 +15,7 @@ layout: null
   <url><loc>https://www.elevateops360.com/live/</loc></url>
   <url><loc>https://www.elevateops360.com/solutions/crm/</loc></url>
   <url><loc>https://www.elevateops360.com/blog/</loc></url>
+  <url><loc>https://www.elevateops360.com/solutions/real-estate/agentlink-nexus/</loc></url>
+  <url><loc>https://www.elevateops360.com/solutions/custom-software-development/</loc></url>
 {% for post in site.posts %}  <url><loc>https://www.elevateops360.com{{ post.url }}</loc><lastmod>{{ post.date | date: "%Y-%m-%d" }}</lastmod></url>
 {% endfor %}</urlset>
