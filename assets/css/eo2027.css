@@ -370,3 +370,4 @@ html{scroll-behavior:smooth}
 .eo-acad h1,.eo-acad h2{color:#fff;font:800 clamp(1.9rem,3.6vw,2.9rem)/1.1 var(--eo-head);letter-spacing:-.02em;margin:8px 0 14px}
 .cal-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.cal-nav h3{margin:0}.cal-nav button{min-width:44px;min-height:44px;border:1.5px solid var(--eo-line);background:#fff;border-radius:10px;cursor:pointer;font-size:1.1rem}
 @media(max-width:959px){.eo-acad .eo-photo{order:-1;max-width:100%}.eo-acad-grid{gap:26px}}
+.eo-ind{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:start}.eo-ind .eo-panel{scroll-margin-top:96px}

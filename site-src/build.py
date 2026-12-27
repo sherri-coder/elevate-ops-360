@@ -33,12 +33,12 @@ def header(current=""):
     def link(href, label): return f'<li><a href="{href}"{cur(href)}>{label}</a></li>'
     sol_items = [("/solutions/", "All solutions", "The full Elevate Ops 360 portfolio")] + [(surl(x), x["name"], "") for x in SOLUTIONS]
     acad_items = [("/academy/", "Elevate Academy", "Learning resources and events"), ("/live/", "Elevate Live", "Live training sessions"), ("/training-support/", "Training &amp; Support", "Training for you and your team")]
-    co_items = [("/how-it-works/", "How It Works", ""), ("/who-we-work-with/", "Who We Work With", ""), ("/about/", "About", ""), ("/faq/", "FAQ", ""), ("/nexus/", "Technology: Nexus", ""), ("/contact/", "Contact", "")]
+    co_items = [("/how-it-works/", "How It Works", ""), ("/who-we-work-with/", "Who We Work With", ""), ("/about/", "About", ""), ("/faq/", "FAQ", ""), ("/contact/", "Contact", "")]
     return f'''<header class="eo-chrome eo-header"><div class="eo-wrap"><nav class="eo-nav" aria-label="Primary">
 <a class="eo-brand" href="/" aria-label="Elevate Ops 360 home"><img src="/assets/brand/eo360-mark.svg" alt="" width="46" height="48"><span>Elevate <span>Ops 360</span></span></a>
 <button class="eo-menu-btn" id="eo-menu-btn" type="button" aria-expanded="false" aria-controls="eo-links">Menu</button>
 <ul class="eo-links" id="eo-links">
-{drop(1, "Solutions", sol_items)}{link("/marblism/", "Marblism")}{drop(2, "Academy", acad_items)}{link("/blog/", "Blog")}{link("/affiliates/", "Affiliates")}{drop(3, "Company", co_items)}
+{drop(1, "Solutions", sol_items)}{link("/marblism/", "Marblism")}{link("/nexus/", "Nexus")}{drop(2, "Academy", acad_items)}{link("/blog/", "Blog")}{link("/affiliates/", "Affiliates")}{drop(3, "Company", co_items)}
 <li class="eo-cta-m"><a class="eo-btn" href="{CAL}" data-track="nav-book-mobile">Book a Strategy Call</a></li>
 </ul>
 <a class="eo-btn eo-btn-sm" href="{CAL}" data-track="nav-book">Book a Strategy Call</a>
@@ -203,6 +203,13 @@ def photo_split(s, who_html):
     img = f'<img class="eo-photo" src="/assets/{ph[0]}" alt="{ph[1]}" width="640" height="397" loading="lazy" decoding="async">'
     return sec(f'<div class="eo-split eo-photo-split">{img}<div>{head_sec("Who it is for", "Built for people like you", left=True)}{ticks(s["audience"])}</div></div>', "white")
 
+def industries_section():
+    cols = ""
+    for sid, title, icon, who_, items in INDUSTRIES:
+        note = f'<p class="eo-note" style="margin-top:14px">{LEGAL_NOTE}</p>' if sid == "legal" else ""
+        cols += f'<div class="eo-panel" id="{sid}"><span class="eo-ico">{ic(icon)}</span><h3>{title}</h3><p style="color:var(--eo-slate);margin:6px 0 12px">{who_}</p>{ticks(items)}{note}</div>'
+    return sec(head_sec("Examples by industry", "What we can build for your business", "Every project is designed with you around your tools, team and goals. These are examples of what we build.") + f'<div class="eo-grid eo-ind">{cols}</div>', "deep")
+
 def solution_page(s):
     if s["slug"] in URL_OVERRIDE: return
     path = f"/solutions/{s['slug']}/"
@@ -225,7 +232,8 @@ def solution_page(s):
     showcase = marketing_mockups() if s["slug"] == "elevate-marketing" else ""
     if s["slug"] == "crm-services":
         showcase = sec('<div class="eo-head"><h2>Technology should support your people, not become another job.</h2><p>We choose the approach around the problem. Depending on the work, that may involve CRM improvements, automation, reporting, training or AI-assisted tools with appropriate human review. We will discuss what fits your systems and permissions before proposing a solution.</p></div>', "")
-    body = h + showcase + (f'<div class="promo" data-promo="webinar"></div>' if s["slug"] == "ai-workforce" else "") + who + gets + mb + how + plan + conf + f + rel + cta_band()
+    ind = industries_section() if s["slug"] == "custom-solutions" else ""
+    body = h + showcase + (f'<div class="promo" data-promo="webinar"></div>' if s["slug"] == "ai-workforce" else "") + who + gets + ind + mb + how + plan + conf + f + rel + cta_band()
     page(path, s["title"], s["desc"], body, noindex=not s["index"], schema=schema, extra_js=extra)
 
 EMPS = [("eva","Eva","Executive Assistant","Emails answered, meetings booked, notes taken."),
@@ -321,7 +329,7 @@ def who():
     blocks = ""
     for t, i, d, rel in AUDIENCES:
         blocks += f'<div class="eo-card"><span class="eo-ico">{ic(i)}</span><h3>{t}</h3><p>{d}</p><p><b>Often starts with:</b> ' + ", ".join(f'<a href="{surl(BY_SLUG[r])}">{plain(BY_SLUG[r]["name"])}</a>' for r in rel) + "</p></div>"
-    body = h + sec(head_sec("Our clients", "Find yourself", "We are honest about fit. If we are not the right team, we will say so.") + cards([blocks]), "white").replace('<div class="eo-grid ">', '<div class="eo-grid">') + sec('<div class="eo-panel" style="max-width:820px;margin:0 auto"><h3>Professional services</h3><p>Law firms, consultants and other professional practices can use Custom Solutions, CRM Services and AI Workforce Solutions. We tailor the approach to your confidentiality and oversight needs, and we will walk through what is possible on a call.</p></div>') + cta_band()
+    body = h + sec(head_sec("Our clients", "Find yourself", "We are honest about fit. If we are not the right team, we will say so.") + cards([blocks]), "white").replace('<div class="eo-grid ">', '<div class="eo-grid">') + sec('<div class="eo-panel" style="max-width:820px;margin:0 auto"><h3>Law firms and professional services</h3><p>Law firms, medical-legal teams, consultants and other professional practices can use Custom Solutions, CRM Services and AI Workforce Solutions. We tailor the approach to your confidentiality and oversight needs. See the <a href="/solutions/custom-solutions/#legal">legal examples</a> and the <a href="/solutions/custom-solutions/#business">business examples</a>.</p></div>') + cta_band()
     page("/who-we-work-with/", "Who We Work With", "Elevate Ops 360 works with real estate teams, brokerages, investors, developers and other businesses.", body)
 
 def about():

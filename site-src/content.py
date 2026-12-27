@@ -246,3 +246,13 @@ def surl(x): return URL_OVERRIDE.get(x["slug"], "/solutions/%s/" % x["slug"])
 for _x in SOLUTIONS:
     _x["related"] = [r for r in _x.get("related", []) if r not in HIDDEN]
 AUDIENCES = [(t,i,d,[r for r in rel if r not in HIDDEN]) for t,i,d,rel in AUDIENCES]
+
+INDUSTRIES = [
+ ("real-estate", "Real estate", "i-home", "Agents, teams, brokerages, investors, developers and builders.", [
+   "Listing management and transaction coordination tools","Lead management and sales dashboards","Brokerage and team technology: agent onboarding, lead distribution, CRM integration and reporting","Developer and builder tools: community marketing, buyer registration, inventory and sales pipelines","Ongoing maintenance, monitoring and improvements after launch"]),
+ ("business", "Business and professional practices", "i-brief", "Service businesses, consultants, sales organizations and growing companies.", [
+   "Customer and client portals for information, requests and documents","Business operations dashboards with the indicators you actually use","Custom workflow systems for requests, assignments and approvals","Process automation, sales follow-up and customer onboarding flows","AI assistants that draft replies and answer questions from your own documents, then hand off to a person","Document processing for contracts, forms and invoices","Ongoing software maintenance and support"]),
+ ("legal", "Law firms and medical-legal teams", "i-scale", "Law firms, paralegals, in-house legal teams, medical-record retrieval companies, litigation support vendors and expert-witness services.", [
+   "Litigation and case support workflows that surface upcoming tasks and dates","Discovery and exhibit organization, with draft indexes and summaries for attorney review","Medical-record and evidence repositories with consistent naming, tracking and access controls","Records retrieval tracking with reminders, status and next steps","Treatment chronologies drafted from the records you provide, for review by a qualified person","Expert-witness case coordination for tasks, materials and deadlines","Secure client and vendor portals for sharing documents and updates","Intake and document automation, with drafts for attorney review","Staff training, deadline and billing follow-up workflows"]),
+]
+LEGAL_NOTE = "Work involving sensitive data starts with access controls and a confidentiality review. A qualified person reviews anything client-facing. Elevate Ops 360 does not provide legal advice."
