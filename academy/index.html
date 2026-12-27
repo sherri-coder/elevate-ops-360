@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Elevate Academy | Live Training, Events and Learning</title>
-<meta name="description" content="Events calendar, training videos, and a link to the Training Academy from Elevate Ops 360.">
+<meta name="description" content="Events calendar, upcoming live trainings, and access to past trainings in the Training Academy from Elevate Ops 360.">
 <link rel="canonical" href="https://www.elevateops360.com/academy/">
 <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,14 +33,13 @@
 <a class="eo-btn eo-btn-sm" href="https://calendly.com/sherri-elevateops360/discovery-call" data-track="nav-book">Book a Strategy Call</a>
 </nav></div></header>
 <main id="main" tabindex="-1">
-<section class="sec ac-hero">
-  <div class="wrap">
-    <p class="eyebrow">Elevate Academy</p>
-    <h1>Learn to put AI to work in <em>your business.</em></h1>
-    <p class="lede">Live training, recordings, and hands-on learning to help you and your team adopt, optimize, and get results.</p>
-    <div class="cta-row"><a class="btn btn-gold" href="#events">See Upcoming Events</a><a class="btn btn-outline" href="https://academy.elevateops360.com/" target="_blank" rel="noopener">Training Academy</a></div>
-  </div>
-</section>
+<div class="eo-page"><section class="eo-acad" id="top"><div class="eo-wrap eo-acad-grid"><div>
+<span class="eo-kicker">Elevate Academy</span><h1>Learn to put AI to work in your business.</h1>
+<p class="eo-lede">Live training, recordings and hands-on learning to help you and your team adopt, optimize and get results. Join the Elevate Ops 360 learning community.</p>
+<ul class="eo-acad-list"><li><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span><b>Live training</b> Elevate Live, Thursdays at 7:30 PM Eastern, starting January 7, 2027.</span></li><li><svg class="icon" aria-hidden="true"><use href="#i-cal"/></svg><span><b>Events calendar</b> See what is coming up and save your spot.</span></li></ul>
+<div class="eo-cta-row"><a class="btn btn-teal" href="#events" data-track="academy-events">See upcoming events</a><a class="btn btn-ghost-light" href="https://academy.elevateops360.com/" target="_blank" rel="noopener" data-track="academy-open">Open the Training Academy</a></div>
+<form class="eo-acad-form" action="https://formspree.io/f/myekrdro" method="POST"><input type="hidden" name="_subject" value="Elevate Academy updates signup"><input type="hidden" name="source" value="academy-page-academy-signup"><p class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p><label for="acad-email-p">Get training dates and Academy news</label><div class="row"><input id="acad-email-p" type="email" name="email" required autocomplete="email" placeholder="Your email"><button class="btn btn-gold" type="submit">Join the list</button></div><small>We email training dates and Academy news. Reply to any email to unsubscribe.</small></form></div>
+<img class="eo-photo" src="/assets/card-academy.jpg" alt="Conference room set up for a training session" width="640" height="397" decoding="async"></div></section></div>
 <section class="sec" id="events" aria-labelledby="ev-h">
   <div class="wrap">
     <div class="sec-head"><h2 id="ev-h">Events <span>calendar</span></h2><p>Live trainings and masterclasses from Elevate Ops 360.</p></div>
@@ -49,8 +48,6 @@
     <p class="fine" id="ev-empty" hidden>No upcoming events are scheduled right now. Check back soon.</p>
   </div>
 </section>
-<section class="sec alt" id="videos"><div class="wrap"><div class="sec-head"><h2>Training <span>videos</span></h2><p>Watch recordings and walkthroughs by topic.</p></div><div id="vid-sections" class="vsecs"></div></div></section>
-<section class="sec"><div class="wrap"><div class="academy-cta"><div><h2>Training Academy</h2><p>Go deeper with self-paced courses and learning paths in our Training Academy.</p></div><a class="btn btn-gold" href="https://academy.elevateops360.com/" target="_blank" rel="noopener">Open the Training Academy</a></div></div></section>
 </main>
 <footer class="eo-chrome eo-footer"><div class="eo-wrap"><div class="eo-foot-grid">
 <div><a class="eo-brand" href="/" aria-label="Elevate Ops 360 home"><img src="/assets/brand/eo360-mark.svg" alt="" width="46" height="48"><span>Elevate <span>Ops 360</span></span></a><p>Business Problems. Smarter Solutions. Real Results.</p></div>
@@ -107,7 +104,7 @@ sorted.forEach(function(e){
 if(!upcoming)document.getElementById("ev-empty").hidden=false;}
 function ytId(u){var m=String(u||"").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:"";}
 function renderVideos(secs){
- var root=document.getElementById("vid-sections");
+ var root=document.getElementById("vid-sections");if(!root)return;if(!root)return;if(!root)return;
  secs.forEach(function(sec){
   var w=document.createElement("div");w.className="vsec";
   var h=document.createElement("h3");h.textContent=sec.title;w.appendChild(h);
@@ -125,7 +122,7 @@ function renderVideos(secs){
     g.appendChild(art);});w.appendChild(g);}
   root.appendChild(w);});
 }
-fetch("/academy/content.json").then(function(r){return r.json();}).then(function(c){EVENTS=c.events||[];init();renderVideos(c.videoSections||[]);}).catch(function(){init();document.getElementById("vid-sections").innerHTML='<p class="fine">Videos are coming soon.</p>';});
+fetch("/academy/content.json").then(function(r){return r.json();}).then(function(c){EVENTS=c.events||[];init();renderVideos(c.videoSections||[]);}).catch(function(){init();});
 var b=document.querySelector('.menu-btn'),n=document.getElementById('primary-nav');
 if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu');});
 })();

@@ -252,15 +252,19 @@ def legacy_sec(sid):
     m = re.search(r'<section class="[^"]*" id="%s".*?</section>' % sid, LEGACY_HOME, re.S)
     return m.group(0).replace('AgentLink','Elevate Marketing').replace('scoped to your needs','built around your needs').replace('href="#solutions"', 'href="/solutions/"').replace('href="#top"','href="/"').replace('href="#consult"','href="'+CAL+'"')
 
-def academy_section():
-    form = f'''<form class="eo-acad-form" action="{FORM}" method="POST"><input type="hidden" name="_subject" value="Elevate Academy updates signup"><input type="hidden" name="source" value="home-academy-signup"><p class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p><label for="acad-email">Get training dates and Academy news</label><div class="row"><input id="acad-email" type="email" name="email" required autocomplete="email" placeholder="Your email"><button class="btn btn-gold" type="submit">Join the list</button></div><small>We email training dates and Academy news. Reply to any email to unsubscribe.</small></form>'''
-    return f'''<section class="eo-acad" id="academy"><div class="eo-wrap eo-acad-grid"><div>
-<span class="eo-kicker">Elevate Academy</span><h2>Learn to put AI to work in your business.</h2>
+def academy_section(page=False):
+    form = f'''<form class="eo-acad-form" action="{FORM}" method="POST"><input type="hidden" name="_subject" value="Elevate Academy updates signup"><input type="hidden" name="source" value="{"academy-page" if page else "home"}-academy-signup"><p class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p><label for="acad-email{"-p" if page else ""}">Get training dates and Academy news</label><div class="row"><input id="acad-email{"-p" if page else ""}" type="email" name="email" required autocomplete="email" placeholder="Your email"><button class="btn btn-gold" type="submit">Join the list</button></div><small>We email training dates and Academy news. Reply to any email to unsubscribe.</small></form>'''
+    h = "h1" if page else "h2"
+    past_li = f'<li>{ic("i-cap")}<span><b>Past trainings</b> Log in to the Training Academy to watch past trainings, videos and walkthroughs.</span></li>' if page else ""
+    btn1 = '<a class="btn btn-teal" href="#events" data-track="academy-events">See upcoming events</a><a class="btn btn-ghost-light" href="https://academy.elevateops360.com/" target="_blank" rel="noopener" data-track="academy-open">Open the Training Academy</a>' if page else '<a class="btn btn-teal" href="/academy/" data-track="home-academy">Explore Elevate Academy</a><a class="btn btn-ghost-light" href="/live/" data-track="home-academy-live">See upcoming training</a>'
+    out = f'''<section class="eo-acad" id="{"top" if page else "academy"}"><div class="eo-wrap eo-acad-grid"><div>
+<span class="eo-kicker">Elevate Academy</span><{h}>Learn to put AI to work in your business.</{h}>
 <p class="eo-lede">Live training, recordings and hands-on learning to help you and your team adopt, optimize and get results. Join the Elevate Ops 360 learning community.</p>
-<ul class="eo-acad-list"><li>{ic("i-play")}<span><b>Live training</b> Elevate Live, Thursdays at 7:30 PM Eastern, starting January 7, 2027.</span></li><li>{ic("i-cap")}<span><b>Training videos</b> Watch recordings and learn at your own pace.</span></li><li>{ic("i-cal")}<span><b>Events calendar</b> See what is coming up and save your spot.</span></li></ul>
-<div class="eo-cta-row"><a class="btn btn-teal" href="/academy/" data-track="home-academy">Explore Elevate Academy</a><a class="btn btn-ghost-light" href="/live/" data-track="home-academy-live">See upcoming training</a></div>
+<ul class="eo-acad-list"><li>{ic("i-play")}<span><b>Live training</b> Elevate Live, Thursdays at 7:30 PM Eastern, starting January 7, 2027.</span></li><li>{ic("i-cal")}<span><b>Events calendar</b> See what is coming up and save your spot.</span></li>{past_li}</ul>
+<div class="eo-cta-row">{btn1}</div>
 {form}</div>
-<img class="eo-photo" src="/assets/card-academy.jpg" alt="Conference room set up for a training session" width="640" height="397" loading="lazy" decoding="async"></div></section>'''
+<img class="eo-photo" src="/assets/card-academy.jpg" alt="Conference room set up for a training session" width="640" height="397" {"" if page else 'loading="lazy" '}decoding="async"></div></section>'''
+    return '<div class="eo-page">' + out + '</div>' if page else out
 
 def home():
     hero_m = re.search(r'<section class="hero" id="top">.*?</section>\s*<a class="training-bar".*?</a>', LEGACY_HOME, re.S)
@@ -425,6 +429,14 @@ def legacy():
             if not (n1 and n2): print("WARN legacy swap incomplete:", f, n1, n2)
             t = t.replace("</head>", CHROME_CSS + "\n</head>", 1)
             t = t.replace("</body>", CHROME_JS + "\n</body>", 1)
+        if f == "academy/index.html" and 'class="eo-acad"' not in t:
+            t = re.sub(r'<section class="sec ac-hero">.*?</section>', lambda m: academy_section(True), t, count=1, flags=re.S)
+        if f == "academy/index.html":
+            t = re.sub(r'<section class="sec alt" id="videos">.*?</section>\n?', '', t, count=1, flags=re.S)
+            t = t.replace('var root=document.getElementById("vid-sections");', 'var root=document.getElementById("vid-sections");if(!root)return;', 1)
+            t = t.replace('document.getElementById("vid-sections").innerHTML=\'<p class="fine">Videos are coming soon.</p>\';', '', 1)
+            t = re.sub(r'<section class="sec"><div class="wrap"><div class="academy-cta">.*?</section>\n?', '', t, count=1, flags=re.S)
+            t = t.replace('Events calendar, training videos, and a link to the Training Academy from Elevate Ops 360.', 'Events calendar, upcoming live trainings, and access to past trainings in the Training Academy from Elevate Ops 360.', 1)
         if f == "marblism/index.html" and 'id="custom-agents"' not in t:
             t = t.replace("<!-- CRM FEATURE -->", CUSTOM_AGENTS + "<!-- CRM FEATURE -->", 1)
         if f == "marblism/index.html" and 'id="what-includes"' not in t:
