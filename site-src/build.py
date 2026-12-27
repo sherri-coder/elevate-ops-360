@@ -433,7 +433,7 @@ def nexus_page():
     faqs_sec = sec(head_sec("Questions", "The honest answers") + faqs, "white")
     cta = cta_band("Your next listing is probably already in your database.", "Bring your CRM and your AI to a 30-minute Strategy Call. We will walk through your workflow and show how Nexus connects live.")
     pre = '<div class="eo-page">'
-    body = pre + h + stats + featured + flows + '</div>' + legacy_sec("works-with") + pre + agency + faqs_sec + cta + '</div>'
+    body = pre + h + stats + agency + flows + '</div>' + legacy_sec("works-with") + pre + faqs_sec + cta + '</div>'
     schema = {"@context": "https://schema.org", "@type": "Service", "name": "Nexus", "description": "Integration technology connecting your AI assistant to your CRM and business apps.", "provider": {"@type": "Organization", "name": "Elevate Ops 360", "url": SITE}, "url": SITE + "/nexus/"}
     page("/nexus/", "Nexus: Connect Your AI to Your CRM", "Nexus is the integration technology behind Elevate Ops 360 solutions. It connects the AI you already use to your CRM and business systems through permissioned access.", body, schema=schema, legacy_css=True, body_class="")
 
