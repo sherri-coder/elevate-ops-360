@@ -153,8 +153,8 @@ def vis(kind, s=None):
         rows = [("i-search","Discover","your goals, tools and gaps"),("i-layers","Design and build","custom pieces or configured tools"),("i-plug","Connect","your CRM, email and calendar"),("i-cap","Train and support","your team, on your tools")]
         return f'''<div class="eo-vis" role="img" aria-label="Illustration: Elevate Ops 360 connects your tools, implements workflows and trains your team"><div class="eo-vis-top">How we work with you <span>Illustration</span></div>{"".join(f'<div class="eo-vrow">{ic(i)}<b>{a}</b> <span>{b}</span></div>' for i,a,b in rows)}<div class="eo-vrow">{ic("i-check")}<b>Result</b> <span>tools your team actually uses</span></div>{eo_label()}</div>'''
     if kind == "custom":
-        items = ["Website or landing page","Client portal","Internal workflow tool","Dashboard and reporting","CRM and email integrations"]
-        return f'<div class="eo-vis"><div class="eo-vis-top">What we can build <span>Examples</span></div>{"".join(f"<div class=\"eo-vrow\">{ic("i-check")}{i}</div>" for i in items)}<p class="eo-cap">Scope is defined in discovery.</p></div>'
+        menu = "".join(f'<li{" class=on" if i==0 else ""}>{ic(ico)}{t}</li>' for i,(ico,t) in enumerate([("i-grid","Overview"),("i-people","Clients"),("i-funnel","Pipeline"),("i-doc","Documents"),("i-chart","Reports")]))
+        return f'''<figure class="dk-fig"><div class="dk-laptop" role="img" aria-label="Illustration of a custom business dashboard on a laptop, sample data"><div class="dk-screen"><aside class="dk-side"><b>YOUR BRAND</b><ul>{menu}</ul></aside><div class="dk-main"><div class="dk-top"><h4>Overview</h4><span>Sample view</span></div><div class="dk-tiles"><div><small>New requests</small><b>24</b></div><div><small>In progress</small><b>11</b></div><div><small>Approvals</small><b>6</b></div><div><small>Completed</small><b>138</b></div></div><div class="dk-panels"><div><h5>Workflow status</h5><i style="width:92%"></i><i style="width:68%"></i><i style="width:44%"></i><i style="width:26%"></i></div><div><h5>Client portal</h5><p>Documents shared</p><p>Messages</p><p>Approvals waiting</p></div></div></div></div><div class="dk-base"></div></div>{eo_label()}</figure>'''
     if kind == "crm":
         return f'''<div class="eo-vis" role="img" aria-label="Illustrative CRM scorecard with sample data"><div class="eo-vis-top">CRM scorecard <span>Sample data</span></div><div class="eo-vis-grid"><div class="eo-stat"><b>2,400</b><small>Contacts</small></div><div class="eo-stat"><b>310</b><small>Likely duplicates</small></div><div class="eo-stat"><b>1,150</b><small>No activity in 12 months</small></div></div><div class="eo-vrow">Source A<div class="eo-bar"><i style="width:72%"></i></div><em>Strong</em></div><div class="eo-vrow">Source B<div class="eo-bar"><i style="width:38%"></i></div><em>Mixed</em></div><div class="eo-vrow">Source C<div class="eo-bar"><i style="width:14%"></i></div><em>Weak</em></div>{eo_label()}</div>'''
     if kind == "leads":
@@ -226,7 +226,7 @@ def solution_page(s):
     banner = ""
     h = hero(s["h1"], s["lede"], s["name"], vis(s["visual"], s), crumbs, banner=banner)
     who = photo_split(s, sec(head_sec("Who it is for", "Built for people like you", left=True) + ticks(s["audience"]), "white"))
-    gets = sec(head_sec("What you get", "What this includes") + cards([info_card("i-check", t, d) for t, d in s["gets"]]))
+    gets = "" if s["slug"] == "custom-solutions" else sec(head_sec("What you get", "What this includes") + cards([info_card("i-check", t, d) for t, d in s["gets"]]))
     how = sec(head_sec("How it works", "A clear path from first call to results") + steps(s["steps"]), "white")
     plan = ""
     conf = sec(head_sec("Good to know", "What we confirm up front", left=True) + ticks(s["confirm"]), "deep")

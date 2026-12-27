@@ -378,3 +378,28 @@ div.eo-page{background:transparent}
 .eo-nx-strip span{color:#cfe3ea;font-size:.95rem;line-height:1.45}
 .eo-nx-strip .btn{justify-self:start;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;padding:13px 22px;border-radius:12px;font:800 .95rem var(--eo-head);background:linear-gradient(180deg,#e9d3a2,#c8a96b);color:#241a08}
 .eo-sec.nxd{background:#071c32;padding:36px 0}
+
+/* Custom dashboard laptop (Custom Solutions hero) */
+.dk-fig{margin:0;width:100%}
+.dk-laptop{filter:drop-shadow(0 22px 36px rgba(0,0,0,.45))}
+.dk-screen{display:grid;grid-template-columns:120px 1fr;background:#07182a;border:8px solid #0f2a44;border-radius:14px 14px 0 0;overflow:hidden;aspect-ratio:16/10;text-align:left;color:#e6f0f5;box-shadow:0 0 40px rgba(42,217,200,.25)}
+.dk-side{background:#04101c;padding:10px 8px;border-right:1px solid rgba(255,255,255,.08)}
+.dk-side b{display:block;font:800 .6rem var(--eo-head);color:#e6cf9f;letter-spacing:.14em;margin-bottom:10px}
+.dk-side ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.dk-side li{display:flex;align-items:center;gap:6px;font-size:.58rem;padding:5px 6px;border-radius:6px;color:#b7cfd8}
+.dk-side li.on{background:rgba(42,217,200,.16);color:#fff}
+.dk-side .icon{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.dk-main{padding:10px 12px;display:grid;gap:8px;align-content:start}
+.dk-top{display:flex;justify-content:space-between;align-items:center}
+.dk-top h4{font:800 .8rem var(--eo-head);color:#fff;margin:0}.dk-top span{font-size:.5rem;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:2px 7px;color:#b7cfd8}
+.dk-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.dk-tiles div{background:rgba(255,255,255,.07);border-radius:7px;padding:6px}.dk-tiles small{display:block;font-size:.48rem;color:#b7cfd8}.dk-tiles b{font:800 .95rem var(--eo-head);color:#fff}
+.dk-panels{display:grid;grid-template-columns:1.2fr 1fr;gap:6px}
+.dk-panels>div{background:rgba(255,255,255,.07);border-radius:7px;padding:8px}
+.dk-panels h5{font:800 .55rem var(--eo-head);color:#fff;margin:0 0 6px}
+.dk-panels i{display:block;height:7px;border-radius:4px;background:linear-gradient(90deg,#2ad9c8,#c8a96b);margin-bottom:6px}
+.dk-panels p{font-size:.5rem;color:#b7cfd8;margin:0 0 5px;padding-left:8px;border-left:2px solid #2ad9c8}
+.dk-base{height:12px;background:linear-gradient(#cfd8df,#8f9eaa);border-radius:0 0 14px 14px;margin:0 -4%}
+.dk-fig .eo-cap{color:#cfe3ea}
+@media(max-width:520px){.dk-screen{grid-template-columns:84px 1fr}.dk-side li{font-size:.5rem}.dk-tiles b{font-size:.8rem}}
+.dk-screen{aspect-ratio:16/9.2}
