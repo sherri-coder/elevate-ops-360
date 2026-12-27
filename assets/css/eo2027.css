@@ -346,3 +346,24 @@ html{scroll-behavior:smooth}
 .mk-photo.sm{background-image:url(/assets/stock/home-kitchen.jpg)}
 .mk-hero{background:linear-gradient(130deg,rgba(6,23,40,.88),rgba(5,37,58,.82)),url(/assets/stock/home-living.jpg) center/cover}
 .mk-hero h4{color:#fff}.mk-hero p{color:#cfe3ea}
+
+/* Elevate Academy home section */
+.eo-acad{background:linear-gradient(130deg,#061728,#05253a 56%,#063b49);color:#fff;padding:clamp(52px,7vw,96px) 0}
+.eo-acad-grid{display:grid;gap:40px;align-items:center}
+@media(min-width:960px){.eo-acad-grid{grid-template-columns:1.15fr 1fr}}
+.eo-acad h2{color:#fff;font:800 clamp(1.9rem,3.6vw,2.9rem)/1.1 var(--eo-head);letter-spacing:-.02em;margin:8px 0 14px}
+.eo-acad .eo-lede{color:#cfe3ea;max-width:60ch}
+.eo-acad-list{list-style:none;margin:20px 0 24px;padding:0;display:grid;gap:12px}
+.eo-acad-list li{display:flex;gap:12px;align-items:flex-start;color:#cfe3ea}
+.eo-acad-list .icon{width:26px;height:26px;flex:none;color:#2ad9c8;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.eo-acad-list b{display:block;color:#fff;font-family:var(--eo-head)}
+.eo-acad .eo-photo{max-width:none;border:1px solid rgba(230,207,159,.55)}
+.eo-acad-form{margin-top:26px;max-width:520px}
+.eo-acad-form label{display:block;font:800 .95rem var(--eo-head);color:#e6cf9f;margin-bottom:8px}
+.eo-acad-form .row{display:flex;gap:10px;flex-wrap:wrap}
+.eo-acad-form input[type=email]{flex:1 1 220px;padding:13px 14px;border-radius:12px;border:1.5px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);color:#fff;font:400 1rem var(--eo-body)}
+.eo-acad-form input::placeholder{color:#b7cfd8}
+.eo-acad-form input:focus-visible{outline:3px solid #e6cf9f;outline-offset:2px}
+.eo-acad-form small{display:block;margin-top:8px;color:#b7cfd8}
+.eo-acad .hp{position:absolute;left:-9999px}
+.eo-acad .eo-kicker{color:#e6cf9f}

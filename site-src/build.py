@@ -252,6 +252,16 @@ def legacy_sec(sid):
     m = re.search(r'<section class="[^"]*" id="%s".*?</section>' % sid, LEGACY_HOME, re.S)
     return m.group(0).replace('AgentLink','Elevate Marketing').replace('scoped to your needs','built around your needs').replace('href="#solutions"', 'href="/solutions/"').replace('href="#top"','href="/"').replace('href="#consult"','href="'+CAL+'"')
 
+def academy_section():
+    form = f'''<form class="eo-acad-form" action="{FORM}" method="POST"><input type="hidden" name="_subject" value="Elevate Academy updates signup"><input type="hidden" name="source" value="home-academy-signup"><p class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p><label for="acad-email">Get training dates and Academy news</label><div class="row"><input id="acad-email" type="email" name="email" required autocomplete="email" placeholder="Your email"><button class="btn btn-gold" type="submit">Join the list</button></div><small>We email training dates and Academy news. Reply to any email to unsubscribe.</small></form>'''
+    return f'''<section class="eo-acad" id="academy"><div class="eo-wrap eo-acad-grid"><div>
+<span class="eo-kicker">Elevate Academy</span><h2>Learn to put AI to work in your business.</h2>
+<p class="eo-lede">Live training, recordings and hands-on learning to help you and your team adopt, optimize and get results. Join the Elevate Ops 360 learning community.</p>
+<ul class="eo-acad-list"><li>{ic("i-play")}<span><b>Live training</b> Elevate Live, Thursdays at 7:30 PM Eastern, starting January 7, 2027.</span></li><li>{ic("i-cap")}<span><b>Training videos</b> Watch recordings and learn at your own pace.</span></li><li>{ic("i-cal")}<span><b>Events calendar</b> See what is coming up and save your spot.</span></li></ul>
+<div class="eo-cta-row"><a class="btn btn-teal" href="/academy/" data-track="home-academy">Explore Elevate Academy</a><a class="btn btn-ghost-light" href="/live/" data-track="home-academy-live">See upcoming training</a></div>
+{form}</div>
+<img class="eo-photo" src="/assets/card-academy.jpg" alt="Conference room set up for a training session" width="640" height="397" loading="lazy" decoding="async"></div></section>'''
+
 def home():
     hero_m = re.search(r'<section class="hero" id="top">.*?</section>\s*<a class="training-bar".*?</a>', LEGACY_HOME, re.S)
     hero_h = hero_m.group(0)
@@ -267,7 +277,7 @@ def home():
         info_card("i-shield","Agreed support","Support and maintenance terms are written into your agreement.")]) + '<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-ghost" href="/training-support/">Training and support</a></div>', "white")
     schema = {"@context": "https://schema.org", "@type": "Organization", "name": "Elevate Ops 360", "url": SITE, "logo": SITE + "/logo-web.png", "email": EMAIL}
     body = (hero_h + '<div class="eo-page">' + sols + '</div>' + legacy_sec("crm-services") + legacy_sec("nexus") + legacy_sec("works-with") + legacy_sec("more-how") + legacy_sec("marblism")
-            + '<div class="eo-page">' + tr + cta_band("Let's talk about your business.") + '</div>')
+            + '<div class="eo-page">' + academy_section() + tr + cta_band("Let's talk about your business.") + '</div>')
     page("/", "Business Technology Built Around You", "Elevate Ops 360 builds custom applications, improves CRM performance, develops lead generation systems and helps teams put AI employees to work.", body, schema=schema, legacy_css=True, body_class="")
 
 def solutions_index():
