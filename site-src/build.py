@@ -33,12 +33,12 @@ def header(current=""):
     def link(href, label): return f'<li><a href="{href}"{cur(href)}>{label}</a></li>'
     sol_items = [("/solutions/", "All solutions", "The full Elevate Ops 360 portfolio")] + [(surl(x), x["name"], "") for x in SOLUTIONS]
     acad_items = [("/academy/", "Elevate Academy", "Learning resources and events"), ("/live/", "Elevate Live", "Live training sessions"), ("/training-support/", "Training &amp; Support", "Training for you and your team")]
-    co_items = [("/how-it-works/", "How It Works", ""), ("/who-we-work-with/", "Who We Work With", ""), ("/about/", "About", ""), ("/nexus/", "Technology: Nexus", ""), ("/contact/", "Contact", "")]
+    co_items = [("/how-it-works/", "How It Works", ""), ("/who-we-work-with/", "Who We Work With", ""), ("/about/", "About", ""), ("/faq/", "FAQ", ""), ("/nexus/", "Technology: Nexus", ""), ("/contact/", "Contact", "")]
     return f'''<header class="eo-chrome eo-header"><div class="eo-wrap"><nav class="eo-nav" aria-label="Primary">
 <a class="eo-brand" href="/" aria-label="Elevate Ops 360 home"><img src="/assets/brand/eo360-mark.svg" alt="" width="46" height="48"><span>Elevate <span>Ops 360</span></span></a>
 <button class="eo-menu-btn" id="eo-menu-btn" type="button" aria-expanded="false" aria-controls="eo-links">Menu</button>
 <ul class="eo-links" id="eo-links">
-{drop(1, "Solutions", sol_items)}{link("/marblism/", "AI Employees")}{drop(2, "Academy", acad_items)}{link("/blog/", "Blog")}{link("/affiliates/", "Affiliates")}{drop(3, "Company", co_items)}
+{drop(1, "Solutions", sol_items)}{link("/marblism/", "Marblism")}{drop(2, "Academy", acad_items)}{link("/blog/", "Blog")}{link("/affiliates/", "Affiliates")}{drop(3, "Company", co_items)}
 <li class="eo-cta-m"><a class="eo-btn" href="{CAL}" data-track="nav-book-mobile">Book a Strategy Call</a></li>
 </ul>
 <a class="eo-btn eo-btn-sm" href="{CAL}" data-track="nav-book">Book a Strategy Call</a>
@@ -49,7 +49,7 @@ def footer():
     return f'''<footer class="eo-chrome eo-footer"><div class="eo-wrap"><div class="eo-foot-grid">
 <div><a class="eo-brand" href="/" aria-label="Elevate Ops 360 home"><img src="/assets/brand/eo360-mark.svg" alt="" width="46" height="48"><span>Elevate <span>Ops 360</span></span></a><p>{FOOT_LINE}</p></div>
 <div><h3>Solutions</h3><ul>{sol}</ul></div>
-<div><h3>Company</h3><ul><li><a href="/how-it-works/">How It Works</a></li><li><a href="/training-support/">Training &amp; Support</a></li><li><a href="/who-we-work-with/">Who We Work With</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="/how-it-works/">How It Works</a></li><li><a href="/training-support/">Training &amp; Support</a></li><li><a href="/who-we-work-with/">Who We Work With</a></li><li><a href="/about/">About</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact</a></li><li><a href="/blog/">Blog</a></li></ul></div>
 <div><h3>Resources</h3><ul><li><a href="/academy/">Elevate Academy</a></li><li><a href="/live/">Elevate Live</a></li><li><a href="/nexus/">Technology: Nexus</a></li><li><a href="/affiliates/">Affiliates</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{CAL}">Book a Strategy Call</a></li></ul></div>
 </div>
 <div class="eo-legal"><span>&copy; 2027 Elevate Ops 360. All rights reserved.</span><span><a href="/privacy.html">Privacy</a></span></div>
@@ -176,9 +176,15 @@ def vis(kind, s=None):
 
 # ---------------- pages ----------------
 def marketing_mockups():
-    qr = "".join('<i class="on"></i>' if (i*7+i//3) % 3 else '<i></i>' for i in range(81))
-    laptop = f'''<figure class="mk-fig"><div class="mk-laptop" role="img" aria-label="Illustration of an agent website on a laptop, sample content"><div class="mk-screen"><div class="mk-nav"><b>Your Name</b><span>Buy</span><span>Sell</span><span>Contact</span></div><div class="mk-hero"><h4>Find your next home</h4><p>Your brokerage | Your market</p><span class="mk-btn">Book a call</span></div><div class="mk-cards"><div><i></i><b>Featured listing</b></div><div><i></i><b>Featured listing</b></div><div><i></i><b>Featured listing</b></div></div></div><div class="mk-base"></div></div><figcaption>Agent and property websites</figcaption></figure>'''
-    flyer = f'''<figure class="mk-fig"><div class="mk-flyer" role="img" aria-label="Illustration of an open house flyer with a QR code, sample content"><div class="mk-band">OPEN HOUSE</div><div class="mk-photo">{ic("i-home")}</div><h4>Sample listing address</h4><p>Saturday, 1 to 3 PM</p><ul><li>Bedrooms and baths</li><li>Neighborhood highlights</li><li>Your brokerage logo</li></ul><div class="mk-foot"><div class="mk-qr">{qr}</div><span><b>Your Name</b>Scan for details</span></div></div><figcaption>Listing flyers with QR codes</figcaption></figure>'''
+    import random
+    rnd = random.Random(7)
+    def _on(i):
+        r, c = divmod(i, 9)
+        if (r < 3 and c < 3) or (r < 3 and c > 5) or (r > 5 and c < 3): return (r in (0,2) or c in (0,2) or (r==1 and c==1)) if (r<3 and c<3) or (r<3 and c>5) or (r>5 and c<3) else False
+        return rnd.random() > .5
+    qr = "".join('<i class="on"></i>' if _on(i) else '<i></i>' for i in range(81))
+    laptop = f'''<figure class="mk-fig"><div class="mk-laptop" role="img" aria-label="Illustration of an agent website on a laptop, sample content"><div class="mk-screen"><div class="mk-nav"><b>Your Name</b><span>Buy</span><span>Sell</span><span>Contact</span></div><div class="mk-hero"><h4>Find your next home</h4><p>Your brokerage | Your market</p><span class="mk-btn">Book a call</span></div><div class="mk-cards"><div><i class="p1"></i><b>Featured listing</b></div><div><i class="p2"></i><b>Featured listing</b></div><div><i class="p3"></i><b>Featured listing</b></div></div></div><div class="mk-base"></div></div><figcaption>Agent and property websites</figcaption></figure>'''
+    flyer = f'''<figure class="mk-fig"><div class="mk-flyer" role="img" aria-label="Illustration of an open house flyer with a QR code, sample content"><div class="mk-band">OPEN HOUSE</div><div class="mk-photo"></div><h4>Sample listing address</h4><p>Saturday, 1 to 3 PM</p><ul><li>Bedrooms and baths</li><li>Neighborhood highlights</li><li>Your brokerage logo</li></ul><div class="mk-foot"><div class="mk-qr">{qr}</div><span><b>Your Name</b>Scan for details</span></div></div><figcaption>Listing flyers with QR codes</figcaption></figure>'''
     phone = '''<figure class="mk-fig"><div class="mk-phone" role="img" aria-label="Illustration of a campaign page on a phone, sample content"><div class="mk-notch"></div><div class="mk-pscreen"><span class="mk-tag">Just sold</span><div class="mk-photo sm"></div><h4>What is your home worth?</h4><p>Get a free home value from Your Name.</p><div class="mk-field">Name</div><div class="mk-field">Email</div><span class="mk-btn full">Get my home value</span></div></div><figcaption>Campaign pages and forms</figcaption></figure>'''
     return sec(head_sec("See it", "Your marketing, looking like one brand", "A few examples of what you can put in front of clients.") + f'<div class="mk-grid">{laptop}{flyer}{phone}</div>' + eo_label(), "deep")
 
@@ -314,6 +320,15 @@ def about():
         info_card("i-cap","Teach, do not just deliver","We train your team so the work keeps paying off.")])) + cta_band("Let's see if we are a fit.")
     page("/about/", "About", "Elevate Ops 360 is a business technology company founded by Sherri Parsons, with deep experience in real estate.", body)
 
+def faq_page():
+    from faq_items import FAQ_ITEMS
+    items = [(q, "<p>" + a + "</p>") for q, a in FAQ_ITEMS]
+    items += [("What does Elevate Ops 360 offer?", "<p>Eight solutions: Custom Solutions, CRM Analysis and Cleanup, Lead Generation, Transaction Coordination Pro, Elevate Marketing, AI Workforce Solutions, Email and Newsletter Solutions, and CRM Services. See the <a href=\"/solutions/\">solutions overview</a>.</p>"),
+              ("Do you provide training?", "<p>Yes. We offer individual and team training, plus Elevate Academy and Elevate Live. See <a href=\"/training-support/\">Training and Support</a>.</p>")]
+    h = hero("Common questions, answered.", "Straight answers about how we work, what we do and what to expect. Do not see yours? Book a strategy call or send us a note.", "FAQ", ctas=False)
+    body = h + sec(head_sec("Questions", "What people ask us most") + faq(items), "white") + cta_band("Still have a question?")
+    page("/faq/", "Frequently Asked Questions", "Answers to common questions about Elevate Ops 360: who we work with, Nexus, CRMs, permissions, strategy calls and Marblism.", body)
+
 def contact():
     opts = "".join(f'<option>{plain(s["name"])}</option>' for s in SOLUTIONS)
     form = f'''<form class="eo-form" action="{FORM}" method="POST"><input type="hidden" name="_subject" value="New website inquiry (Contact page)"><input type="hidden" name="source" value="contact-page"><p class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
@@ -350,7 +365,7 @@ def redirect(old, new):
 ''')
 
 def sitemap():
-    pages = ["/", "/solutions/"] + [surl(s) for s in SOLUTIONS if s["index"]] + ["/how-it-works/", "/training-support/", "/who-we-work-with/", "/about/", "/contact/", "/nexus/", "/academy/", "/live/", "/affiliates/", "/blog/"]
+    pages = ["/", "/solutions/"] + [surl(s) for s in SOLUTIONS if s["index"]] + ["/how-it-works/", "/training-support/", "/who-we-work-with/", "/about/", "/faq/", "/contact/", "/nexus/", "/academy/", "/live/", "/affiliates/", "/blog/"]
     urls = "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in pages)
     post = '{% for post in site.posts %}  <url><loc>https://www.elevateops360.com{{ post.url }}</loc><lastmod>{{ post.date | date: "%Y-%m-%d" }}</lastmod></url>\n{% endfor %}'
     w("sitemap.xml", f'---\nlayout: null\n---\n<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}{post}</urlset>\n')
@@ -413,7 +428,7 @@ def includes():
 if __name__ == "__main__":
     home(); solutions_index()
     for s in SOLUTIONS: solution_page(s)
-    how_it_works(); training(); who(); about(); contact()
+    how_it_works(); training(); who(); about(); faq_page(); contact()
     for o, n in REDIRECTS.items(): redirect(o, n)
     includes(); sitemap(); legacy()
     print("\n".join(WRITTEN))

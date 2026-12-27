@@ -325,10 +325,10 @@ html{scroll-behavior:smooth}
 .mk-btn{display:inline-block;background:linear-gradient(180deg,#e9d3a2,#c8a96b);color:#241a08;font:800 .6rem var(--eo-head);padding:5px 10px;border-radius:7px}
 .mk-btn.full{display:block;text-align:center;padding:8px;font-size:.7rem;margin-top:8px}
 .mk-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px;background:#f7f4ef}
-.mk-cards div{background:#fff;border-radius:6px;padding:5px;font-size:.52rem}.mk-cards i{display:block;height:38px;border-radius:4px;background:linear-gradient(135deg,#cfe3ea,#e6cf9f);margin-bottom:4px}
+.mk-cards div{background:#fff;border-radius:6px;padding:5px;font-size:.52rem}.mk-cards i{display:block;height:38px;border-radius:4px;background:#cfe3ea center/cover;margin-bottom:4px}.mk-cards i.p1{background-image:url(/assets/stock/home-exterior.jpg)}.mk-cards i.p2{background-image:url(/assets/stock/home-living.jpg)}.mk-cards i.p3{background-image:url(/assets/stock/home-kitchen.jpg)}
 .mk-flyer{background:#fff;border:1px solid var(--eo-line);border-radius:6px;box-shadow:0 18px 40px rgba(5,20,38,.2);padding-bottom:12px;overflow:hidden;text-align:left;max-width:290px;margin:0 auto}
 .mk-band{background:#04101c;color:#e6cf9f;font:800 1rem var(--eo-head);letter-spacing:.2em;text-align:center;padding:10px}
-.mk-photo{height:130px;background:linear-gradient(135deg,#bcd7e2,#e6cf9f);display:flex;align-items:center;justify-content:center;color:#0a2745}.mk-photo .icon{width:54px;height:54px}.mk-photo.sm{height:90px;border-radius:8px;margin:8px 0}
+.mk-photo{height:130px;background:#bcd7e2 url(/assets/stock/home-exterior.jpg) center/cover;display:flex;align-items:center;justify-content:center;color:#0a2745}.mk-photo .icon{width:54px;height:54px}.mk-photo.sm{height:90px;border-radius:8px;margin:8px 0}
 .mk-flyer h4{font:800 1.05rem var(--eo-head);margin:12px 14px 2px}.mk-flyer p{margin:0 14px 6px;font-size:.8rem;color:var(--eo-slate)}
 .mk-flyer ul{margin:0 14px 10px;padding-left:16px;font-size:.78rem;color:var(--eo-ink)}
 .mk-foot{display:flex;align-items:center;gap:12px;margin:0 14px;padding-top:10px;border-top:1px solid var(--eo-line)}
@@ -343,3 +343,6 @@ html{scroll-behavior:smooth}
 .eo-photo-split{display:grid;gap:36px;align-items:center}
 @media(min-width:900px){.eo-photo-split{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 .eo-photo{width:100%;height:auto;max-width:560px;border-radius:18px;box-shadow:0 18px 50px rgba(5,20,38,.14);justify-self:center;object-fit:cover}
+.mk-photo.sm{background-image:url(/assets/stock/home-kitchen.jpg)}
+.mk-hero{background:linear-gradient(130deg,rgba(6,23,40,.88),rgba(5,37,58,.82)),url(/assets/stock/home-living.jpg) center/cover}
+.mk-hero h4{color:#fff}.mk-hero p{color:#cfe3ea}
