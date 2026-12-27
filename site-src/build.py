@@ -242,7 +242,7 @@ def crm_industries_section():
     cols = "".join(f'<div class="eo-panel"><span class="eo-ico">{ic(i)}</span><h3>{t}</h3>{ticks(items)}</div>' for i, t, items in data)
     return sec(head_sec("For your type of business", "CRM services for real estate, business and law firms", "The same careful setup, tuned to how your team works.") + f'<div class="eo-grid eo-ind">{cols}</div><p class="eo-note" style="margin:22px auto 0;max-width:760px">Need something beyond a CRM? See the <a href="/solutions/custom-solutions/#business">custom solutions we build for real estate, business and law firms</a>.</p>', "deep")
 
-STREAMLINED = {"custom-solutions", "crm-analysis-cleanup"}
+STREAMLINED = {"custom-solutions", "crm-analysis-cleanup", "lead-generation", "transaction-coordination-pro", "elevate-marketing", "email-newsletter", "crm-services"}
 
 def solution_page(s):
     if s["slug"] in URL_OVERRIDE: return
@@ -268,7 +268,8 @@ def solution_page(s):
         showcase = sec('<div class="eo-head"><h2>Technology should support your people, not become another job.</h2><p>We choose the approach around the problem. Depending on the work, that may involve CRM improvements, automation, reporting, training or AI-assisted tools with appropriate human review. We will discuss what fits your systems and permissions before proposing a solution.</p></div>', "")
     ind = industries_section() if s["slug"] == "custom-solutions" else (crm_industries_section() if s["slug"] == "crm-services" else "")
     if s["slug"] in STREAMLINED:
-        body = h + who + gets + ind + rel + f + cta_band()
+        note = '<section class="eo-sec white tight"><div class="eo-wrap"><p class="eo-note" style="margin:0 auto;max-width:820px">Results depend on your market, your offer and your follow-up, and we do not guarantee leads. Outreach goes only to people you have permission to contact.</p></div></section>' if s["slug"] == "lead-generation" else ""
+        body = h + showcase + who + gets + note + ind + rel + f + cta_band()
     else:
         body = h + showcase + (f'<div class="promo" data-promo="webinar"></div>' if s["slug"] == "ai-workforce" else "") + who + gets + ind + mb + how + plan + conf + f + rel + cta_band()
     page(path, s["title"], s["desc"], body, noindex=not s["index"], schema=schema, extra_js=extra)
