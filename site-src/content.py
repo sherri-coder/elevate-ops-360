@@ -36,7 +36,7 @@ SOLUTIONS = [
        ("Who owns what we build?","Ownership, hosting, maintenance and handoff terms are agreed in writing before work starts, so there are no surprises."),
        ("Do you only work with real estate?","No. Real estate is our flagship market, and custom solutions serve businesses across industries."),
        ("Can you connect it to my CRM?","Often yes. Platform support and the access we need are confirmed during scoping.")],
-  visual="custom", related=["crm-services","ai-workforce","agentlink"]),
+  visual="custom", related=["crm-services","ai-workforce","elevate-marketing"]),
 
  dict(slug="crm-analysis-cleanup", name="CRM Analysis &amp; Cleanup", icon="i-chart", status="available", index=True,
   problem="You suspect leads are slipping through, but you cannot see where.",
@@ -57,17 +57,17 @@ SOLUTIONS = [
          ("Report","You receive findings in plain language, with the data behind them."),
          ("Plan","We propose changes in priority order, with the effort and benefit of each."),
          ("Clean up, with approval","Cleanup actions happen only after you approve a defined scope, and we verify the results.")],
-  confirm=["Analysis is read only. Cleanup requires your scoped approval and is verified afterward.","We separate missing data from true zeros, outreach gaps from poor lead quality, and active clients from dormant prospects, so findings are not misleading.","Platform support and the access we need are confirmed before we scope your analysis."],
+  confirm=["Analysis is read only. Cleanup happens only after you approve the specific changes, and it is verified afterward.","We separate missing data from true zeros, outreach gaps from poor lead quality, and active clients from dormant prospects, so findings are not misleading.","Platform support and the access we need are confirmed before we scope your analysis."],
   faq=[("Will you change my CRM data?","Not during analysis. Changes happen only after you approve a specific scope, and we verify the results."),
        ("Which CRMs do you work with?","Tell us which platform you use. We confirm support and the permissions we need during scoping."),
        ("What do I receive at the end?","A written findings report, a lead source scorecard and a prioritized action plan.")],
   visual="crm", related=["crm-services","lead-generation","ai-workforce"]),
 
- dict(slug="lead-generation", name="Lead Generation", icon="i-funnel", status="pilot", index=True,
+ dict(slug="lead-generation", name="Lead Generation", icon="i-funnel", status="available", index=True,
   problem="You need a steady flow of qualified prospects, not a stack of random names.",
   short="Targeted prospect research, enrichment and segmentation, delivered into your CRM ready to work.",
   title="Lead Generation | Targeted Prospect Research Delivered to Your CRM",
-  desc="Targeted prospect research, enrichment, segmentation and CRM delivery, scoped to your market. Real estate use cases include property and distressed-owner prospecting.",
+  desc="Targeted prospect research, enrichment, segmentation and CRM delivery, tailored to your market. Real estate use cases include property and distressed-owner prospecting.",
   h1="Prospects worth calling, delivered where you work.",
   lede="We research and build targeted prospect lists for your market, enrich and segment them, and deliver them into your CRM so your team can start conversations the same day.",
   audience=["Agents and teams prospecting for sellers, buyers or investors","Investors looking for property owners in specific situations","Businesses that want a defined audience instead of broad advertising"],
@@ -85,8 +85,7 @@ SOLUTIONS = [
   faq=[("Do you guarantee leads?","No. We deliver researched, segmented prospects. What happens next depends on your outreach and your market."),
        ("Where does the data come from?","Sources are confirmed for each project, including licensing, accuracy and consent considerations."),
        ("Can you follow up on my behalf?","Outreach is planned with you. Where AI employees help with follow-up, see AI Workforce Solutions.")],
-  visual="leads", related=["crm-analysis-cleanup","ai-workforce","crm-services"],
-  status_note="Lead generation is delivered as a scoped engagement. We confirm data sources, requirements and what you will receive before work begins."),
+  visual="leads", related=["crm-analysis-cleanup","ai-workforce","crm-services"]),
 
  dict(slug="transaction-coordination-pro", name="Transaction Coordination Pro", icon="i-doc", status="development", index=False,
   problem="Deadlines, documents and signatures live in too many places.",
@@ -112,34 +111,39 @@ SOLUTIONS = [
   faq=[("Is it available now?","Not yet. It is in development and we are planning a focused pilot."),
        ("Does it review contracts for legal issues?","No. It flags missing or inconsistent items for a person to review. It is not legal review."),
        ("Can I see a demo?","We can talk through the proposed workflow on a strategy call. We do not present mockups as a working product.")],
-  visual="tcp", related=["agentlink","crm-services","email-newsletter"],
+  visual="tcp", related=["elevate-marketing","crm-services","email-newsletter"],
   status_note="In development. Details on this page describe a proposed workflow and may change. It is not yet available for general use."),
 
- dict(slug="agentlink", name="AgentLink", icon="i-link", status="available", index=True,
+ dict(slug="elevate-marketing", name="Elevate Marketing", icon="i-link", status="available", index=True,
   problem="Your marketing looks different every time, and your client resources are scattered.",
-  short="A real estate marketing workspace: your agent page, campaign pages, forms and client resources in one place.",
-  title="AgentLink | Real Estate Agent Marketing Workspace",
-  desc="AgentLink is a real estate marketing workspace with your agent page, campaign pages with QR codes, forms and bookings, client resources and a leads inbox with CRM handoff.",
-  h1="One link for your whole real estate presence.",
-  lede="AgentLink gives agents a polished marketing workspace: an agent page, campaign pages with QR codes, forms and bookings, client resources, and a leads inbox that hands off to your CRM.",
-  audience=["Individual agents who want a professional, consistent online presence","Teams that want every agent's marketing to look and work the same way","Agents running open house, listing and just sold campaigns"],
-  gets=[("Agent page","A clean, branded page that introduces you and gives people a way to reach you."),
-        ("Campaign pages with QR codes","Pages for listings, open houses and offers, ready to share in print and online."),
+  short="Your agent website, property sites, flyers, campaigns, guides and newsletters in one branded marketing workspace.",
+  title="Elevate Marketing | Real Estate Websites, Flyers and Campaigns",
+  desc="Elevate Marketing is a real estate marketing workspace: agent and property websites, listing flyers with QR codes, campaign pages, client guides, newsletters, forms and a leads inbox with CRM handoff.",
+  h1="One workspace for your whole real estate presence.",
+  lede="Elevate Marketing gives agents and teams a polished, branded marketing workspace: agent and property websites, listing flyers with QR codes, campaign pages, client guides, newsletters, forms and a leads inbox that hands off to your CRM.",
+  audience=["Individual agents who want a professional, consistent online presence","Teams and brokerages that want every agent's marketing to look and work the same way","Agents running open house, listing and just sold campaigns"],
+  gets=[("Agent website","A responsive, branded website that introduces you and works on desktop and mobile."),
+        ("Property websites","A dedicated website for a listing, ready to share and easy to update."),
+        ("Website templates","Browse and preview real estate website templates, then make one yours."),
+        ("Listing flyers","For sale, open house, under contract and just sold flyers, created from your listing."),
+        ("QR codes","Add a QR code to a flyer or sign that sends people to the right page."),
+        ("Campaign pages","Pages for listings, open houses and offers, ready to share in print and online."),
+        ("Guides and client resources","Digital and PDF guides your clients can read online, download or receive by email."),
+        ("Newsletters and email","Branded newsletters that keep you in front of clients and prospects."),
+        ("Brand, logo and service areas","Your brokerage logo, your colors and the areas you serve, applied across everything."),
         ("Forms and bookings","Capture inquiries and appointments without sending people to a dozen different tools."),
-        ("Client resources","Guides and resources your clients can use, in one place."),
         ("Leads inbox","Every inquiry in one view, so none are missed."),
         ("CRM handoff","Leads can be passed to your CRM, with Follow Up Boss and BoldTrail among supported hand-offs.")],
-  steps=[("Choose","Tell us about your brand and the campaigns you run."),
-         ("Set up","We configure your page and campaign templates."),
-         ("Connect","We connect forms, bookings and your CRM hand-off."),
-         ("Launch","Share your link and campaign pages."),
+  steps=[("Choose","Tell us about your brand, your market and the campaigns you run."),
+         ("Set up","We configure your website, templates and campaign materials."),
+         ("Connect","We connect forms, bookings, email and your CRM hand-off."),
+         ("Launch","Share your website, flyers and campaign pages."),
          ("Improve","We help you refine as you learn what works.")],
-  confirm=["The features listed here are available today. Which ones apply to your setup is confirmed on your discovery call.","We are exploring expansion, including responsive agent and property websites, template search and preview, and additional campaign material types. These are planned, not promised.","Team accounts, per-property pricing, IDX and analytics are being validated and are not part of what we offer today."],
-  planned=["Responsive agent and property websites","Brokerage logos and service areas","Template search and preview","Digital guides and additional campaign materials","Newsletter and email workflows"],
-  faq=[("What is available today?","Agent page, campaign pages with QR codes, forms and bookings, client resources, a leads inbox and CRM handoff. We confirm details for your setup on a discovery call."),
+  confirm=["We confirm which features apply to your setup on your discovery call.","Your CRM connection is confirmed for your platform during setup.","Team and brokerage accounts, and any MLS or IDX search connection, are discussed and confirmed for your situation."],
+  faq=[("What does it include?","Agent and property websites, website templates, listing flyers with QR codes, campaign pages, digital and PDF guides, newsletters, forms and bookings, a leads inbox and CRM handoff."),
        ("Will it work with my CRM?","Follow Up Boss and BoldTrail are among the supported hand-offs. Tell us which CRM you use and we confirm."),
-       ("What is coming next?","We are exploring more templates and property websites. Items marked planned on this page are not yet available.")],
-  visual="agentlink", related=["email-newsletter","crm-services","transaction-coordination-pro"]),
+       ("Can it link to my brokerage's search pages?","Yes. Your website can link out to your brokerage's home search so visitors see your brand first.")],
+  visual="agentlink", related=["crm-services","ai-workforce","custom-solutions"]),
 
  dict(slug="ai-workforce", name="AI Workforce Solutions", icon="i-bot", status="available", index=True,
   problem="You signed up for AI tools, but they are not doing real work yet.",
@@ -185,10 +189,10 @@ SOLUTIONS = [
          ("Shape","We define the templates, segments and sending approach."),
          ("Validate","We confirm sending domains, consent handling and reporting."),
          ("Launch","We set up and test before your first send.")],
-  confirm=["This solution is planned and not yet available as a packaged offering.","We are still deciding whether it will be standalone or paired with other solutions such as AgentLink.","We publish only features that have been approved and tested."],
+  confirm=["This solution is planned and not yet available as a packaged offering.","We are still deciding whether it will be standalone or paired with other solutions such as Elevate Marketing.","We publish only features that have been approved and tested."],
   faq=[("Can I get this today?","It is not packaged yet. Tell us what you need and we will let you know how we can help now and what is coming."),
        ("Will it connect to my CRM?","That is part of what we are validating. We confirm before we offer it.")],
-  visual="email", related=["agentlink","crm-services","ai-workforce"],
+  visual="email", related=["elevate-marketing","crm-services","ai-workforce"],
   status_note="Planned. Packaging is under review, and this page describes the direction, not an available product."),
 
  dict(slug="crm-services", name="CRM Services", icon="i-gear", status="available", index=True,
@@ -213,7 +217,7 @@ SOLUTIONS = [
   faq=[("Which CRM platforms do you support?","We confirm support for your specific platform and the access we need during scoping. Tell us what you use on a strategy call."),
        ("Can you migrate my data?","Yes, where your platform supports it. We verify the results with you."),
        ("What is the difference between this and CRM Analysis and Cleanup?","Analysis and Cleanup reviews what is in your database and recommends changes. CRM Services sets up, migrates, optimizes and trains. Many clients use both.")],
-  visual="crmservices", related=["crm-analysis-cleanup","ai-workforce","agentlink"]),
+  visual="crmservices", related=["crm-analysis-cleanup","ai-workforce","elevate-marketing"]),
 ]
 
 BY_SLUG = {s["slug"]: s for s in SOLUTIONS}
@@ -228,9 +232,19 @@ HOW_STEPS = [
 ]
 
 AUDIENCES = [
- ("Real estate teams","i-people","Agents and teams that want a cleaner CRM, better follow-up, marketing that looks consistent and AI help with routine work.",["crm-analysis-cleanup","agentlink","ai-workforce"]),
- ("Brokerages","i-home","Standardize tools across agents, keep data clean and give everyone the same marketing foundation.",["crm-services","agentlink","custom-solutions"]),
+ ("Real estate teams","i-people","Agents and teams that want a cleaner CRM, better follow-up, marketing that looks consistent and AI help with routine work.",["crm-analysis-cleanup","elevate-marketing","ai-workforce"]),
+ ("Brokerages","i-home","Standardize tools across agents, keep data clean and give everyone the same marketing foundation.",["crm-services","elevate-marketing","custom-solutions"]),
  ("Investors","i-chart","Prospecting, deal tracking and dashboards for people who work with property and owners.",["lead-generation","custom-solutions","crm-services"]),
  ("Developers","i-layers","Custom portals, trackers and reporting for projects and parcels.",["custom-solutions","ai-workforce","crm-services"]),
  ("Other businesses","i-brief","Service businesses and professional practices that need custom tools, a tidy CRM or AI employees. Share what you do and we will tell you honestly whether we are a fit.",["custom-solutions","ai-workforce","crm-services"]),
 ]
+
+# Not done yet: kept out of the public site until Sherri says they are ready.
+HIDDEN = {"transaction-coordination-pro", "email-newsletter"}
+PUBLIC = [x for x in SOLUTIONS if x["slug"] not in HIDDEN]
+# AI Workforce keeps its existing Marblism page.
+URL_OVERRIDE = {"ai-workforce": "/marblism/"}
+def surl(x): return URL_OVERRIDE.get(x["slug"], "/solutions/%s/" % x["slug"])
+for _x in SOLUTIONS:
+    _x["related"] = [r for r in _x.get("related", []) if r not in HIDDEN]
+AUDIENCES = [(t,i,d,[r for r in rel if r not in HIDDEN]) for t,i,d,rel in AUDIENCES]

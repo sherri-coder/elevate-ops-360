@@ -4,6 +4,8 @@ Writes static HTML (served as is by GitHub Pages). Excluded from Jekyll via _con
 import os, re, sys, json
 sys.path.insert(0, os.path.dirname(__file__))
 from content import *
+SOLUTIONS_ALL = SOLUTIONS
+SOLUTIONS = PUBLIC
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 SPRITE = open(os.path.join(ROOT, "site-src", "sprite.svg")).read()
@@ -26,8 +28,8 @@ CHEV = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focus
 def header(current=""):
     drop = '<li><a href="/solutions/">All solutions<small>The full Elevate Ops 360 portfolio</small></a></li>'
     for s in SOLUTIONS:
-        cur = ' aria-current="page"' if current == "/solutions/%s/" % s["slug"] else ""
-        drop += f'<li><a href="/solutions/{s["slug"]}/"{cur}>{s["name"]}</a></li>'
+        cur = ' aria-current="page"' if current == surl(s) else ""
+        drop += f'<li><a href="{surl(s)}"{cur}>{s["name"]}</a></li>'
     def link(href, label):
         cur = ' aria-current="page"' if current == href else ""
         return f'<li><a href="{href}"{cur}>{label}</a></li>'
@@ -43,7 +45,7 @@ def header(current=""):
 </nav></div></header>'''
 
 def footer():
-    sol = "".join(f'<li><a href="/solutions/{s["slug"]}/">{s["name"]}</a></li>' for s in SOLUTIONS)
+    sol = "".join(f'<li><a href="{surl(s)}">{s["name"]}</a></li>' for s in SOLUTIONS)
     return f'''<footer class="eo-chrome eo-footer"><div class="eo-wrap"><div class="eo-foot-grid">
 <div><a class="eo-brand" href="/" aria-label="Elevate Ops 360 home"><img src="/assets/brand/eo360-mark.svg" alt="" width="46" height="48"><span>Elevate <span>Ops 360</span></span></a><p>{FOOT_LINE}</p></div>
 <div><h3>Solutions</h3><ul>{sol}</ul></div>
@@ -57,7 +59,10 @@ def footer():
 CHROME_CSS = '<link rel="stylesheet" href="/assets/css/eo2027.css">'
 CHROME_JS = '<script src="/assets/js/eo2027.js" defer></script>'
 
-def head(title, desc, path, noindex=False, schema=None):
+LEGACY_CSS = ''.join(f'<link rel="stylesheet" href="{h}">' for h in ['/styles.css','/qa-fixes.css','/hybrid.css','/round2.css','/marblism/marblism.css','/solutions.css','/services.css'])
+TRAIN_BAR_CSS = re.search(r'<style>(.*?)</style>', open(os.path.join(ROOT,'site-src','legacy-index.html')).read(), re.S).group(0)
+
+def head(title, desc, path, noindex=False, schema=None, legacy_css=False):
     url = SITE + path
     robots = '<meta name="robots" content="noindex, follow">' if noindex else ""
     ld = f'<script type="application/ld+json">{json.dumps(schema)}</script>' if schema else ""
@@ -81,14 +86,15 @@ def head(title, desc, path, noindex=False, schema=None):
 <link rel="preload" href="/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="/assets/favicon-eo360-64.png">
+{LEGACY_CSS if legacy_css else ''}{TRAIN_BAR_CSS if legacy_css else ''}
 {CHROME_CSS}
 {ld}
 </head>'''
 
-def page(path, title, desc, body, current=None, noindex=False, schema=None, extra_js=""):
+def page(path, title, desc, body, current=None, noindex=False, schema=None, extra_js="", legacy_css=False, body_class="eo-page"):
     cur = path if current is None else current
-    out = head(title, desc, path, noindex, schema) + f'''
-<body class="eo-page">
+    out = head(title, desc, path, noindex, schema, legacy_css) + f'''
+<body class="{body_class}">
 {SPRITE}
 <a class="eo-skip" href="#main">Skip to main content</a>
 {header(cur)}
@@ -122,7 +128,7 @@ def cards(items, cls=""):
     return f'<div class="eo-grid {cls}">' + "".join(items) + "</div>"
 
 def sol_card(s):
-    return f'''<a class="eo-card" href="/solutions/{s["slug"]}/" data-track="card-{s["slug"]}"><div class="eo-row"><span class="eo-ico">{ic(s["icon"])}</span>{badge(s["status"])}</div><span class="eo-prob">{s["problem"]}</span><h3>{s["name"]}</h3><p>{s["short"]}</p><span class="eo-more">Learn more {ic("i-arrow")}</span></a>'''
+    return f'''<a class="eo-card" href="{surl(s)}" data-track="card-{s["slug"]}"><div class="eo-row"><span class="eo-ico">{ic(s["icon"])}</span></div><span class="eo-prob">{s["problem"]}</span><h3>{s["name"]}</h3><p>{s["short"]}</p><span class="eo-more">Learn more {ic("i-arrow")}</span></a>'''
 
 def info_card(icon, title, text):
     return f'<div class="eo-card"><span class="eo-ico">{ic(icon)}</span><h3>{title}</h3><p>{text}</p></div>'
@@ -170,19 +176,15 @@ def vis(kind, s=None):
 
 # ---------------- pages ----------------
 def solution_page(s):
+    if s["slug"] in URL_OVERRIDE: return
     path = f"/solutions/{s['slug']}/"
     crumbs = f'<p class="eo-crumbs"><a href="/solutions/">Solutions</a> / {s["name"]}</p>'
     banner = ""
-    if s["status"] != "available" or s.get("status_note"):
-        note = s.get("status_note", "")
-        banner = f'<div class="eo-status {s["status"]}" style="margin-top:22px">{badge(s["status"])}<p>{note}</p></div>' if note else f'<div style="margin-top:18px">{badge(s["status"])}</div>'
     h = hero(s["h1"], s["lede"], s["name"], vis(s["visual"], s), crumbs, banner=banner)
     who = sec(head_sec("Who it is for", "Built for people like you", left=True) + ticks(s["audience"]), "white")
     gets = sec(head_sec("What you get", "What this includes") + cards([info_card("i-check", t, d) for t, d in s["gets"]]))
     how = sec(head_sec("How it works", "A clear path from first call to results") + steps(s["steps"]), "white")
     plan = ""
-    if s.get("planned"):
-        plan = sec(head_sec("Planned", "What we are exploring next", "These are planned expansions. They are not available today and are not promised.") + '<div class="eo-panel" style="max-width:720px;margin:0 auto">' + ticks([i + ' <span class="eo-tag planned">Planned</span>' for i in s["planned"]], "muted") + "</div>", "deep")
     conf = sec(head_sec("Good to know", "What we confirm up front", left=True) + ticks(s["confirm"]), "deep")
     f = sec(head_sec("Questions", "Frequently asked questions") + faq(s["faq"]), "white")
     rel = sec(head_sec("Related", "Often paired with") + cards([sol_card(BY_SLUG[r]) for r in s["related"]]))
@@ -214,24 +216,33 @@ def ai_extra():
         info_card("i-plug","Nexus-powered, where it fits","Our own integration technology can extend approved workflows when configuration is not enough. Optional, and confirmed per project.")]), "white")
     return team_sec + vids + native
 
+LEGACY_HOME = open(os.path.join(ROOT, "site-src", "legacy-index.html")).read()
+def legacy_sec(sid):
+    m = re.search(r'<section class="[^"]*" id="%s".*?</section>' % sid, LEGACY_HOME, re.S)
+    return m.group(0).replace('AgentLink','Elevate Marketing').replace('scoped to your needs','built around your needs').replace('href="#solutions"', 'href="/solutions/"').replace('href="#top"','href="/"').replace('href="#consult"','href="'+CAL+'"')
+
 def home():
-    h = hero('Business Technology<br><em>Built Around You.</em>', "Elevate Ops 360 builds custom applications, improves CRM performance, develops lead generation systems and helps teams put AI employees to work. We connect your tools, implement workflows and train your team to use them.", "Elevate Ops 360", vis("home"))
-    sols = sec(head_sec("Solutions", "Eight ways we help", "Find the problem you are solving. Each solution links to a page with what you get, how it works and what we confirm up front.") + cards([sol_card(s) for s in SOLUTIONS]) + '<p class="eo-note" style="margin-inline:auto;text-align:center;border:0;padding:0;margin-top:26px">Badges show where each solution stands today, so you always know what is available now and what is still coming.</p>')
+    hero_m = re.search(r'<section class="hero" id="top">.*?</section>\s*<a class="training-bar".*?</a>', LEGACY_HOME, re.S)
+    hero_h = hero_m.group(0)
+    hero_h = hero_h.replace("Practical solutions for your business", "Elevate Ops 360")
+    hero_h = re.sub(r'<h1>.*?</h1>', '<h1>Business Technology <em>Built Around You.</em></h1>', hero_h, flags=re.S)
+    hero_h = re.sub(r'<p class="lede">.*?</p>', '<p class="lede">Elevate Ops 360 builds custom applications, improves CRM performance, develops lead generation systems and helps teams put AI employees to work. We connect your tools, implement workflows and train your team to use them.</p>', hero_h, flags=re.S)
+    hero_h = hero_h.replace('href="#solutions"', 'href="/solutions/"')
+    sols = sec(head_sec("Solutions", "Six ways we help", "Find the problem you are solving. Each solution links to a page with what you get, how it works and what we confirm up front.") + cards([sol_card(x) for x in SOLUTIONS]))
     how = sec(head_sec("How we work", "Discover. Design. Build. Test. Train. Support.", "The same careful path on every project, so there are no surprises.") + steps(HOW_STEPS) + '<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-ghost" href="/how-it-works/">See how it works</a></div>', "white")
-    ex = sec(head_sec("In practice", "What it can look like", "Examples use sample data, not client information.") + cards([
-        f'<div>{vis("crm")}</div>', f'<div>{vis("agentlink")}</div>', f'<div>{vis("workforce")}</div>']), "deep")
-    who = sec(head_sec("Who we work with", "Real estate first. Built for many kinds of business.") + cards([info_card(i, t, d) for t, i, d, _ in AUDIENCES[:4]]) + '<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-ghost" href="/who-we-work-with/">See who we work with</a></div>')
     tr = sec(head_sec("Training and support", "We do not hand over tools and disappear", "Training for you and your team, written guides, and the support terms we agree on up front.") + cards([
         info_card("i-cap","Training","Individual and team sessions on your CRM, your new tools and connected AI workflows."),
         info_card("i-people","Elevate Academy and Elevate Live","Free learning resources and live sessions from the Elevate Ops 360 team."),
         info_card("i-shield","Agreed support","Support and maintenance terms are written into your agreement.")]) + '<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-ghost" href="/training-support/">Training and support</a></div>', "white")
     schema = {"@context": "https://schema.org", "@type": "Organization", "name": "Elevate Ops 360", "url": SITE, "logo": SITE + "/logo-web.png", "email": EMAIL}
-    page("/", "Business Technology Built Around You", "Elevate Ops 360 builds custom applications, improves CRM performance, develops lead generation systems and helps teams put AI employees to work.", h + sols + how + ex + who + tr + cta_band("Let's talk about your business."), schema=schema)
+    body = (hero_h + legacy_sec("services") + '<div class="eo-page">' + sols + how + '</div>' + legacy_sec("crm-services") + legacy_sec("more-solutions") + legacy_sec("nexus")
+            + '<div class="eo-page">' + tr + cta_band("Let's talk about your business.") + '</div>')
+    page("/", "Business Technology Built Around You", "Elevate Ops 360 builds custom applications, improves CRM performance, develops lead generation systems and helps teams put AI employees to work.", body, schema=schema, legacy_css=True, body_class="")
 
 def solutions_index():
-    h = hero("The complete Elevate Ops 360 portfolio.", "Eight solutions that work together. Start with the problem you want solved, and we will recommend the right place to begin.", "Solutions", ctas=True)
+    h = hero("The complete Elevate Ops 360 portfolio.", "Six solutions that work together. Start with the problem you want solved, and we will recommend the right place to begin.", "Solutions", ctas=True)
     body = h + sec(head_sec("All solutions", "Find the right starting point") + cards([sol_card(s) for s in SOLUTIONS])) + sec(head_sec("Not sure?", "Tell us the problem. We will point you.", "Most clients start with a CRM review, a custom tool, or AI employees, and add more over time.", ) + f'<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-gold" href="{CAL}">Book a Strategy Call</a></div>', "white") + cta_band()
-    page("/solutions/", "Solutions", "Custom solutions, CRM analysis and cleanup, lead generation, AgentLink, AI workforce, email and newsletters, and CRM services from Elevate Ops 360.", body)
+    page("/solutions/", "Solutions", "Custom solutions, CRM analysis and cleanup, lead generation, Elevate Marketing, AI workforce, email and newsletters, and CRM services from Elevate Ops 360.", body)
 
 def how_it_works():
     h = hero("A clear process, from first call to ongoing support.", "Every project follows the same careful path. You always know what happens next, who is doing it and what it will take.", "How it works")
@@ -242,8 +253,8 @@ def how_it_works():
            ("Train","We train the people who will use it, and leave clear guides they can come back to."),
            ("Support","We provide the support terms we agreed on, review how things are working and help you improve.")]
     body = h + sec(head_sec("Six steps", "What to expect") + steps(det), "white") + sec(head_sec("Our principles", "How we make decisions") + cards([
-        info_card("i-shield","Read first, change with approval","We analyze before we change anything, and we get your approval for scoped changes."),
-        info_card("i-check","Honest about readiness","We tell you what is available today and what is still being developed."),
+        info_card("i-shield","Read first, change with approval","We analyze before we change anything, and we get your approval for the specific changes."),
+        info_card("i-check","Clear scope","You know what is included, what it takes and who does what before work begins."),
         info_card("i-plug","Use what exists","We favor existing tools and supported integrations, and build custom only where there is a real gap."),
         info_card("i-people","You stay in control","Important steps have a person's approval, and you own the decisions.")])) + cta_band()
     page("/how-it-works/", "How It Works", "Discover, design, build or configure, test, train and support: the Elevate Ops 360 process for every project.", body)
@@ -251,7 +262,7 @@ def how_it_works():
 def training():
     h = hero("Training and support that keeps your tools working.", "A tool only helps when people use it well. We train you and your team, give you resources to keep learning and stay available as your needs change.", "Training &amp; Support")
     body = h + sec(head_sec("Training", "Learn it, then use it") + cards([
-        info_card("i-user","Individual sessions","One-on-one training on your CRM, AgentLink or your AI employees."),
+        info_card("i-user","Individual sessions","One-on-one training on your CRM, Elevate Marketing or your AI employees."),
         info_card("i-people","Team sessions","Get everyone on the same page with a session built around your process."),
         info_card("i-bot","CRM and Marblism workflows","Training can cover your CRM and connected Marblism AI employees."),
         info_card("i-doc","Written guides","Clear guides for the things you will want to look up later.")]), "white") + sec(head_sec("Keep learning", "Free resources from the team") + cards([
@@ -264,7 +275,7 @@ def who():
     h = hero("Real estate first. Built for many kinds of business.", "Real estate is our flagship market, and our custom solutions serve businesses across industries. Find yourself below, or tell us what you do.", "Who we work with")
     blocks = ""
     for t, i, d, rel in AUDIENCES:
-        blocks += f'<div class="eo-card"><span class="eo-ico">{ic(i)}</span><h3>{t}</h3><p>{d}</p><p><b>Often starts with:</b> ' + ", ".join(f'<a href="/solutions/{r}/">{plain(BY_SLUG[r]["name"])}</a>' for r in rel) + "</p></div>"
+        blocks += f'<div class="eo-card"><span class="eo-ico">{ic(i)}</span><h3>{t}</h3><p>{d}</p><p><b>Often starts with:</b> ' + ", ".join(f'<a href="{surl(BY_SLUG[r])}">{plain(BY_SLUG[r]["name"])}</a>' for r in rel) + "</p></div>"
     body = h + sec(head_sec("Our clients", "Find yourself", "We are honest about fit. If we are not the right team, we will say so.") + cards([blocks]), "white").replace('<div class="eo-grid ">', '<div class="eo-grid">') + sec('<div class="eo-panel" style="max-width:820px;margin:0 auto"><h3>Professional services</h3><p>Law firms, consultants and other professional practices can use Custom Solutions, CRM Services and AI Workforce Solutions. We tailor the approach to your confidentiality and oversight needs, and we will walk through what is possible on a call.</p></div>') + cta_band()
     page("/who-we-work-with/", "Who We Work With", "Elevate Ops 360 works with real estate teams, brokerages, investors, developers and other businesses.", body)
 
@@ -295,11 +306,12 @@ REDIRECTS = {
  "/solutions/custom-software-development/": "/solutions/custom-solutions/",
  "/solutions/crm/": "/solutions/crm-services/",
  "/solutions/real-estate/": "/solutions/crm-analysis-cleanup/",
- "/solutions/real-estate/agentlink/": "/solutions/agentlink/",
- "/solutions/real-estate/agentlink-nexus/": "/solutions/agentlink/",
+ "/solutions/real-estate/agentlink/": "/solutions/elevate-marketing/",
+ "/solutions/agentlink/": "/solutions/elevate-marketing/",
+ "/solutions/real-estate/agentlink-nexus/": "/solutions/elevate-marketing/",
  "/solutions/business/": "/solutions/custom-solutions/",
  "/solutions/legal/": "/who-we-work-with/",
- "/marblism/": "/solutions/ai-workforce/",
+ "/solutions/ai-workforce/": "/marblism/",
  "/trainyourbrain/": "/training-support/",
 }
 def redirect(old, new):
@@ -313,12 +325,22 @@ def redirect(old, new):
 ''')
 
 def sitemap():
-    pages = ["/", "/solutions/"] + [f"/solutions/{s['slug']}/" for s in SOLUTIONS if s["index"]] + ["/how-it-works/", "/training-support/", "/who-we-work-with/", "/about/", "/contact/", "/nexus/", "/academy/", "/live/", "/affiliates/", "/blog/"]
+    pages = ["/", "/solutions/"] + [surl(s) for s in SOLUTIONS if s["index"]] + ["/how-it-works/", "/training-support/", "/who-we-work-with/", "/about/", "/contact/", "/nexus/", "/academy/", "/live/", "/affiliates/", "/blog/"]
     urls = "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in pages)
     post = '{% for post in site.posts %}  <url><loc>https://www.elevateops360.com{{ post.url }}</loc><lastmod>{{ post.date | date: "%Y-%m-%d" }}</lastmod></url>\n{% endfor %}'
     w("sitemap.xml", f'---\nlayout: null\n---\n<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}{post}</urlset>\n')
 
-LEGACY = ["nexus/index.html","academy/index.html","live/index.html","affiliates/index.html","affiliates/sales-kit.html","academy/admin/index.html"]
+LEGACY = ["marblism/index.html","nexus/index.html","academy/index.html","live/index.html","affiliates/index.html","affiliates/sales-kit.html","academy/admin/index.html"]
+CUSTOM_AGENTS = '''<section class="sec mb-ivory" id="custom-agents"><div class="wrap">
+  <div class="sec-head"><span class="kicker">Custom AI agents</span><h2>Need something Marblism does not do? <span>We build it.</span></h2><p>We start with the Marblism AI employees that already do the job. When your business has a real gap, we build a custom AI agent for it, connect it to your tools and keep it running.</p></div>
+  <ul class="mb-cards">
+    <li class="mb-card"><h3>Custom agents for your gaps</h3><p>A task, a workflow or a role that off-the-shelf AI employees do not cover. We design and build an agent around how your business actually works.</p></li>
+    <li class="mb-card"><h3>Tied into your implementation</h3><p>Your custom agents work alongside your Marblism AI employees, your CRM and your other tools, set up and tested as one system.</p></li>
+    <li class="mb-card"><h3>Maintained and improved</h3><p>We keep your agents running, review how they perform and make adjustments as your business changes.</p></li>
+  </ul>
+</div></section>
+
+'''
 def legacy():
     """Swap the old header/footer on retained legacy pages for the shared chrome. Idempotent."""
     for f in LEGACY:
@@ -332,6 +354,8 @@ def legacy():
             if not (n1 and n2): print("WARN legacy swap incomplete:", f, n1, n2)
             t = t.replace("</head>", CHROME_CSS + "\n</head>", 1)
             t = t.replace("</body>", CHROME_JS + "\n</body>", 1)
+        if f == "marblism/index.html" and 'id="custom-agents"' not in t:
+            t = t.replace("<!-- CRM FEATURE -->", CUSTOM_AGENTS + "<!-- CRM FEATURE -->", 1)
         open(full, "w").write(t); WRITTEN.append(f)
 
 def includes():
