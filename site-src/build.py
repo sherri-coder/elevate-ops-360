@@ -429,8 +429,11 @@ def legacy():
             if not (n1 and n2): print("WARN legacy swap incomplete:", f, n1, n2)
             t = t.replace("</head>", CHROME_CSS + "\n</head>", 1)
             t = t.replace("</body>", CHROME_JS + "\n</body>", 1)
-        if f == "academy/index.html" and 'class="eo-acad"' not in t:
-            t = re.sub(r'<section class="sec ac-hero">.*?</section>', lambda m: academy_section(True), t, count=1, flags=re.S)
+        if f == "academy/index.html":
+            if 'class="eo-acad"' in t:
+                t = re.sub(r'<div class="eo-page"><section class="eo-acad".*?</section></div>', lambda m: academy_section(True), t, count=1, flags=re.S)
+            else:
+                t = re.sub(r'<section class="sec ac-hero">.*?</section>', lambda m: academy_section(True), t, count=1, flags=re.S)
         if f == "academy/index.html":
             t = re.sub(r'<section class="sec alt" id="videos">.*?</section>\n?', '', t, count=1, flags=re.S)
             t = t.replace('var root=document.getElementById("vid-sections");', 'var root=document.getElementById("vid-sections");if(!root)return;', 1)
