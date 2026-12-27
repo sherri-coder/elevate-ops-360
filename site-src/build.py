@@ -163,6 +163,8 @@ DK = {
    tiles=[("Subscribers","3,200"),("Scheduled","4"),("Delivered","12k"),("Segments","6")], p1="Upcoming sends", bars=[90,60,45,28], p2="Audience segments", lines=["Past clients","Prospects","Referral partners"]),
  "nexus": dict(brand="NEXUS", title="Your AI, connected", menu=[("i-grid","Overview"),("i-people","CRM"),("i-mail","Email"),("i-cal","Calendar"),("i-home","Property data")],
    tiles=[("Tools connected","6"),("Requests today","18"),("Drafts to review","4"),("Tasks created","9")], p1="Workflow progress", bars=[92,74,52,30], p2="Drafted for your review", lines=["Follow-up text","Outreach email","Next task"]),
+ "training": dict(brand="TRAINING", title="Your training hub", menu=[("i-grid","Overview"),("i-play","Live sessions"),("i-cap","Recordings"),("i-doc","Guides"),("i-chat","Support")],
+   tiles=[("Upcoming","6"),("Team sessions","2"),("Guides","12"),("Questions","Open")], p1="Learning path", bars=[90,70,48,28], p2="Next sessions", lines=["Live training, Thursday","Team walkthrough","CRM question time"]),
  "crmservices": dict(brand="CRM SETUP", title="Your CRM", menu=[("i-grid","Overview"),("i-funnel","Pipelines"),("i-people","Contacts"),("i-gear","Automations"),("i-cap","Training")],
    tiles=[("Leads","180"),("Follow-ups due","14"),("Open tasks","27"),("Active deals","19")], p1="Pipeline stages", bars=[95,70,48,30], p2="Automations running", lines=["Lead routing","Follow-up plan","Onboarding"]),
 }
@@ -362,16 +364,20 @@ def how_it_works():
         info_card("i-people","You stay in control","Important steps have a person's approval, and you own the decisions.")])) + cta_band()
     page("/how-it-works/", "How It Works", "Discover, design, build or configure, test, train and support: the Elevate Ops 360 process for every project.", body)
 
+def photo_row(img, alt, inner, cls="white", flip=False):
+    pic = f'<img class="eo-photo" src="/assets/{img}" alt="{alt}" width="640" height="397" loading="lazy" decoding="async">'
+    cols = (f'<div>{inner}</div>{pic}') if flip else (f'{pic}<div>{inner}</div>')
+    return sec(f'<div class="eo-split eo-photo-split">{cols}</div>', cls)
+
 def training():
-    h = hero("Training and support that keeps your tools working.", "A tool only helps when people use it well. We train you and your team, give you resources to keep learning and stay available as your needs change.", "Training &amp; Support")
-    body = h + sec(head_sec("Training", "Learn it, then use it") + cards([
-        info_card("i-user","Individual sessions","One-on-one training on your CRM, Elevate Marketing or your AI employees."),
-        info_card("i-people","Team sessions","Get everyone on the same page with a session built around your process."),
-        info_card("i-bot","CRM and Marblism workflows","Training can cover your CRM and connected Marblism AI employees."),
-        info_card("i-doc","Written guides","Clear guides for the things you will want to look up later.")]), "white") + sec(head_sec("Keep learning", "Free resources from the team") + cards([
+    h = hero("Training and support that keeps your tools working.", "A tool only helps when people use it well. We train you and your team, give you resources to keep learning and stay available as your needs change.", "Training &amp; Support", dk_laptop(DK["training"]))
+    intro = photo_row("card-academy.jpg", "Conference room set up for a training session", head_sec("Training", "Learn it, then use it", left=True) + ticks(["One-on-one sessions on your CRM, Elevate Marketing or your AI employees","Team sessions built around your process","Training on your CRM and connected Marblism AI employees","Clear written guides for the things you will want to look up later"]), "white")
+    keep = sec(head_sec("Keep learning", "Free resources from the team") + cards([
         f'<a class="eo-card" href="/academy/"><span class="eo-ico">{ic("i-cap")}</span><h3>Elevate Academy</h3><p>Learning resources, events and videos from Elevate Ops 360.</p><span class="eo-more">Visit the Academy {ic("i-arrow")}</span></a>',
         f'<a class="eo-card" href="/live/"><span class="eo-ico">{ic("i-play")}</span><h3>Elevate Live</h3><p>Our weekly live session, held Thursdays at 7:30 PM Eastern, starting January 7, 2027.</p><span class="eo-more">Register {ic("i-arrow")}</span></a>',
-        f'<a class="eo-card" href="/blog/"><span class="eo-ico">{ic("i-doc")}</span><h3>Blog</h3><p>Practical articles on CRM, AI and running a modern real estate business.</p><span class="eo-more">Read the blog {ic("i-arrow")}</span></a>'])) + sec(head_sec("Support", "After launch, we are still here", "Support and maintenance terms are agreed in writing before work begins, so you know what is included.", left=True) + ticks(["Questions answered as your team learns","Check-ins to see what is working","Adjustments as your business changes","Clear terms for ongoing maintenance, where applicable"]), "white") + cta_band("Want training for your team?")
+        f'<a class="eo-card" href="/blog/"><span class="eo-ico">{ic("i-doc")}</span><h3>Blog</h3><p>Practical articles on CRM, AI and running a modern real estate business.</p><span class="eo-more">Read the blog {ic("i-arrow")}</span></a>']))
+    support = photo_row("card-business.jpg", "A team gathered around a table in a modern conference room", head_sec("Support", "After launch, we are still here", "Support and maintenance terms are agreed in writing before work begins, so you know what is included.", left=True) + ticks(["Questions answered as your team learns","Check-ins to see what is working","Adjustments as your business changes","Clear terms for ongoing maintenance, where applicable"]), "deep", flip=True)
+    body = h + intro + keep + support + cta_band("Want training for your team?")
     page("/training-support/", "Training and Support", "Individual and team training, Elevate Academy, Elevate Live and agreed support from Elevate Ops 360.", body)
 
 def who():
@@ -427,7 +433,7 @@ def nexus_page():
     faqs_sec = sec(head_sec("Questions", "The honest answers") + faqs, "white")
     cta = cta_band("Your next listing is probably already in your database.", "Bring your CRM and your AI to a 30-minute Strategy Call. We will walk through your workflow and show how Nexus connects live.")
     pre = '<div class="eo-page">'
-    body = pre + h + stats + featured + flows + '</div>' + legacy_sec("works-with") + pre + agency + faqs_sec + cta + '</div>'
+    body = pre + h + stats + agency + flows + '</div>' + legacy_sec("works-with") + pre + faqs_sec + cta + '</div>'
     schema = {"@context": "https://schema.org", "@type": "Service", "name": "Nexus", "description": "Integration technology connecting your AI assistant to your CRM and business apps.", "provider": {"@type": "Organization", "name": "Elevate Ops 360", "url": SITE}, "url": SITE + "/nexus/"}
     page("/nexus/", "Nexus: Connect Your AI to Your CRM", "Nexus is the integration technology behind Elevate Ops 360 solutions. It connects the AI you already use to your CRM and business systems through permissioned access.", body, schema=schema, legacy_css=True, body_class="")
 
@@ -566,8 +572,19 @@ def legacy():
             t = t.replace('<section class="sec" id="pricing">', MCP_SECTION + '<section class="sec" id="pricing">', 1)
         if f == "marblism/index.html" and 'id="custom-agents"' not in t:
             t = t.replace("<!-- CRM FEATURE -->", CUSTOM_AGENTS + "<!-- CRM FEATURE -->", 1)
-        if f == "marblism/index.html" and 'id="what-includes"' not in t:
-            t = t.replace('<section class="sec mb-dark on-dark" id="team">', what_includes() + '<section class="sec mb-dark on-dark" id="team">', 1)
+        if f == "marblism/index.html" and "eo-announce" not in t:
+            t = re.sub(r'<p class="sub" style="margin-top:22px"><b>New: Nexus now integrates with Marblism\.</b></p><p>.*?</p>', '', t, count=1, flags=re.S)
+            ann = '<div class="eo-announce" role="note"><span class="pill">New</span><div><b>Nexus now integrates with Marblism.</b><p>Marblism now supports custom MCPs, so we can run Nexus directly inside your Marblism AI employees, connecting them to your CRM and business apps.</p></div></div>'
+            t = t.replace('<span class="kicker">For real estate professionals</span>', ann + '<span class="kicker">For real estate professionals</span>', 1)
+        if f == "marblism/index.html" and t.find('id="start"') > t.find('id="solutions-intro"'):
+            ms = re.search(r'<section[^>]*id="start".*?</section>\n*', t, re.S)
+            if ms:
+                block = ms.group(0)
+                t = t.replace(block, "", 1)
+                mi = re.search(r'<section[^>]*id="solutions-intro"[^>]*>', t)
+                t = t[:mi.start()] + block + t[mi.start():]
+        if f == "marblism/index.html":
+            t = re.sub(r'<section class="sec mb-ivory" id="what-includes">.*?</section>\n*', '', t, count=1, flags=re.S)
         if f.startswith("affiliates/") and 'name="robots"' not in t:
             t = t.replace("</head>", '<meta name="robots" content="noindex,nofollow">\n</head>', 1)
         open(full, "w").write(t); WRITTEN.append(f)
