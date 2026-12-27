@@ -161,14 +161,14 @@ def vis(kind, s=None):
         return f'''<div class="eo-vis" role="img" aria-label="Illustrative prospect segments with sample data"><div class="eo-vis-top">Prospect segments <span>Sample data</span></div><div class="eo-pipe"><div><b>Segment 1</b><span>Highest priority</span></div><div><b>Segment 2</b><span>Nurture</span></div><div><b>Segment 3</b><span>Research further</span></div></div><p class="eo-cap" style="text-align:left">Delivered to your CRM with tags and fields set.</p>{eo_label()}</div>'''
     if kind == "tcp":
         st = ["Select contact or deal","Prepare documents","Review flags","Your approval","Dates and tasks","Sync to CRM"]
-        return f'''<div class="eo-vis" role="img" aria-label="Proposed workflow, in development"><div class="eo-vis-top">Proposed workflow <span>In development</span></div><div class="eo-pipe">{"".join(f"<div><b>{i+1}. {t}</b></div>" for i,t in enumerate(st))}</div><p class="eo-cap">Not a working product. Shown to explain the direction.</p></div>'''
+        return f'''<div class="eo-vis" role="img" aria-label="Transaction coordination workflow"><div class="eo-vis-top">The workflow <span>Six steps</span></div><div class="eo-pipe">{"".join(f"<div><b>{i+1}. {t}</b></div>" for i,t in enumerate(st))}</div><p class="eo-cap">You approve before anything is sent.</p></div>'''
     if kind == "agentlink":
         return f'''<div class="eo-vis" role="img" aria-label="Illustrative agent page on a phone, sample content"><div class="eo-phone"><div class="eo-ava">{ic("i-user")}</div><p style="text-align:center;font:800 .95rem var(--eo-head)">Your Name</p><p style="text-align:center;font-size:.8rem;color:var(--eo-slate)">Your brokerage</p><span class="eo-pill gold">Book a call</span><span class="eo-pill">Home value</span><span class="eo-pill">Buyer guide</span><span class="eo-pill">Open house</span></div>{eo_label()}</div>'''
     if kind == "workforce":
         emps = [("eva","Eva","Executive Assistant"),("rachel","Rachel","Receptionist"),("sonny","Sonny","Social Media"),("penny","Penny","Blog and SEO")]
         return f'''<div class="eo-vis"><div class="eo-vis-top">Marblism AI employees <span>Marblism artwork</span></div><ul class="eo-team">{"".join(f'<li><img src="/assets/marblism/team/{k}-320.webp" alt="{n}, Marblism AI employee, in Marblism comic-style illustration" width="320" height="320" loading="lazy">{n}<span>{r}</span></li>' for k,n,r in emps)}</ul><p class="eo-cap">Marblism is a third-party product. We set up, train and optimize it for you.</p></div>'''
     if kind == "email":
-        return f'''<div class="eo-vis" role="img" aria-label="Illustrative newsletter layout, sample content"><div class="eo-vis-top">Newsletter layout <span>Sample, planned</span></div><div class="eo-mail"><div class="hd">Your Brand | Monthly update</div><div>Headline and short intro for your audience.</div><div>Helpful content, market notes or news.</div><span class="bt">Call to action</span></div>{eo_label()}</div>'''
+        return f'''<div class="eo-vis" role="img" aria-label="Illustrative newsletter layout, sample content"><div class="eo-vis-top">Newsletter layout <span>Sample</span></div><div class="eo-mail"><div class="hd">Your Brand | Monthly update</div><div>Headline and short intro for your audience.</div><div>Helpful content, market notes or news.</div><span class="bt">Call to action</span></div>{eo_label()}</div>'''
     if kind == "crmservices":
         items = ["Pipelines and stages","Custom fields and tags","Lead routing","Follow-up plans","Migration with checks","Team training"]
         return f'<div class="eo-vis"><div class="eo-vis-top">Typical setup scope <span>Examples</span></div>{"".join(f"<div class=\"eo-vrow\">{ic("i-check")}{i}</div>" for i in items)}<p class="eo-cap">Confirmed for your platform during scoping.</p></div>'
@@ -228,19 +228,19 @@ def home():
     hero_h = re.sub(r'<h1>.*?</h1>', '<h1>Business Technology <em>Built Around You.</em></h1>', hero_h, flags=re.S)
     hero_h = re.sub(r'<p class="lede">.*?</p>', '<p class="lede">Elevate Ops 360 builds custom applications, improves CRM performance, develops lead generation systems and helps teams put AI employees to work. We connect your tools, implement workflows and train your team to use them.</p>', hero_h, flags=re.S)
     hero_h = hero_h.replace('href="#solutions"', 'href="/solutions/"')
-    sols = sec(head_sec("Solutions", "Six ways we help", "Find the problem you are solving. Each solution links to a page with what you get, how it works and what we confirm up front.") + cards([sol_card(x) for x in SOLUTIONS]))
+    sols = sec(head_sec("Solutions", "Eight ways we help", "Find the problem you are solving. Each solution links to a page with what you get, how it works and what we confirm up front.") + cards([sol_card(x) for x in SOLUTIONS]))
     how = sec(head_sec("How we work", "Discover. Design. Build. Test. Train. Support.", "The same careful path on every project, so there are no surprises.") + steps(HOW_STEPS) + '<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-ghost" href="/how-it-works/">See how it works</a></div>', "white")
     tr = sec(head_sec("Training and support", "We do not hand over tools and disappear", "Training for you and your team, written guides, and the support terms we agree on up front.") + cards([
         info_card("i-cap","Training","Individual and team sessions on your CRM, your new tools and connected AI workflows."),
         info_card("i-people","Elevate Academy and Elevate Live","Free learning resources and live sessions from the Elevate Ops 360 team."),
         info_card("i-shield","Agreed support","Support and maintenance terms are written into your agreement.")]) + '<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-ghost" href="/training-support/">Training and support</a></div>', "white")
     schema = {"@context": "https://schema.org", "@type": "Organization", "name": "Elevate Ops 360", "url": SITE, "logo": SITE + "/logo-web.png", "email": EMAIL}
-    body = (hero_h + legacy_sec("services") + '<div class="eo-page">' + sols + how + '</div>' + legacy_sec("crm-services") + legacy_sec("more-solutions") + legacy_sec("nexus")
+    body = (hero_h + legacy_sec("services") + '<div class="eo-page">' + sols + '</div>' + legacy_sec("crm-services") + legacy_sec("more-solutions") + legacy_sec("nexus") + legacy_sec("works-with") + legacy_sec("more-how")
             + '<div class="eo-page">' + tr + cta_band("Let's talk about your business.") + '</div>')
     page("/", "Business Technology Built Around You", "Elevate Ops 360 builds custom applications, improves CRM performance, develops lead generation systems and helps teams put AI employees to work.", body, schema=schema, legacy_css=True, body_class="")
 
 def solutions_index():
-    h = hero("The complete Elevate Ops 360 portfolio.", "Six solutions that work together. Start with the problem you want solved, and we will recommend the right place to begin.", "Solutions", ctas=True)
+    h = hero("The complete Elevate Ops 360 portfolio.", "Eight solutions that work together. Start with the problem you want solved, and we will recommend the right place to begin.", "Solutions", ctas=True)
     body = h + sec(head_sec("All solutions", "Find the right starting point") + cards([sol_card(s) for s in SOLUTIONS])) + sec(head_sec("Not sure?", "Tell us the problem. We will point you.", "Most clients start with a CRM review, a custom tool, or AI employees, and add more over time.", ) + f'<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-gold" href="{CAL}">Book a Strategy Call</a></div>', "white") + cta_band()
     page("/solutions/", "Solutions", "Custom solutions, CRM analysis and cleanup, lead generation, Elevate Marketing, AI workforce, email and newsletters, and CRM services from Elevate Ops 360.", body)
 
