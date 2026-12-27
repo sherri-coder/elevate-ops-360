@@ -53,7 +53,7 @@ svg.icon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1
 .eo-drop small{display:block;font:400 .82rem var(--eo-body);color:var(--eo-slate);margin-top:2px}
 .eo-nav .eo-btn{margin-left:10px}
 .eo-menu-btn{display:none;margin-left:auto;background:#fff;border:1.5px solid var(--eo-ink);border-radius:10px;padding:9px 13px;font:700 .95rem var(--eo-head);color:var(--eo-ink);cursor:pointer}
-@media (max-width:1040px){
+@media (max-width:1180px){
   .eo-menu-btn{display:inline-flex}
   .eo-nav{flex-wrap:wrap;padding:8px 0}
   .eo-links{display:none;flex-direction:column;align-items:stretch;width:100%;margin:6px 0 8px;order:5}
@@ -64,7 +64,7 @@ svg.icon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1
   .eo-links .eo-cta-m{display:block;padding:6px 0}
   .eo-links .eo-cta-m .eo-btn{display:inline-flex;margin:0;width:100%}
 }
-@media (min-width:1041px){.eo-links .eo-cta-m{display:none}}
+@media (min-width:1181px){.eo-links .eo-cta-m{display:none}}
 
 /* ---------- Sections ---------- */
 .eo-sec{padding:84px 0}
@@ -254,7 +254,7 @@ html{scroll-behavior:smooth}
 .eo-menu-btn{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
 :where(.eo-chrome.eo-header) :focus-visible{outline-color:#e6cf9f}
 .eo-chrome.eo-footer :focus-visible{outline-color:#e6cf9f}
-@media (max-width:1040px){.eo-links{border-top:1px solid rgba(255,255,255,.12)}.eo-drop{background:transparent;border-left-color:#c8a96b}.eo-drop a{color:#fff}.eo-drop a:hover,.eo-drop a[aria-current="page"]{background:rgba(255,255,255,.08);color:#2ad9c8}.eo-drop small{color:#b7cfd8}}
+@media (max-width:1180px){.eo-links{border-top:1px solid rgba(255,255,255,.12)}.eo-drop{background:transparent;border-left-color:#c8a96b}.eo-drop a{color:#fff}.eo-drop a:hover,.eo-drop a[aria-current="page"]{background:rgba(255,255,255,.08);color:#2ad9c8}.eo-drop small{color:#b7cfd8}}
 .eo-page .btn,.eo-chrome .eo-btn{border-radius:12px;font-weight:700;font-size:1rem}
 .eo-page .btn-teal{background:linear-gradient(180deg,#2ad9c8,#12a99b);color:#031a1c;box-shadow:0 8px 26px rgba(37,208,192,.3)}
 .eo-page .btn-gold,.eo-chrome .eo-btn{background:linear-gradient(180deg,#e9d3a2,#c8a96b);color:#241a08;box-shadow:0 8px 24px rgba(200,169,107,.3)}
@@ -302,7 +302,7 @@ html{scroll-behavior:smooth}
 .eo-chrome.eo-footer .eo-legal a{color:#e6cf9f}
 .eo-chrome.eo-footer a.eo-brand{color:#fff}
 .eo-chrome .eo-btn{color:#241a08}
-@media (max-width:1040px){.eo-chrome.eo-header .eo-links .eo-drop a{color:#fff}.eo-chrome.eo-header .eo-links .eo-drop a:hover{color:#2ad9c8}}
+@media (max-width:1180px){.eo-chrome.eo-header .eo-links .eo-drop a{color:#fff}.eo-chrome.eo-header .eo-links .eo-drop a:hover{color:#2ad9c8}}
 .eo-vis{color:var(--eo-ink)}
 .eo-vis .eo-vrow b{color:var(--eo-ink)}
 .eo-vis .eo-vrow span{color:var(--eo-slate)}

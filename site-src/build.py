@@ -38,7 +38,7 @@ def header(current=""):
 <a class="eo-brand" href="/" aria-label="Elevate Ops 360 home"><img src="/assets/brand/eo360-mark.svg" alt="" width="46" height="48"><span>Elevate <span>Ops 360</span></span></a>
 <button class="eo-menu-btn" id="eo-menu-btn" type="button" aria-expanded="false" aria-controls="eo-links">Menu</button>
 <ul class="eo-links" id="eo-links">
-{drop(1, "Solutions", sol_items)}{link("/marblism/", "Marblism")}{link("/nexus/", "Nexus")}{drop(2, "Academy", acad_items)}{link("/blog/", "Blog")}{link("/affiliates/", "Affiliates")}{drop(3, "Company", co_items)}
+{drop(1, "Solutions", sol_items)}{link("/marblism/", "Marblism")}{link("/nexus/", "Nexus")}{drop(2, "Academy", acad_items)}{link("/blog/", "Blog")}{link("/affiliates/", "Affiliates")}{drop(3, "Company", co_items)}{link("/pricing/", "Pricing")}
 <li class="eo-cta-m"><a class="eo-btn" href="{CAL}" data-track="nav-book-mobile">Book a Strategy Call</a></li>
 </ul>
 <a class="eo-btn eo-btn-sm" href="{CAL}" data-track="nav-book">Book a Strategy Call</a>
@@ -49,7 +49,7 @@ def footer():
     return f'''<footer class="eo-chrome eo-footer"><div class="eo-wrap"><div class="eo-foot-grid">
 <div><a class="eo-brand" href="/" aria-label="Elevate Ops 360 home"><img src="/assets/brand/eo360-mark.svg" alt="" width="46" height="48"><span>Elevate <span>Ops 360</span></span></a><p>{FOOT_LINE}</p></div>
 <div><h3>Solutions</h3><ul>{sol}</ul></div>
-<div><h3>Company</h3><ul><li><a href="/how-it-works/">How It Works</a></li><li><a href="/training-support/">Training &amp; Support</a></li><li><a href="/who-we-work-with/">Who We Work With</a></li><li><a href="/about/">About</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/contact/">Contact</a></li><li><a href="/blog/">Blog</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="/how-it-works/">How It Works</a></li><li><a href="/training-support/">Training &amp; Support</a></li><li><a href="/who-we-work-with/">Who We Work With</a></li><li><a href="/about/">About</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/contact/">Contact</a></li><li><a href="/blog/">Blog</a></li></ul></div>
 <div><h3>Resources</h3><ul><li><a href="/academy/">Elevate Academy</a></li><li><a href="/live/">Elevate Live</a></li><li><a href="/nexus/">Technology: Nexus</a></li><li><a href="/affiliates/">Affiliates</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{CAL}">Book a Strategy Call</a></li></ul></div>
 </div>
 <div class="eo-legal"><span>&copy; 2027 Elevate Ops 360. All rights reserved.</span><span><a href="/privacy.html">Privacy</a></span></div>
@@ -290,7 +290,7 @@ def home():
     hero_h = re.sub(r'<h1>.*?</h1>', '<h1>Business Technology <em>Built Around You.</em></h1>', hero_h, flags=re.S)
     hero_h = re.sub(r'<p class="lede">.*?</p>', '<p class="lede">Elevate Ops 360 builds custom applications, improves CRM performance, develops lead generation systems and helps teams put AI employees to work. We connect your tools, implement workflows and train your team to use them.</p>', hero_h, flags=re.S)
     hero_h = hero_h.replace('href="#solutions"', 'href="/solutions/"').replace('https://www.elevateops360.com/live/', '/live/')
-    sols = sec(head_sec("Solutions", "Eight ways we help", "We build it. We connect it. We implement it. We maintain it. Find the problem you are solving, and each solution links to a page with what you get and how it works.") + cards([sol_card(x) for x in SOLUTIONS]))
+    sols = sec(head_sec("Solutions", "Nine ways we help", "We build it. We connect it. We implement it. We maintain it. Find the problem you are solving, and each solution links to a page with what you get and how it works.") + cards([sol_card(x) for x in SOLUTIONS]))
     how = sec(head_sec("How we work", "Discover. Design. Build. Test. Train. Support.", "The same careful path on every project, so there are no surprises.") + steps(HOW_STEPS) + '<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-ghost" href="/how-it-works/">See how it works</a></div>', "white")
     tr = sec(head_sec("Training and support", "We do not hand over tools and disappear", "Training for you and your team, written guides, and the support terms we agree on up front.") + cards([
         info_card("i-cap","Training","Individual and team sessions on your CRM, your new tools and connected AI workflows."),
@@ -302,7 +302,7 @@ def home():
     page("/", "Business Technology Built Around You", "Elevate Ops 360 builds custom applications, improves CRM performance, develops lead generation systems and helps teams put AI employees to work.", body, schema=schema, legacy_css=True, body_class="")
 
 def solutions_index():
-    h = hero("The complete Elevate Ops 360 portfolio.", "Eight solutions that work together. Start with the problem you want solved, and we will recommend the right place to begin.", "Solutions", ctas=True)
+    h = hero("The complete Elevate Ops 360 portfolio.", "Nine solutions that work together. Start with the problem you want solved, and we will recommend the right place to begin.", "Solutions", ctas=True)
     body = h + sec(head_sec("All solutions", "Find the right starting point") + cards([sol_card(s) for s in SOLUTIONS])) + sec(head_sec("Not sure?", "Tell us the problem. We will point you.", "Most clients start with a CRM review, a custom tool, or AI employees, and add more over time.", ) + f'<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-gold" href="{CAL}">Book a Strategy Call</a></div>', "white") + cta_band()
     page("/solutions/", "Solutions", "Custom solutions, CRM analysis and cleanup, lead generation, Elevate Marketing, AI workforce, email and newsletters, and CRM services from Elevate Ops 360.", body)
 
@@ -360,6 +360,16 @@ def faq_page():
     body = h + sec(head_sec("Questions", "What people ask us most") + faq(items), "white") + cta_band("Still have a question?")
     page("/faq/", "Frequently Asked Questions", "Answers to common questions about Elevate Ops 360: who we work with, Nexus, CRMs, permissions, strategy calls and Marblism.", body)
 
+def pricing():
+    h = hero("Pricing built around your business.", "Every business is different, so we do not post one price for everyone. Tell us what you need and we will give you a clear answer.", "Pricing", ctas=False)
+    cards_ = cards([
+        info_card("i-layers","Custom builds","Websites, apps, portals and dashboards are quoted after a discovery conversation, so the price matches what you actually need."),
+        info_card("i-gear","Setup, implementation and training","CRM, Marblism and other setup work is priced to your team and your tools, with the terms agreed up front."),
+        info_card("i-shield","Ongoing support","Support and maintenance terms are written into your agreement, so you know what is included."),
+        info_card("i-plug","Nexus plans",'Nexus subscription plans and sign-up are on the <a href="https://nexus.elevateops360.com/">Nexus site</a>.')])
+    body = h + sec(head_sec("How it works", "Contact us for pricing", "Book a strategy call or send a message. We will ask a few questions and follow up with pricing.") + cards_ + f'<div class="eo-cta-row" style="justify-content:center;margin-top:28px"><a class="btn btn-teal" href="{CAL}" data-track="pricing-book">Book a Strategy Call</a><a class="btn btn-ghost" href="/contact/" data-track="pricing-contact">Contact us for pricing</a></div>', "white") + cta_band("Ready for a clear answer?")
+    page("/pricing/", "Pricing", "Contact Elevate Ops 360 for pricing. Every project is quoted around your business, tools and goals.", body)
+
 def contact():
     opts = "".join(f'<option>{plain(s["name"])}</option>' for s in SOLUTIONS)
     form = f'''<form class="eo-form" action="{FORM}" method="POST"><input type="hidden" name="_subject" value="New website inquiry (Contact page)"><input type="hidden" name="source" value="contact-page"><p class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
@@ -396,7 +406,7 @@ def redirect(old, new):
 ''')
 
 def sitemap():
-    pages = ["/", "/solutions/"] + [surl(s) for s in SOLUTIONS if s["index"]] + ["/how-it-works/", "/training-support/", "/who-we-work-with/", "/about/", "/faq/", "/contact/", "/nexus/", "/academy/", "/live/", "/affiliates/", "/blog/"]
+    pages = ["/", "/solutions/"] + [surl(s) for s in SOLUTIONS if s["index"]] + ["/how-it-works/", "/training-support/", "/who-we-work-with/", "/about/", "/faq/", "/pricing/", "/contact/", "/nexus/", "/academy/", "/live/", "/affiliates/", "/blog/"]
     urls = "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in pages)
     post = '{% for post in site.posts %}  <url><loc>https://www.elevateops360.com{{ post.url }}</loc><lastmod>{{ post.date | date: "%Y-%m-%d" }}</lastmod></url>\n{% endfor %}'
     w("sitemap.xml", f'---\nlayout: null\n---\n<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}{post}</urlset>\n')
@@ -487,7 +497,7 @@ def includes():
 if __name__ == "__main__":
     home(); solutions_index()
     for s in SOLUTIONS: solution_page(s)
-    how_it_works(); training(); who(); about(); faq_page(); contact()
+    how_it_works(); training(); who(); about(); faq_page(); pricing(); contact()
     for o, n in REDIRECTS.items(): redirect(o, n)
     includes(); sitemap(); legacy()
     print("\n".join(WRITTEN))

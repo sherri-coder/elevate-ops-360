@@ -237,11 +237,19 @@ AUDIENCES = [
  ("Other businesses","i-brief","Service businesses and professional practices that need custom tools, a tidy CRM or AI employees. Share what you do and we will tell you honestly whether we are a fit.",["custom-solutions","ai-workforce","crm-services"]),
 ]
 
+NEXUS_SOLUTION = dict(slug="nexus", name="Nexus", icon="i-plug", status="available", index=False,
+  problem="Your AI assistant and your CRM do not talk to each other.",
+  short="Our integration technology connects the AI assistant you already use to your CRM and business apps, with permissioned access and a person in charge.",
+  related=[], audience=[], gets=[], steps=[], confirm=[], faq=[], visual="", title="Nexus", desc="Nexus connects your AI assistant to your CRM and business apps.", h1="Nexus", lede="")
+_i = [x["slug"] for x in SOLUTIONS].index("ai-workforce") + 1
+SOLUTIONS.insert(_i, NEXUS_SOLUTION)
+BY_SLUG["nexus"] = NEXUS_SOLUTION
+
 # Not done yet: kept out of the public site until Sherri says they are ready.
 HIDDEN = set()
 PUBLIC = [x for x in SOLUTIONS if x["slug"] not in HIDDEN]
 # AI Workforce keeps its existing Marblism page.
-URL_OVERRIDE = {"ai-workforce": "/marblism/"}
+URL_OVERRIDE = {"ai-workforce": "/marblism/", "nexus": "/nexus/"}
 def surl(x): return URL_OVERRIDE.get(x["slug"], "/solutions/%s/" % x["slug"])
 for _x in SOLUTIONS:
     _x["related"] = [r for r in _x.get("related", []) if r not in HIDDEN]
