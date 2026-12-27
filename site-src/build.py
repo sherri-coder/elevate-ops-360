@@ -360,6 +360,13 @@ def about():
         info_card("i-cap","Teach, do not just deliver","We train your team so the work keeps paying off.")])) + cta_band("Let's see if we are a fit.")
     page("/about/", "About", "Elevate Ops 360 is a business technology company founded by Sherri Parsons, with deep experience in real estate.", body)
 
+def mcp_cards_section():
+    return '<span id="mcp-option"></span>' + sec(head_sec("For agencies and builders", "Need just the MCP? That works too.", "Nexus is also available as a standalone MCP server. Agencies and technical teams use it to connect AI tools to a CRM and to build solutions for their own clients.") + cards([
+        info_card("i-plug","MCP only","Use Nexus's CRM tools with the AI assistant you already use, without any of our packaged solutions."),
+        info_card("i-people","Build for your clients","Agencies use Nexus behind the solutions they build and run for other businesses."),
+        info_card("i-gear","Choose your tools","Turn tools on or off per account, so each setup has only the access it needs.")]) + f'<div class="eo-cta-row" style="justify-content:center;margin-top:24px"><a class="btn btn-teal" href="/contact/" data-track="nexus-mcp-contact">Contact us for pricing</a></div>', "deep")
+    onboard = sec(head_sec("Onboarding", "Up and running in one session", "You do not set it up alone. We connect everything with you, live.") + steps([("Book your working session","30 minutes with the Elevate Ops 360 team. We set everything up with you, live."),("Connect your tools","Authorize your CRM, email and calendar. No code, no IT department."),("Connect your AI","One link. Works with Claude, ChatGPT, Perplexity, Gemini and other AI assistants."),("Start working differently","Give your AI instructions that actually execute.")]), "white")
+
 def nexus_page():
     vis_chat = f'''<div class="eo-vis" role="img" aria-label="Illustration of a request to an AI assistant and the steps Nexus helps it take, sample content"><div class="eo-vis-top">You ask <span>Illustration</span></div>
 <div class="eo-vrow"><b>"Find the past clients I have not touched in a year who have built up equity, and draft their outreach."</b></div>
@@ -383,11 +390,7 @@ def nexus_page():
           ("Pre-Foreclosure Lead Research","Search distressed homeowners in my county, skip trace the owners, run DNC checks and log the ones who clear to my CRM with a pre-foreclosure tag.","Distressed homeowner search, skip trace, DNC check and CRM logging in one request.")]
     wcards = "".join(f'<div class="eo-card"><h3>{t}</h3><p style="font-style:italic">"{q}"</p><p>{d}</p></div>' for t, q, d in wf)
     flows = sec(head_sec("Product capabilities", "What you can ask Nexus to do", "These are workflows the Parsons Real Estate Team runs. Capabilities vary by CRM, data sources and account permissions, and we confirm what works with your setup.") + f'<div class="eo-grid">{wcards}</div>')
-    agency = '<span id="mcp-option"></span>' + sec(head_sec("For agencies and builders", "Need just the MCP? That works too.", "Nexus is also available as a standalone MCP server. Agencies and technical teams use it to connect AI tools to a CRM and to build solutions for their own clients.") + cards([
-        info_card("i-plug","MCP only","Use Nexus's CRM tools with the AI assistant you already use, without any of our packaged solutions."),
-        info_card("i-people","Build for your clients","Agencies use Nexus behind the solutions they build and run for other businesses."),
-        info_card("i-gear","Choose your tools","Turn tools on or off per account, so each setup has only the access it needs.")]) + f'<div class="eo-cta-row" style="justify-content:center;margin-top:24px"><a class="btn btn-teal" href="/contact/" data-track="nexus-mcp-contact">Contact us for pricing</a></div>', "deep")
-    onboard = sec(head_sec("Onboarding", "Up and running in one session", "You do not set it up alone. We connect everything with you, live.") + steps([("Book your working session","30 minutes with the Elevate Ops 360 team. We set everything up with you, live."),("Connect your tools","Authorize your CRM, email and calendar. No code, no IT department."),("Connect your AI","One link. Works with Claude, ChatGPT, Perplexity, Gemini and other AI assistants."),("Start working differently","Give your AI instructions that actually execute.")]), "white")
+    agency = mcp_cards_section()
     faqs = faq([("I barely use AI. Is this over my head?","If you can type a sentence, you can use Nexus. And you do not set it up alone. We connect everything with you and run your first workflow."),
         ("I'm not techy. Who connects everything?","We do, with you, live on your onboarding call. You authorize your tools; we handle the rest. No code, no IT department."),
         ("What AI do I need?","Claude, ChatGPT, Perplexity, Gemini or another AI assistant you already use. If you are not using one yet, we will help you pick."),
