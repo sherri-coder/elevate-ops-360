@@ -341,6 +341,15 @@ CUSTOM_AGENTS = '''<section class="sec mb-ivory" id="custom-agents"><div class="
 </div></section>
 
 '''
+def what_includes():
+    items = "".join(f'<li class="mb-card"><h3>{t}</h3><p>{d}</p></li>' for t, d in BY_SLUG["ai-workforce"]["gets"])
+    return f'''<section class="sec mb-ivory" id="what-includes"><div class="wrap">
+  <div class="sec-head"><span class="kicker">What you get</span><h2>What this <span>includes</span></h2></div>
+  <ul class="mb-cards">{items}</ul>
+</div></section>
+
+'''
+
 def legacy():
     """Swap the old header/footer on retained legacy pages for the shared chrome. Idempotent."""
     for f in LEGACY:
@@ -356,6 +365,8 @@ def legacy():
             t = t.replace("</body>", CHROME_JS + "\n</body>", 1)
         if f == "marblism/index.html" and 'id="custom-agents"' not in t:
             t = t.replace("<!-- CRM FEATURE -->", CUSTOM_AGENTS + "<!-- CRM FEATURE -->", 1)
+        if f == "marblism/index.html" and 'id="what-includes"' not in t:
+            t = t.replace('<section class="sec mb-dark on-dark" id="team">', what_includes() + '<section class="sec mb-dark on-dark" id="team">', 1)
         open(full, "w").write(t); WRITTEN.append(f)
 
 def includes():
