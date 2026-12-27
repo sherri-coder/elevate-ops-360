@@ -566,8 +566,8 @@ def legacy():
             t = t.replace('<section class="sec" id="pricing">', MCP_SECTION + '<section class="sec" id="pricing">', 1)
         if f == "marblism/index.html" and 'id="custom-agents"' not in t:
             t = t.replace("<!-- CRM FEATURE -->", CUSTOM_AGENTS + "<!-- CRM FEATURE -->", 1)
-        if f == "marblism/index.html" and 'id="what-includes"' not in t:
-            t = t.replace('<section class="sec mb-dark on-dark" id="team">', what_includes() + '<section class="sec mb-dark on-dark" id="team">', 1)
+        if f == "marblism/index.html":
+            t = re.sub(r'<section class="sec mb-ivory" id="what-includes">.*?</section>\n*', '', t, count=1, flags=re.S)
         open(full, "w").write(t); WRITTEN.append(f)
 
 def includes():
