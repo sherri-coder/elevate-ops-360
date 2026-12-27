@@ -26,19 +26,19 @@ def plain(s): return re.sub(r"&amp;", "&", s)
 CHEV = '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true" focusable="false"><path d="m2 4 4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 def header(current=""):
-    drop = '<li><a href="/solutions/">All solutions<small>The full Elevate Ops 360 portfolio</small></a></li>'
-    for s in SOLUTIONS:
-        cur = ' aria-current="page"' if current == surl(s) else ""
-        drop += f'<li><a href="{surl(s)}"{cur}>{s["name"]}</a></li>'
-    def link(href, label):
-        cur = ' aria-current="page"' if current == href else ""
-        return f'<li><a href="{href}"{cur}>{label}</a></li>'
+    def cur(href): return ' aria-current="page"' if current == href else ""
+    def drop(i, label, items):
+        lis = "".join(f'<li><a href="{h}"{cur(h)}>{t}{("<small>"+d+"</small>") if d else ""}</a></li>' for h, t, d in items)
+        return f'<li><button class="eo-drop-btn" type="button" aria-expanded="false" aria-controls="eo-drop-{i}">{label} {CHEV}</button><ul class="eo-drop" id="eo-drop-{i}">{lis}</ul></li>'
+    def link(href, label): return f'<li><a href="{href}"{cur(href)}>{label}</a></li>'
+    sol_items = [("/solutions/", "All solutions", "The full Elevate Ops 360 portfolio")] + [(surl(x), x["name"], "") for x in SOLUTIONS]
+    acad_items = [("/academy/", "Elevate Academy", "Learning resources and events"), ("/live/", "Elevate Live", "Live training sessions"), ("/training-support/", "Training &amp; Support", "Training for you and your team")]
+    co_items = [("/how-it-works/", "How It Works", ""), ("/who-we-work-with/", "Who We Work With", ""), ("/about/", "About", ""), ("/nexus/", "Technology: Nexus", ""), ("/contact/", "Contact", "")]
     return f'''<header class="eo-chrome eo-header"><div class="eo-wrap"><nav class="eo-nav" aria-label="Primary">
 <a class="eo-brand" href="/" aria-label="Elevate Ops 360 home"><img src="/assets/brand/eo360-mark.svg" alt="" width="46" height="48"><span>Elevate <span>Ops 360</span></span></a>
 <button class="eo-menu-btn" id="eo-menu-btn" type="button" aria-expanded="false" aria-controls="eo-links">Menu</button>
 <ul class="eo-links" id="eo-links">
-<li><button class="eo-drop-btn" id="eo-drop-btn" type="button" aria-expanded="false" aria-controls="eo-drop">Solutions {CHEV}</button><ul class="eo-drop" id="eo-drop">{drop}</ul></li>
-{link("/how-it-works/","How It Works")}{link("/training-support/","Training &amp; Support")}{link("/who-we-work-with/","Who We Work With")}{link("/about/","About")}{link("/contact/","Contact")}
+{drop(1, "Solutions", sol_items)}{link("/marblism/", "AI Employees")}{drop(2, "Academy", acad_items)}{link("/blog/", "Blog")}{link("/affiliates/", "Affiliates")}{drop(3, "Company", co_items)}
 <li class="eo-cta-m"><a class="eo-btn" href="{CAL}" data-track="nav-book-mobile">Book a Strategy Call</a></li>
 </ul>
 <a class="eo-btn eo-btn-sm" href="{CAL}" data-track="nav-book">Book a Strategy Call</a>
@@ -175,13 +175,35 @@ def vis(kind, s=None):
     return ""
 
 # ---------------- pages ----------------
+def marketing_mockups():
+    qr = "".join('<i class="on"></i>' if (i*7+i//3) % 3 else '<i></i>' for i in range(81))
+    laptop = f'''<figure class="mk-fig"><div class="mk-laptop" role="img" aria-label="Illustration of an agent website on a laptop, sample content"><div class="mk-screen"><div class="mk-nav"><b>Your Name</b><span>Buy</span><span>Sell</span><span>Contact</span></div><div class="mk-hero"><h4>Find your next home</h4><p>Your brokerage | Your market</p><span class="mk-btn">Book a call</span></div><div class="mk-cards"><div><i></i><b>Featured listing</b></div><div><i></i><b>Featured listing</b></div><div><i></i><b>Featured listing</b></div></div></div><div class="mk-base"></div></div><figcaption>Agent and property websites</figcaption></figure>'''
+    flyer = f'''<figure class="mk-fig"><div class="mk-flyer" role="img" aria-label="Illustration of an open house flyer with a QR code, sample content"><div class="mk-band">OPEN HOUSE</div><div class="mk-photo">{ic("i-home")}</div><h4>Sample listing address</h4><p>Saturday, 1 to 3 PM</p><ul><li>Bedrooms and baths</li><li>Neighborhood highlights</li><li>Your brokerage logo</li></ul><div class="mk-foot"><div class="mk-qr">{qr}</div><span><b>Your Name</b>Scan for details</span></div></div><figcaption>Listing flyers with QR codes</figcaption></figure>'''
+    phone = '''<figure class="mk-fig"><div class="mk-phone" role="img" aria-label="Illustration of a campaign page on a phone, sample content"><div class="mk-notch"></div><div class="mk-pscreen"><span class="mk-tag">Just sold</span><div class="mk-photo sm"></div><h4>What is your home worth?</h4><p>Get a free home value from Your Name.</p><div class="mk-field">Name</div><div class="mk-field">Email</div><span class="mk-btn full">Get my home value</span></div></div><figcaption>Campaign pages and forms</figcaption></figure>'''
+    return sec(head_sec("See it", "Your marketing, looking like one brand", "A few examples of what you can put in front of clients.") + f'<div class="mk-grid">{laptop}{flyer}{phone}</div>' + eo_label(), "deep")
+
+PHOTOS = {
+ "custom-solutions": ("card-business.jpg","A team gathered around a table in a modern conference room"),
+ "crm-analysis-cleanup": ("card-legal.jpg","Bright office desk with a notebook, ready for focused work"),
+ "lead-generation": ("card-real-estate.jpg","Modern home exterior at sunset"),
+ "transaction-coordination-pro": ("card-real-estate.jpg","Modern home exterior at sunset"),
+ "elevate-marketing": ("card-real-estate.jpg","Modern home exterior at sunset"),
+ "email-newsletter": ("card-legal.jpg","Bright office desk with a notebook, ready for focused work"),
+ "crm-services": ("card-academy.jpg","Conference room set up for a training session"),
+}
+def photo_split(s, who_html):
+    ph = PHOTOS.get(s["slug"])
+    if not ph: return who_html
+    img = f'<img class="eo-photo" src="/assets/{ph[0]}" alt="{ph[1]}" width="640" height="397" loading="lazy" decoding="async">'
+    return sec(f'<div class="eo-split eo-photo-split">{img}<div>{head_sec("Who it is for", "Built for people like you", left=True)}{ticks(s["audience"])}</div></div>', "white")
+
 def solution_page(s):
     if s["slug"] in URL_OVERRIDE: return
     path = f"/solutions/{s['slug']}/"
     crumbs = f'<p class="eo-crumbs"><a href="/solutions/">Solutions</a> / {s["name"]}</p>'
     banner = ""
     h = hero(s["h1"], s["lede"], s["name"], vis(s["visual"], s), crumbs, banner=banner)
-    who = sec(head_sec("Who it is for", "Built for people like you", left=True) + ticks(s["audience"]), "white")
+    who = photo_split(s, sec(head_sec("Who it is for", "Built for people like you", left=True) + ticks(s["audience"]), "white"))
     gets = sec(head_sec("What you get", "What this includes") + cards([info_card("i-check", t, d) for t, d in s["gets"]]))
     how = sec(head_sec("How it works", "A clear path from first call to results") + steps(s["steps"]), "white")
     plan = ""
@@ -194,7 +216,10 @@ def solution_page(s):
         mb = ai_extra()
         extra = '<script src="/marblism/marblism.js" defer></script>'
     schema = {"@context": "https://schema.org", "@type": "Service", "name": plain(s["name"]), "description": s["desc"], "provider": {"@type": "Organization", "name": "Elevate Ops 360", "url": SITE}, "url": SITE + path}
-    body = h + (f'<div class="promo" data-promo="webinar"></div>' if s["slug"] == "ai-workforce" else "") + who + gets + mb + how + plan + conf + f + rel + cta_band()
+    showcase = marketing_mockups() if s["slug"] == "elevate-marketing" else ""
+    if s["slug"] == "crm-services":
+        showcase = sec('<div class="eo-head"><h2>Technology should support your people, not become another job.</h2><p>We choose the approach around the problem. Depending on the work, that may involve CRM improvements, automation, reporting, training or AI-assisted tools with appropriate human review. We will discuss what fits your systems and permissions before proposing a solution.</p></div>', "")
+    body = h + showcase + (f'<div class="promo" data-promo="webinar"></div>' if s["slug"] == "ai-workforce" else "") + who + gets + mb + how + plan + conf + f + rel + cta_band()
     page(path, s["title"], s["desc"], body, noindex=not s["index"], schema=schema, extra_js=extra)
 
 EMPS = [("eva","Eva","Executive Assistant","Emails answered, meetings booked, notes taken."),
@@ -350,7 +375,19 @@ def what_includes():
 
 '''
 
+def add_chrome_plain(f):
+    full = os.path.join(ROOT, f)
+    t = open(full).read()
+    if "eo-chrome" in t:
+        t = re.sub(r"<header class=\"eo-chrome.*?</header>", lambda m: header(), t, flags=re.S); t = re.sub(r"<footer class=\"eo-chrome.*?</footer>", lambda m: footer(), t, flags=re.S)
+    else:
+        t = t.replace("</head>", CHROME_CSS + "\n</head>", 1)
+        t = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + header(), t, count=1)
+        t = t.replace("</body>", footer() + "\n" + CHROME_JS + "\n</body>", 1)
+    open(full, "w").write(t); WRITTEN.append(f)
+
 def legacy():
+    add_chrome_plain("privacy.html")
     """Swap the old header/footer on retained legacy pages for the shared chrome. Idempotent."""
     for f in LEGACY:
         full = os.path.join(ROOT, f)

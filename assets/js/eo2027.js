@@ -1,10 +1,9 @@
-/* Shared header behaviour: mobile menu, Solutions disclosure, click-tracking hooks. No third-party code. */
+/* Shared header behaviour: mobile menu, dropdown disclosures, click-tracking hooks. No third-party code. */
 (function () {
   'use strict';
   var menuBtn = document.getElementById('eo-menu-btn');
   var nav = document.getElementById('eo-links');
-  var dropBtn = document.getElementById('eo-drop-btn');
-  var drop = document.getElementById('eo-drop');
+  var dropBtns = [].slice.call(document.querySelectorAll('.eo-drop-btn'));
 
   function setMenu(open) {
     if (!menuBtn || !nav) return;
@@ -12,24 +11,36 @@
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     menuBtn.textContent = open ? 'Close' : 'Menu';
   }
-  function setDrop(open) {
-    if (!dropBtn || !drop) return;
-    drop.classList.toggle('open', open);
-    dropBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  function dropOf(btn) { return document.getElementById(btn.getAttribute('aria-controls')); }
+  function setDrop(btn, open) {
+    var d = dropOf(btn); if (!d) return;
+    d.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
+  function closeAll(except) { dropBtns.forEach(function (b) { if (b !== except) setDrop(b, false); }); }
+  function anyOpen() { return dropBtns.filter(function (b) { return b.getAttribute('aria-expanded') === 'true'; })[0]; }
+
   if (menuBtn) menuBtn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
-  if (dropBtn) dropBtn.addEventListener('click', function (e) { e.stopPropagation(); setDrop(!drop.classList.contains('open')); });
+  dropBtns.forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = btn.getAttribute('aria-expanded') !== 'true';
+      closeAll(btn); setDrop(btn, open);
+    });
+    var d = dropOf(btn);
+    if (d) d.addEventListener('focusout', function (e) {
+      if (!d.contains(e.relatedTarget) && e.relatedTarget !== btn) setDrop(btn, false);
+    });
+  });
   document.addEventListener('click', function (e) {
-    if (drop && drop.classList.contains('open') && !drop.contains(e.target)) setDrop(false);
+    var open = anyOpen();
+    if (open && !dropOf(open).contains(e.target)) closeAll(null);
   });
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;
-    if (drop && drop.classList.contains('open')) { setDrop(false); if (dropBtn) dropBtn.focus(); }
+    var open = anyOpen();
+    if (open) { setDrop(open, false); open.focus(); }
     else if (nav && nav.classList.contains('open')) { setMenu(false); if (menuBtn) menuBtn.focus(); }
-  });
-  /* Close the dropdown when focus leaves it (keyboard users tabbing on). */
-  if (drop) drop.addEventListener('focusout', function (e) {
-    if (!drop.contains(e.relatedTarget) && e.relatedTarget !== dropBtn) setDrop(false);
   });
 
   /* Conversion hooks: every [data-track] link fires 'eo360:cta' so analytics can be added later without page edits. */
