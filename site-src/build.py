@@ -267,7 +267,11 @@ def ai_extra():
 LEGACY_HOME = open(os.path.join(ROOT, "site-src", "legacy-index.html")).read()
 def legacy_sec(sid):
     m = re.search(r'<section class="[^"]*" id="%s".*?</section>' % sid, LEGACY_HOME, re.S)
-    return m.group(0).replace('AgentLink','Elevate Marketing').replace('scoped to your needs','built around your needs').replace('href="#solutions"', 'href="/solutions/"').replace('href="#top"','href="/"').replace('href="#consult"','href="'+CAL+'"')
+    out = m.group(0)
+    if sid == "works-with":
+        out = out.replace('Nexus, our integration technology, connects them.', 'Nexus, our integration technology, connects them, and reaches more than 4,000 business apps.')
+        out = out.replace('<span class="chip">and more</span></div></div>', '<span class="chip">and more</span></div><h3 style="margin-top:26px">Business apps</h3><p style="font-size:1.05rem;line-height:1.5;margin:6px 0 0"><b>More than 4,000.</b> Email, calendars, documents, marketing tools and the other business apps you already use.</p></div>', 1)
+    return out.replace('AgentLink','Elevate Marketing').replace('scoped to your needs','built around your needs').replace('href="#solutions"', 'href="/solutions/"').replace('href="#top"','href="/"').replace('href="#consult"','href="'+CAL+'"')
 
 def academy_section(page=False):
     form = f'''<form class="eo-acad-form" action="{FORM}" method="POST"><input type="hidden" name="_subject" value="Elevate Academy updates signup"><input type="hidden" name="source" value="{"academy-page" if page else "home"}-academy-signup"><p class="hp" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></p><label for="acad-email{"-p" if page else ""}">Get training dates and Academy news</label><div class="row"><input id="acad-email{"-p" if page else ""}" type="email" name="email" required autocomplete="email" placeholder="Your email"><button class="btn btn-gold" type="submit">Join the list</button></div><small>We email training dates and Academy news. Reply to any email to unsubscribe.</small></form>'''
@@ -351,6 +355,48 @@ def about():
         info_card("i-cap","Teach, do not just deliver","We train your team so the work keeps paying off.")])) + cta_band("Let's see if we are a fit.")
     page("/about/", "About", "Elevate Ops 360 is a business technology company founded by Sherri Parsons, with deep experience in real estate.", body)
 
+def nexus_page():
+    vis_chat = f'''<div class="eo-vis" role="img" aria-label="Illustration of a request to an AI assistant and the steps Nexus helps it take, sample content"><div class="eo-vis-top">You ask <span>Illustration</span></div>
+<div class="eo-vrow"><b>"Find the past clients I have not touched in a year who have built up equity, and draft their outreach."</b></div>
+<div class="eo-vrow">{ic("i-search")}<b>Searching your CRM</b> <span>past clients with no recent contact</span></div>
+<div class="eo-vrow">{ic("i-chart")}<b>Checking ownership and equity</b> <span>where your data sources allow</span></div>
+<div class="eo-vrow">{ic("i-funnel")}<b>Ranking the opportunities</b> <span>who is worth a call first</span></div>
+<div class="eo-vrow">{ic("i-doc")}<b>Outreach drafted for your review</b> <span>nothing is sent without you</span></div>{eo_label()}</div>'''
+    h = hero("Nexus powers the solutions we build for you.", "Elevate Ops 360 builds the solutions. Nexus is the integration technology that powers them, connecting the AI you already use to your CRM and business systems through permissioned access.", "The technology behind our solutions", vis_chat, ctas=False).replace('</div></div></section>', f'<div class="eo-cta-row"><a class="btn btn-teal" href="{CAL}" data-track="nexus-book">Book a Strategy Call</a><a class="btn btn-ghost-light" href="#how" data-track="nexus-how">See how it works</a></div></div></div></section>', 1) if False else hero("Nexus powers the solutions we build for you.", "Elevate Ops 360 builds the solutions. Nexus is the integration technology that powers them, connecting the AI you already use to your CRM and business systems through permissioned access.", "The technology behind our solutions", vis_chat)
+    stats = sec('''<div class="eo-vis-grid" style="max-width:900px;margin:0 auto"><div class="eo-stat"><b>26</b><small>Years in real estate: built by a working agent</small></div><div class="eo-stat"><b>19</b><small>Agents on the team where Nexus was built</small></div><div class="eo-stat"><b>62,000+</b><small>Contacts in the team's production CRM</small></div></div><p class="eo-cap">Figures are reported by the Parsons Real Estate Team, where Nexus was built.</p>''', "white")
+    problem = sec(head_sec("The problem", "Your tools do not talk to each other. So you became the messenger.", "You have a CRM, email, a calendar, property data, marketing tools and an AI that is smart enough to help with all of it, except it cannot touch any of it. So every workflow runs through you.") + '''<div class="eo-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"><div class="eo-card"><h3>Without Nexus</h3><ol style="margin:8px 0 0 18px;color:var(--eo-slate)"><li>Ask AI to write a follow-up</li><li>Open your CRM and find the contact</li><li>Copy the history</li><li>Paste it into the AI</li><li>Send it yourself</li><li>Update the CRM yourself</li></ol></div><div class="eo-card"><h3>With Nexus</h3><p style="font-style:italic">"Pull this lead, review our history, research the property, draft a follow-up and create my next task."</p><p>One connection, and your AI can read your CRM, research the property, draft the follow-up and set the next task, while you stay focused on clients.</p></div></div>''')
+    how = f'<span id="how"></span>' + sec(head_sec("The solution", "One connection between your AI and your CRM", "Nexus removes you as the middleman, through the official authorizations on your own accounts.") + cards([
+        info_card("i-bot","Your AI","Claude, ChatGPT, Perplexity, Gemini and other AI assistants."),
+        info_card("i-plug","Nexus connection layer","Permissioned access between your AI and your tools."),
+        info_card("i-people","Your CRM and tools","Contacts, history, tasks, email, calendar and property data.")]) + '<div style="margin-top:22px">' + ticks(["Your data stays in your tools. Nexus is the bridge, not a new database your clients live in.","The AI you already use. Nothing new to learn.","You stay in control. Drafts are for your review, and features vary by CRM and account permissions."]) + '</div>')
+    featured = sec(head_sec("Featured workflow", "Start with the one that pays for itself: Dead Database Revival", "Your database is the cheapest source of listings you own, and the most neglected. Nexus checks current ownership and equity, ranks the opportunities and drafts personalized outreach for each one, for your review.") + f'<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-teal" href="{CAL}" data-track="nexus-revival">Book a Strategy Call</a></div><p class="eo-cap">We can run this on your database during the working session. Results depend on your database.</p>', "white")
+    wf = [("Direct Mail Campaigns","Send a postcard to everyone in my farm who has owned 7+ years, then remind me to follow up.","Build a mailing list from your CRM or property data, prepare physical mail and track the follow-up from the same conversation. Mail is prepared for your review before it goes out."),
+          ("Speed-to-Lead in Seconds","New lead just came in. Pull their history, draft an intro text and create tomorrow's follow-up task.","The 15 to 20 minute intake, done in seconds: lead history pulled from your CRM, intro drafted for your review, follow-up task set."),
+          ("Daily Operations Briefing","Give me my morning briefing: open deals, tasks due today, new leads overnight and contacts I have not touched in 30+ days.","Open deals, tasks due, overnight leads and untouched contacts, in your hands before coffee."),
+          ("Past Client Equity Outreach","Pull past clients who bought between 2019 and 2022, run a current valuation on their home and draft a personalized equity email.","Past buyers, current valuation and a personalized equity email, drafted for your review."),
+          ("Geographic Farming","Build a list of absentee owners within 15 minutes of my last listing. Skip trace them, run DNC checks and sort by equity.","Absentee owners near your last listing, skip-traced, DNC-checked and sorted by equity."),
+          ("Pre-Foreclosure Lead Research","Search distressed homeowners in my county, skip trace the owners, run DNC checks and log the ones who clear to my CRM with a pre-foreclosure tag.","Distressed homeowner search, skip trace, DNC check and CRM logging in one request.")]
+    wcards = "".join(f'<div class="eo-card"><h3>{t}</h3><p style="font-style:italic">"{q}"</p><p>{d}</p></div>' for t, q, d in wf)
+    flows = sec(head_sec("Product capabilities", "What you can ask Nexus to do", "These are workflows the Parsons Real Estate Team runs. Capabilities vary by CRM, data sources and account permissions, and we confirm what works with your setup.") + f'<div class="eo-grid">{wcards}</div>')
+    agency = sec(head_sec("For agencies and builders", "Need just the MCP? That works too.", "Nexus is also available as a standalone MCP server. Agencies and technical teams use it to connect AI tools to a CRM and to build solutions for their own clients.") + cards([
+        info_card("i-plug","MCP only","Use Nexus's CRM tools with the AI assistant you already use, without any of our packaged solutions."),
+        info_card("i-people","Build for your clients","Agencies use Nexus behind the solutions they build and run for other businesses."),
+        info_card("i-gear","Choose your tools","Turn tools on or off per account, so each setup has only the access it needs.")]) + f'<div class="eo-cta-row" style="justify-content:center;margin-top:24px"><a class="btn btn-teal" href="/contact/" data-track="nexus-mcp-contact">Contact us for pricing</a></div>', "deep")
+    onboard = sec(head_sec("Onboarding", "Up and running in one session", "You do not set it up alone. We connect everything with you, live.") + steps([("Book your working session","30 minutes with the Elevate Ops 360 team. We set everything up with you, live."),("Connect your tools","Authorize your CRM, email and calendar. No code, no IT department."),("Connect your AI","One link. Works with Claude, ChatGPT, Perplexity, Gemini and other AI assistants."),("Start working differently","Give your AI instructions that actually execute.")]), "white")
+    who_ = sec(f'''<div class="eo-split"><div><img src="/assets/sherri-headshot.jpg" alt="Portrait of Sherri Parsons, Founder of Elevate Ops 360" width="520" height="520" loading="lazy" style="border-radius:18px;box-shadow:0 18px 50px rgba(5,20,38,.14)"></div><div><span class="eo-kicker">Who built it</span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:12px">Built inside a working real estate business</h2><p style="color:var(--eo-slate);margin-bottom:12px"><b>Sherri Parsons</b>, Founder, Elevate Ops 360. Licensed real estate agent with 26 years of experience, leader of the 19-agent Parsons Real Estate Team, HUD-certified housing counselor and Virginia housing trainer, based in Hampton Roads.</p><blockquote style="border-left:3px solid var(--eo-gold);padding-left:14px;margin:0;color:var(--eo-ink);font-weight:600">"I built Nexus for my 19 agents. Now I'm opening it to the industry, and I personally onboard every client."</blockquote></div></div>''')
+    faqs = faq([("I barely use AI. Is this over my head?","If you can type a sentence, you can use Nexus. And you do not set it up alone. We connect everything with you and run your first workflow."),
+        ("I'm not techy. Who connects everything?","We do, with you, live on your onboarding call. You authorize your tools; we handle the rest. No code, no IT department."),
+        ("What AI do I need?","Claude, ChatGPT, Perplexity, Gemini or another AI assistant you already use. If you are not using one yet, we will help you pick."),
+        ("Is my client data safe?","Nexus connects through your own accounts' official authorizations. Your data stays in your CRM and your tools. Nexus is the bridge, not a new database your clients live in."),
+        ("What CRM do I need?","Nexus supports Follow Up Boss, BoldTrail, Lofty, GoHighLevel, BoomTown, SureSend, Monday, Salesforce, HubSpot, Zoho, Pipedrive, Close, Attio, Capsule, Keap, ActiveCampaign, Apollo and Affinity. Bring yours to the working session. If it cannot connect, we will tell you."),
+        ("How much does it cost?","Pricing depends on how you want to use Nexus. <a href=\"/contact/\">Contact us for pricing</a> or book a strategy call.")])
+    faqs_sec = sec(head_sec("Questions", "The honest answers") + faqs, "white")
+    cta = cta_band("Your next listing is probably already in your database.", "Bring your CRM and your AI to a 30-minute Strategy Call. We will walk through your workflow and show how Nexus connects live.")
+    pre = '<div class="eo-page">'
+    body = pre + h + stats + featured + flows + '</div>' + legacy_sec("works-with") + pre + agency + faqs_sec + cta + '</div>'
+    schema = {"@context": "https://schema.org", "@type": "Service", "name": "Nexus", "description": "Integration technology connecting your AI assistant to your CRM and business apps.", "provider": {"@type": "Organization", "name": "Elevate Ops 360", "url": SITE}, "url": SITE + "/nexus/"}
+    page("/nexus/", "Nexus: Connect Your AI to Your CRM", "Nexus is the integration technology behind Elevate Ops 360 solutions. It connects the AI you already use to your CRM and business systems through permissioned access.", body, schema=schema, legacy_css=True, body_class="")
+
 def faq_page():
     from faq_items import FAQ_ITEMS
     items = [(q, "<p>" + a + "</p>") for q, a in FAQ_ITEMS]
@@ -366,7 +412,7 @@ def pricing():
         info_card("i-layers","Custom builds","Websites, apps, portals and dashboards are quoted after a discovery conversation, so the price matches what you actually need."),
         info_card("i-gear","Setup, implementation and training","CRM, Marblism and other setup work is priced to your team and your tools, with the terms agreed up front."),
         info_card("i-shield","Ongoing support","Support and maintenance terms are written into your agreement, so you know what is included."),
-        info_card("i-plug","Nexus plans",'Nexus subscription plans and sign-up are on the <a href="https://nexus.elevateops360.com/">Nexus site</a>.')])
+        info_card("i-plug","Nexus",'Pricing depends on how you use Nexus, including the MCP-only option for agencies. Contact us and we will walk you through it.')])
     body = h + sec(head_sec("How it works", "Contact us for pricing", "Book a strategy call or send a message. We will ask a few questions and follow up with pricing.") + cards_ + f'<div class="eo-cta-row" style="justify-content:center;margin-top:28px"><a class="btn btn-teal" href="{CAL}" data-track="pricing-book">Book a Strategy Call</a><a class="btn btn-ghost" href="/contact/" data-track="pricing-contact">Contact us for pricing</a></div>', "white") + cta_band("Ready for a clear answer?")
     page("/pricing/", "Pricing", "Contact Elevate Ops 360 for pricing. Every project is quoted around your business, tools and goals.", body)
 
@@ -411,7 +457,7 @@ def sitemap():
     post = '{% for post in site.posts %}  <url><loc>https://www.elevateops360.com{{ post.url }}</loc><lastmod>{{ post.date | date: "%Y-%m-%d" }}</lastmod></url>\n{% endfor %}'
     w("sitemap.xml", f'---\nlayout: null\n---\n<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}{post}</urlset>\n')
 
-LEGACY = ["marblism/index.html","nexus/index.html","academy/index.html","live/index.html","affiliates/index.html","affiliates/sales-kit.html","academy/admin/index.html"]
+LEGACY = ["marblism/index.html","academy/index.html","live/index.html","affiliates/index.html","affiliates/sales-kit.html","academy/admin/index.html"]
 CUSTOM_AGENTS = '''<section class="sec mb-ivory" id="custom-agents"><div class="wrap">
   <div class="sec-head"><span class="kicker">Custom AI agents</span><h2>Need something Marblism does not do? <span>We build it.</span></h2><p>We start with the Marblism AI employees that already do the job. When your business has a real gap, we build a custom AI agent for it, connect it to your tools and keep it running.</p></div>
   <ul class="mb-cards">
@@ -497,7 +543,7 @@ def includes():
 if __name__ == "__main__":
     home(); solutions_index()
     for s in SOLUTIONS: solution_page(s)
-    how_it_works(); training(); who(); about(); faq_page(); pricing(); contact()
+    how_it_works(); training(); who(); about(); faq_page(); pricing(); nexus_page(); contact()
     for o, n in REDIRECTS.items(): redirect(o, n)
     includes(); sitemap(); legacy()
     print("\n".join(WRITTEN))
