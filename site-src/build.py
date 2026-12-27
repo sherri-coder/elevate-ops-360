@@ -235,7 +235,7 @@ def home():
         info_card("i-people","Elevate Academy and Elevate Live","Free learning resources and live sessions from the Elevate Ops 360 team."),
         info_card("i-shield","Agreed support","Support and maintenance terms are written into your agreement.")]) + '<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-ghost" href="/training-support/">Training and support</a></div>', "white")
     schema = {"@context": "https://schema.org", "@type": "Organization", "name": "Elevate Ops 360", "url": SITE, "logo": SITE + "/logo-web.png", "email": EMAIL}
-    body = (hero_h + '<div class="eo-page">' + sols + '</div>' + legacy_sec("crm-services") + legacy_sec("more-solutions") + legacy_sec("nexus") + legacy_sec("works-with") + legacy_sec("more-how")
+    body = (hero_h + '<div class="eo-page">' + sols + '</div>' + legacy_sec("crm-services") + legacy_sec("nexus") + legacy_sec("works-with") + legacy_sec("more-how")
             + '<div class="eo-page">' + tr + cta_band("Let's talk about your business.") + '</div>')
     page("/", "Business Technology Built Around You", "Elevate Ops 360 builds custom applications, improves CRM performance, develops lead generation systems and helps teams put AI employees to work.", body, schema=schema, legacy_css=True, body_class="")
 
