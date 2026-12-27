@@ -104,7 +104,7 @@ sorted.forEach(function(e){
 if(!upcoming)document.getElementById("ev-empty").hidden=false;}
 function ytId(u){var m=String(u||"").match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})/);return m?m[1]:"";}
 function renderVideos(secs){
- var root=document.getElementById("vid-sections");if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;if(!root)return;
+ var root=document.getElementById("vid-sections");if(!root)return;
  secs.forEach(function(sec){
   var w=document.createElement("div");w.className="vsec";
   var h=document.createElement("h3");h.textContent=sec.title;w.appendChild(h);
