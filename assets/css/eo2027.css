@@ -403,3 +403,9 @@ div.eo-page{background:transparent}
 .dk-fig .eo-cap{color:#cfe3ea}
 @media(max-width:520px){.dk-screen{grid-template-columns:84px 1fr}.dk-side li{font-size:.5rem}.dk-tiles b{font-size:.8rem}}
 .dk-screen{aspect-ratio:16/9.2}
+
+.eo-announce{display:flex;gap:16px;align-items:flex-start;margin:0 0 28px;padding:18px 22px;border:1px solid #c8a96b;border-radius:16px;background:linear-gradient(120deg,rgba(200,169,107,.18),rgba(42,217,200,.10));color:#fff}
+.eo-announce .pill{flex:none;background:linear-gradient(180deg,#e9d3a2,#c8a96b);color:#241a08;font:800 .72rem var(--eo-head);letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+.eo-announce b{display:block;font:800 1.2rem var(--eo-head);margin-bottom:4px;color:#fff}
+.eo-announce p{margin:0;color:#cfe3ea;line-height:1.5}
+@media(max-width:600px){.eo-announce{flex-direction:column;gap:10px}}

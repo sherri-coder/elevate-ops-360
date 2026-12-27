@@ -566,8 +566,10 @@ def legacy():
             t = t.replace('<section class="sec" id="pricing">', MCP_SECTION + '<section class="sec" id="pricing">', 1)
         if f == "marblism/index.html" and 'id="custom-agents"' not in t:
             t = t.replace("<!-- CRM FEATURE -->", CUSTOM_AGENTS + "<!-- CRM FEATURE -->", 1)
-        if f == "marblism/index.html" and "Nexus now integrates with Marblism" not in t:
-            t = t.replace('<h3 style="margin-top:26px;font-size:1.15rem">Where it can go</h3>', '<p class="sub" style="margin-top:22px"><b>New: Nexus now integrates with Marblism.</b></p><p>Marblism now supports custom MCPs, so we can run Nexus directly inside your Marblism AI employees, connecting them to your CRM and business apps.</p><h3 style="margin-top:26px;font-size:1.15rem">Where it can go</h3>', 1)
+        if f == "marblism/index.html" and "eo-announce" not in t:
+            t = re.sub(r'<p class="sub" style="margin-top:22px"><b>New: Nexus now integrates with Marblism\.</b></p><p>.*?</p>', '', t, count=1, flags=re.S)
+            ann = '<div class="eo-announce" role="note"><span class="pill">New</span><div><b>Nexus now integrates with Marblism.</b><p>Marblism now supports custom MCPs, so we can run Nexus directly inside your Marblism AI employees, connecting them to your CRM and business apps.</p></div></div>'
+            t = t.replace('<span class="kicker">For real estate professionals</span>', ann + '<span class="kicker">For real estate professionals</span>', 1)
         if f == "marblism/index.html" and t.find('id="start"') > t.find('id="solutions-intro"'):
             ms = re.search(r'<section[^>]*id="start".*?</section>\n*', t, re.S)
             if ms:
