@@ -219,6 +219,8 @@ def crm_industries_section():
     cols = "".join(f'<div class="eo-panel"><span class="eo-ico">{ic(i)}</span><h3>{t}</h3>{ticks(items)}</div>' for i, t, items in data)
     return sec(head_sec("For your type of business", "CRM services for real estate, business and law firms", "The same careful setup, tuned to how your team works.") + f'<div class="eo-grid eo-ind">{cols}</div><p class="eo-note" style="margin:22px auto 0;max-width:760px">Need something beyond a CRM? See the <a href="/solutions/custom-solutions/#business">custom solutions we build for real estate, business and law firms</a>.</p>', "deep")
 
+STREAMLINED = {"custom-solutions", "crm-analysis-cleanup"}
+
 def solution_page(s):
     if s["slug"] in URL_OVERRIDE: return
     path = f"/solutions/{s['slug']}/"
@@ -226,7 +228,7 @@ def solution_page(s):
     banner = ""
     h = hero(s["h1"], s["lede"], s["name"], vis(s["visual"], s), crumbs, banner=banner)
     who = photo_split(s, sec(head_sec("Who it is for", "Built for people like you", left=True) + ticks(s["audience"]), "white"))
-    gets = "" if s["slug"] == "custom-solutions" else sec(head_sec("What you get", "What this includes") + cards([info_card("i-check", t, d) for t, d in s["gets"]]))
+    gets = sec(head_sec("What you get", "What we can build for you" if s["slug"] == "custom-solutions" else "What this includes") + cards([info_card("i-check", t, d) for t, d in s["gets"]]))
     how = sec(head_sec("How it works", "A clear path from first call to results") + steps(s["steps"]), "white")
     plan = ""
     conf = sec(head_sec("Good to know", "What we confirm up front", left=True) + ticks(s["confirm"]), "deep")
@@ -242,7 +244,10 @@ def solution_page(s):
     if s["slug"] == "crm-services":
         showcase = sec('<div class="eo-head"><h2>Technology should support your people, not become another job.</h2><p>We choose the approach around the problem. Depending on the work, that may involve CRM improvements, automation, reporting, training or AI-assisted tools with appropriate human review. We will discuss what fits your systems and permissions before proposing a solution.</p></div>', "")
     ind = industries_section() if s["slug"] == "custom-solutions" else (crm_industries_section() if s["slug"] == "crm-services" else "")
-    body = h + showcase + (f'<div class="promo" data-promo="webinar"></div>' if s["slug"] == "ai-workforce" else "") + who + gets + ind + mb + how + plan + conf + f + rel + cta_band()
+    if s["slug"] in STREAMLINED:
+        body = h + who + gets + ind + rel + f + cta_band()
+    else:
+        body = h + showcase + (f'<div class="promo" data-promo="webinar"></div>' if s["slug"] == "ai-workforce" else "") + who + gets + ind + mb + how + plan + conf + f + rel + cta_band()
     page(path, s["title"], s["desc"], body, noindex=not s["index"], schema=schema, extra_js=extra)
 
 EMPS = [("eva","Eva","Executive Assistant","Emails answered, meetings booked, notes taken."),
