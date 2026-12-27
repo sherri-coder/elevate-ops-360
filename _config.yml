@@ -8,3 +8,4 @@ exclude:
   - BLOG.md
   - site-src
   - docs
+  - affiliates

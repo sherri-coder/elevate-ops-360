@@ -38,7 +38,7 @@ def header(current=""):
 <a class="eo-brand" href="/" aria-label="Elevate Ops 360 home"><img src="/assets/brand/eo360-mark.svg" alt="" width="46" height="48"><span>Elevate <span>Ops 360</span></span></a>
 <button class="eo-menu-btn" id="eo-menu-btn" type="button" aria-expanded="false" aria-controls="eo-links">Menu</button>
 <ul class="eo-links" id="eo-links">
-{drop(1, "Solutions", sol_items)}{link("/marblism/", "Marblism")}{link("/nexus/", "Nexus")}{drop(2, "Academy", acad_items)}{link("/blog/", "Blog")}{link("/affiliates/", "Affiliates")}{drop(3, "Company", co_items)}{link("/pricing/", "Pricing")}
+{drop(1, "Solutions", sol_items)}{link("/marblism/", "Marblism")}{link("/nexus/", "Nexus")}{drop(2, "Academy", acad_items)}{link("/blog/", "Blog")}{drop(3, "Company", co_items)}{link("/pricing/", "Pricing")}
 <li class="eo-cta-m"><a class="eo-btn" href="{CAL}" data-track="nav-book-mobile">Book a Strategy Call</a></li>
 </ul>
 <a class="eo-btn eo-btn-sm" href="{CAL}" data-track="nav-book">Book a Strategy Call</a>
@@ -50,7 +50,7 @@ def footer():
 <div><a class="eo-brand" href="/" aria-label="Elevate Ops 360 home"><img src="/assets/brand/eo360-mark.svg" alt="" width="46" height="48"><span>Elevate <span>Ops 360</span></span></a><p>{FOOT_LINE}</p></div>
 <div><h3>Solutions</h3><ul>{sol}</ul></div>
 <div><h3>Company</h3><ul><li><a href="/how-it-works/">How It Works</a></li><li><a href="/training-support/">Training &amp; Support</a></li><li><a href="/who-we-work-with/">Who We Work With</a></li><li><a href="/about/">About</a></li><li><a href="/faq/">FAQ</a></li><li><a href="/pricing/">Pricing</a></li><li><a href="/contact/">Contact</a></li><li><a href="/blog/">Blog</a></li></ul></div>
-<div><h3>Resources</h3><ul><li><a href="/academy/">Elevate Academy</a></li><li><a href="/live/">Elevate Live</a></li><li><a href="/nexus/">Technology: Nexus</a></li><li><a href="/affiliates/">Affiliates</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{CAL}">Book a Strategy Call</a></li></ul></div>
+<div><h3>Resources</h3><ul><li><a href="/academy/">Elevate Academy</a></li><li><a href="/live/">Elevate Live</a></li><li><a href="/nexus/">Technology: Nexus</a></li><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{CAL}">Book a Strategy Call</a></li></ul></div>
 </div>
 <div class="eo-legal"><span>&copy; 2027 Elevate Ops 360. All rights reserved.</span><span><a href="/privacy.html">Privacy</a></span></div>
 <p class="eo-fine">Marblism, CRM platforms and other third-party names and logos belong to their owners. Elevate Ops 360 is an approved Marblism implementation and training agency. Nexus is Elevate Ops 360's own integration technology.</p>
@@ -492,7 +492,7 @@ def redirect(old, new):
 ''')
 
 def sitemap():
-    pages = ["/", "/solutions/"] + [surl(s) for s in SOLUTIONS if s["index"]] + ["/how-it-works/", "/training-support/", "/who-we-work-with/", "/about/", "/faq/", "/pricing/", "/contact/", "/nexus/", "/academy/", "/live/", "/affiliates/", "/blog/"]
+    pages = ["/", "/solutions/"] + [surl(s) for s in SOLUTIONS if s["index"]] + ["/how-it-works/", "/training-support/", "/who-we-work-with/", "/about/", "/faq/", "/pricing/", "/contact/", "/nexus/", "/academy/", "/live/", "/blog/"]
     urls = "".join(f"  <url><loc>{SITE}{p}</loc></url>\n" for p in pages)
     post = '{% for post in site.posts %}  <url><loc>https://www.elevateops360.com{{ post.url }}</loc><lastmod>{{ post.date | date: "%Y-%m-%d" }}</lastmod></url>\n{% endfor %}'
     w("sitemap.xml", f'---\nlayout: null\n---\n<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}{post}</urlset>\n')
@@ -585,6 +585,8 @@ def legacy():
                 t = t[:mi.start()] + block + t[mi.start():]
         if f == "marblism/index.html":
             t = re.sub(r'<section class="sec mb-ivory" id="what-includes">.*?</section>\n*', '', t, count=1, flags=re.S)
+        if f.startswith("affiliates/") and 'name="robots"' not in t:
+            t = t.replace("</head>", '<meta name="robots" content="noindex,nofollow">\n</head>', 1)
         open(full, "w").write(t); WRITTEN.append(f)
 
 def includes():
