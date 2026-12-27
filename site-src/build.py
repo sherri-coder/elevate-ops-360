@@ -38,7 +38,7 @@ def header(current=""):
 <a class="eo-brand" href="/" aria-label="Elevate Ops 360 home"><img src="/assets/brand/eo360-mark.svg" alt="" width="46" height="48"><span>Elevate <span>Ops 360</span></span></a>
 <button class="eo-menu-btn" id="eo-menu-btn" type="button" aria-expanded="false" aria-controls="eo-links">Menu</button>
 <ul class="eo-links" id="eo-links">
-{drop(1, "Solutions", sol_items)}{link("/marblism/", "Marblism")}{link("/nexus/", "Nexus")}{drop(2, "Academy", acad_items)}{link("/blog/", "Blog")}{drop(3, "Company", co_items)}{link("/pricing/", "Pricing")}
+{drop(3, "Company", co_items)}{drop(1, "Solutions", sol_items)}{link("/marblism/", "Marblism")}{link("/nexus/", "Nexus")}{drop(2, "Academy", acad_items)}{link("/blog/", "Blog")}{link("/pricing/", "Pricing")}
 <li class="eo-cta-m"><a class="eo-btn" href="{CAL}" data-track="nav-book-mobile">Book a Strategy Call</a></li>
 </ul>
 <a class="eo-btn eo-btn-sm" href="{CAL}" data-track="nav-book">Book a Strategy Call</a>
@@ -347,6 +347,16 @@ def solutions_index():
     body = h + sec(head_sec("All solutions", "Find the right starting point") + cards([sol_card(s) for s in SOLUTIONS])) + sec(head_sec("Not sure?", "Tell us the problem. We will point you.", "Most clients start with a CRM review, a custom tool, or AI employees, and add more over time.", ) + f'<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-gold" href="{CAL}">Book a Strategy Call</a></div>', "white") + cta_band()
     page("/solutions/", "Solutions", "Custom solutions, CRM analysis and cleanup, lead generation, Elevate Marketing, AI workforce, email and newsletters, and CRM services from Elevate Ops 360.", body)
 
+def duo(a, b):
+    def im(x): return f'<img src="/assets/{x[0]}" alt="{x[1]}" width="640" height="420" loading="lazy" decoding="async">'
+    return f'<section class="eo-sec eo-duo-sec"><div class="eo-wrap"><div class="eo-duo">{im(a)}{im(b)}</div></div></section>'
+P_TEAM=("card-business.jpg","A team gathered around a table in a modern conference room")
+P_DESK=("card-legal.jpg","Bright office desk with a notebook, ready for focused work")
+P_TRAIN=("card-academy.jpg","Conference room set up for a training session")
+P_HOME=("card-real-estate.jpg","Modern home exterior at sunset")
+P_LIVING=("stock/home-living.jpg","Bright, comfortable living room")
+P_EXT=("stock/home-exterior.jpg","Front of a welcoming home")
+
 def how_it_works():
     h = hero("A clear process, from first call to ongoing support.", "Every project follows the same careful path. You always know what happens next, who is doing it and what it will take.", "How it works")
     det = [("Discover","We start by listening. We learn your goals, your team, the tools you use and where time is lost. You leave the call knowing whether we are the right fit."),
@@ -355,7 +365,7 @@ def how_it_works():
            ("Test","We test with real scenarios and fix issues before your team depends on the result."),
            ("Train","We train the people who will use it, and leave clear guides they can come back to."),
            ("Support","We provide the support terms we agreed on, review how things are working and help you improve.")]
-    body = h + sec(head_sec("Six steps", "What to expect") + steps(det), "white") + sec(head_sec("Our principles", "How we make decisions") + cards([
+    body = h + sec(head_sec("Six steps", "What to expect") + steps(det), "white") + duo(P_TEAM, P_DESK) + sec(head_sec("Our principles", "How we make decisions") + cards([
         info_card("i-shield","Read first, change with approval","We analyze before we change anything, and we get your approval for the specific changes."),
         info_card("i-check","Clear scope","You know what is included, what it takes and who does what before work begins."),
         info_card("i-plug","Use what exists","We favor existing tools and supported integrations, and build custom only where there is a real gap."),
@@ -379,13 +389,13 @@ def who():
     blocks = ""
     for t, i, d, rel in AUDIENCES:
         blocks += f'<div class="eo-card"><span class="eo-ico">{ic(i)}</span><h3>{t}</h3><p>{d}</p><p><b>Often starts with:</b> ' + ", ".join(f'<a href="{surl(BY_SLUG[r])}">{plain(BY_SLUG[r]["name"])}</a>' for r in rel) + "</p></div>"
-    body = h + sec(head_sec("Our clients", "Find yourself", "We are honest about fit. If we are not the right team, we will say so.") + cards([blocks]), "white").replace('<div class="eo-grid ">', '<div class="eo-grid">') + sec('<div class="eo-panel" style="max-width:820px;margin:0 auto"><h3>Law firms and professional services</h3><p>Law firms, medical-legal teams, consultants and other professional practices can use Custom Solutions, CRM Services and AI Workforce Solutions. We tailor the approach to your confidentiality and oversight needs. See the <a href="/solutions/custom-solutions/#legal">legal examples</a> and the <a href="/solutions/custom-solutions/#business">business examples</a>.</p></div>') + cta_band()
+    body = h + sec(head_sec("Our clients", "Find yourself", "We are honest about fit. If we are not the right team, we will say so.") + cards([blocks]), "white").replace('<div class="eo-grid ">', '<div class="eo-grid eo-who">') + duo(P_HOME, P_TEAM) + sec('<div class="eo-panel" style="max-width:820px;margin:0 auto"><h3>Law firms and professional services</h3><p>Law firms, medical-legal teams, consultants and other professional practices can use Custom Solutions, CRM Services and AI Workforce Solutions. We tailor the approach to your confidentiality and oversight needs. See the <a href="/solutions/custom-solutions/#legal">legal examples</a> and the <a href="/solutions/custom-solutions/#business">business examples</a>.</p></div>') + cta_band()
     page("/who-we-work-with/", "Who We Work With", "Elevate Ops 360 works with real estate teams, brokerages, investors, developers and other businesses.", body)
 
 def about():
     h = hero("Technology built by people who understand the work.", "Elevate Ops 360 designs, builds and implements business technology that helps organizations manage relationships, generate opportunities, communicate and streamline operations.", "About")
     story = f'''<div class="eo-split"><div><img src="/assets/sherri-headshot.jpg" alt="Portrait of Sherri Parsons, Founder of Elevate Ops 360" width="520" height="520" loading="lazy" style="border-radius:18px;box-shadow:0 18px 50px rgba(5,20,38,.14)"></div><div><span class="eo-kicker">Founder</span><h2 style="font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:14px">Sherri Parsons</h2><p style="color:var(--eo-slate);margin-bottom:14px">Sherri is the founder of Elevate Ops 360, a licensed real estate agent since 2017, a HUD-certified housing counselor and the leader of a real estate team in Hampton Roads, Virginia.</p><p style="color:var(--eo-slate)">She built Elevate Ops 360 because she kept running into the same problem: powerful technology that nobody had time to set up properly. Our work is making technology fit the way real people work.</p></div></div>'''
-    body = h + sec(story, "white") + sec(head_sec("What we believe", "Our approach") + cards([
+    body = h + sec(story, "white") + duo(P_TRAIN, P_LIVING) + sec(head_sec("What we believe", "Our approach") + cards([
         info_card("i-people","People first","Technology should make your day easier, not add another login."),
         info_card("i-check","Honest by default","We say what is ready and what is not. We do not overpromise."),
         info_card("i-plug","One team, connected tools","We connect what you already use rather than start over."),
