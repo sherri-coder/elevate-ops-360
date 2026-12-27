@@ -269,8 +269,8 @@ def legacy_sec(sid):
     m = re.search(r'<section class="[^"]*" id="%s".*?</section>' % sid, LEGACY_HOME, re.S)
     out = m.group(0)
     if sid == "works-with":
-        out = out.replace('Nexus, our integration technology, connects them.', 'Nexus, our integration technology, connects them, and reaches more than 4,000 business apps.')
-        out = out.replace('<span class="chip">and more</span></div></div>', '<span class="chip">and more</span></div><h3 style="margin-top:26px">Business apps</h3><p style="font-size:1.05rem;line-height:1.5;margin:6px 0 0"><b>More than 4,000.</b> Email, calendars, documents, marketing tools and the other business apps you already use.</p></div>', 1)
+        out = out.replace('Nexus, our integration technology, connects them.', 'Nexus, our integration technology, connects them, and reaches more than 4,900 business apps.')
+        out = out.replace('<span class="chip">and more</span></div></div>', '<span class="chip">and more</span></div><h3 style="margin-top:26px">Business apps</h3><p style="font-size:1.05rem;line-height:1.5;margin:6px 0 0"><b>More than 4,900.</b> Email, calendars, documents, marketing tools and the other business apps you already use.</p></div>', 1)
     return out.replace('AgentLink','Elevate Marketing').replace('scoped to your needs','built around your needs').replace('href="#solutions"', 'href="/solutions/"').replace('href="#top"','href="/"').replace('href="#consult"','href="'+CAL+'"')
 
 def academy_section(page=False):
