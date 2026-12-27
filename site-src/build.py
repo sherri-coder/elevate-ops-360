@@ -148,13 +148,36 @@ def cta_band(h="Ready to talk it through?", p="Book a strategy call. We will lis
 def eo_label(): return '<p class="eo-cap">Illustrative example with sample data</p>'
 
 # ---------------- illustrative visuals ----------------
+DK = {
+ "custom": dict(brand="YOUR BRAND", title="Overview", menu=[("i-grid","Overview"),("i-people","Clients"),("i-funnel","Pipeline"),("i-doc","Documents"),("i-chart","Reports")],
+   tiles=[("New requests","24"),("In progress","11"),("Approvals","6"),("Completed","138")], p1="Workflow status", bars=[92,68,44,26], p2="Client portal", lines=["Documents shared","Messages","Approvals waiting"]),
+ "crm": dict(brand="CRM REVIEW", title="CRM scorecard", menu=[("i-grid","Overview"),("i-people","Duplicates"),("i-clock","Activity"),("i-funnel","Lead sources"),("i-check","Action plan")],
+   tiles=[("Contacts","2,400"),("Likely duplicates","310"),("No activity, 12 mo","1,150"),("Sources reviewed","8")], p1="Lead source scorecard", bars=[88,61,34,15], p2="Action plan", lines=["Merge duplicates","Re-engage dormant contacts","Fix tags and fields"]),
+ "leads": dict(brand="LEAD GEN", title="Prospects", menu=[("i-grid","Overview"),("i-search","Research"),("i-funnel","Segments"),("i-plug","Enrichment"),("i-send","Delivery")],
+   tiles=[("Prospects","1,200"),("Segments","4"),("Enriched","860"),("Sent to CRM","640")], p1="Prospect segments", bars=[90,64,41,22], p2="Delivered to your CRM", lines=["Tags applied","Fields filled","Ready to work"]),
+ "tcp": dict(brand="TRANSACTIONS", title="Active deals", menu=[("i-grid","Overview"),("i-home","Deals"),("i-doc","Documents"),("i-shield","Review flags"),("i-cal","Dates and tasks")],
+   tiles=[("Active deals","9"),("Docs to review","5"),("Awaiting approval","3"),("Closing soon","2")], p1="Critical dates", bars=[85,70,52,30], p2="Needs your review", lines=["Missing signature","Date mismatch","Document to confirm"]),
+ "agentlink": dict(brand="MARKETING", title="Your workspace", menu=[("i-grid","Overview"),("i-user","Website"),("i-doc","Flyers"),("i-link","Campaigns"),("i-mail","Newsletters")],
+   tiles=[("Websites","3"),("Flyers","12"),("Campaigns","5"),("Guides","8")], p1="Campaign activity", bars=[88,72,50,33], p2="Leads inbox", lines=["New inquiry","Home value request","Open house sign-in"]),
+ "email": dict(brand="EMAIL", title="Newsletters", menu=[("i-grid","Overview"),("i-mail","Campaigns"),("i-pen","Templates"),("i-people","Audiences"),("i-cal","Schedule")],
+   tiles=[("Subscribers","3,200"),("Scheduled","4"),("Delivered","12k"),("Segments","6")], p1="Upcoming sends", bars=[90,60,45,28], p2="Audience segments", lines=["Past clients","Prospects","Referral partners"]),
+ "crmservices": dict(brand="CRM SETUP", title="Your CRM", menu=[("i-grid","Overview"),("i-funnel","Pipelines"),("i-people","Contacts"),("i-gear","Automations"),("i-cap","Training")],
+   tiles=[("Leads","180"),("Follow-ups due","14"),("Open tasks","27"),("Active deals","19")], p1="Pipeline stages", bars=[95,70,48,30], p2="Automations running", lines=["Lead routing","Follow-up plan","Onboarding"]),
+}
+
+def dk_laptop(c):
+    menu = "".join(f'<li{" class=on" if i==0 else ""}>{ic(ico)}{t}</li>' for i,(ico,t) in enumerate(c["menu"]))
+    tiles = "".join(f"<div><small>{k}</small><b>{v}</b></div>" for k,v in c["tiles"])
+    bars = "".join(f'<i style="width:{w}%"></i>' for w in c["bars"])
+    lines = "".join(f"<p>{l}</p>" for l in c["lines"])
+    return f'''<figure class="dk-fig"><div class="dk-laptop" role="img" aria-label="Illustration of a {plain(c["title"]).lower()} screen on a laptop, sample view"><div class="dk-screen"><aside class="dk-side"><b>{c["brand"]}</b><ul>{menu}</ul></aside><div class="dk-main"><div class="dk-top"><h4>{c["title"]}</h4><span>Sample view</span></div><div class="dk-tiles">{tiles}</div><div class="dk-panels"><div><h5>{c["p1"]}</h5>{bars}</div><div><h5>{c["p2"]}</h5>{lines}</div></div></div></div><div class="dk-base"></div></div></figure>'''
+
 def vis(kind, s=None):
     if kind == "home":
         rows = [("i-search","Discover","your goals, tools and gaps"),("i-layers","Design and build","custom pieces or configured tools"),("i-plug","Connect","your CRM, email and calendar"),("i-cap","Train and support","your team, on your tools")]
         return f'''<div class="eo-vis" role="img" aria-label="Illustration: Elevate Ops 360 connects your tools, implements workflows and trains your team"><div class="eo-vis-top">How we work with you <span>Illustration</span></div>{"".join(f'<div class="eo-vrow">{ic(i)}<b>{a}</b> <span>{b}</span></div>' for i,a,b in rows)}<div class="eo-vrow">{ic("i-check")}<b>Result</b> <span>tools your team actually uses</span></div>{eo_label()}</div>'''
-    if kind == "custom":
-        menu = "".join(f'<li{" class=on" if i==0 else ""}>{ic(ico)}{t}</li>' for i,(ico,t) in enumerate([("i-grid","Overview"),("i-people","Clients"),("i-funnel","Pipeline"),("i-doc","Documents"),("i-chart","Reports")]))
-        return f'''<figure class="dk-fig"><div class="dk-laptop" role="img" aria-label="Illustration of a custom business dashboard on a laptop, sample data"><div class="dk-screen"><aside class="dk-side"><b>YOUR BRAND</b><ul>{menu}</ul></aside><div class="dk-main"><div class="dk-top"><h4>Overview</h4><span>Sample view</span></div><div class="dk-tiles"><div><small>New requests</small><b>24</b></div><div><small>In progress</small><b>11</b></div><div><small>Approvals</small><b>6</b></div><div><small>Completed</small><b>138</b></div></div><div class="dk-panels"><div><h5>Workflow status</h5><i style="width:92%"></i><i style="width:68%"></i><i style="width:44%"></i><i style="width:26%"></i></div><div><h5>Client portal</h5><p>Documents shared</p><p>Messages</p><p>Approvals waiting</p></div></div></div></div><div class="dk-base"></div></div>{eo_label()}</figure>'''
+    if kind in DK:
+        return dk_laptop(DK[kind])
     if kind == "crm":
         return f'''<div class="eo-vis" role="img" aria-label="Illustrative CRM scorecard with sample data"><div class="eo-vis-top">CRM scorecard <span>Sample data</span></div><div class="eo-vis-grid"><div class="eo-stat"><b>2,400</b><small>Contacts</small></div><div class="eo-stat"><b>310</b><small>Likely duplicates</small></div><div class="eo-stat"><b>1,150</b><small>No activity in 12 months</small></div></div><div class="eo-vrow">Source A<div class="eo-bar"><i style="width:72%"></i></div><em>Strong</em></div><div class="eo-vrow">Source B<div class="eo-bar"><i style="width:38%"></i></div><em>Mixed</em></div><div class="eo-vrow">Source C<div class="eo-bar"><i style="width:14%"></i></div><em>Weak</em></div>{eo_label()}</div>'''
     if kind == "leads":
