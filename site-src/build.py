@@ -210,6 +210,15 @@ def industries_section():
         cols += f'<div class="eo-panel" id="{sid}"><span class="eo-ico">{ic(icon)}</span><h3>{title}</h3><p style="color:var(--eo-slate);margin:6px 0 12px">{who_}</p>{ticks(items)}{note}</div>'
     return sec(head_sec("Examples by industry", "What we can build for your business", "Every project is designed with you around your tools, team and goals. These are examples of what we build.") + f'<div class="eo-grid eo-ind">{cols}</div>', "deep")
 
+def crm_industries_section():
+    data = [
+     ("i-home", "Real estate", ["Lead routing, stages and follow-up campaigns so new inquiries get an owner and a next step","Cleanup, tags and smart lists so past clients and sphere do not go quiet","Pipeline views that show who is following up and what is overdue","Transaction workflows and client onboarding that do not depend on memory"]),
+     ("i-brief", "Business", ["Capture inquiries, route them and follow up on a schedule","A sales pipeline with stages that match how you actually sell","Nurture campaigns and workflows that keep prospects and customers warm","Customer onboarding and team training, with less retyping between tools"]),
+     ("i-scale", "Law firms and professional practices", ["Client intake and follow-up in one place","Deadline and task reminders your team will actually use","Training so the whole staff uses the system","Confidentiality and review built into how it is set up"]),
+    ]
+    cols = "".join(f'<div class="eo-panel"><span class="eo-ico">{ic(i)}</span><h3>{t}</h3>{ticks(items)}</div>' for i, t, items in data)
+    return sec(head_sec("For your type of business", "CRM services for real estate, business and law firms", "The same careful setup, tuned to how your team works.") + f'<div class="eo-grid eo-ind">{cols}</div><p class="eo-note" style="margin:22px auto 0;max-width:760px">Need something beyond a CRM? See the <a href="/solutions/custom-solutions/#business">custom solutions we build for real estate, business and law firms</a>.</p>', "deep")
+
 def solution_page(s):
     if s["slug"] in URL_OVERRIDE: return
     path = f"/solutions/{s['slug']}/"
@@ -232,7 +241,7 @@ def solution_page(s):
     showcase = marketing_mockups() if s["slug"] == "elevate-marketing" else ""
     if s["slug"] == "crm-services":
         showcase = sec('<div class="eo-head"><h2>Technology should support your people, not become another job.</h2><p>We choose the approach around the problem. Depending on the work, that may involve CRM improvements, automation, reporting, training or AI-assisted tools with appropriate human review. We will discuss what fits your systems and permissions before proposing a solution.</p></div>', "")
-    ind = industries_section() if s["slug"] == "custom-solutions" else ""
+    ind = industries_section() if s["slug"] == "custom-solutions" else (crm_industries_section() if s["slug"] == "crm-services" else "")
     body = h + showcase + (f'<div class="promo" data-promo="webinar"></div>' if s["slug"] == "ai-workforce" else "") + who + gets + ind + mb + how + plan + conf + f + rel + cta_band()
     page(path, s["title"], s["desc"], body, noindex=not s["index"], schema=schema, extra_js=extra)
 
