@@ -268,6 +268,11 @@ LEGACY_HOME = open(os.path.join(ROOT, "site-src", "legacy-index.html")).read()
 def legacy_sec(sid):
     m = re.search(r'<section class="[^"]*" id="%s".*?</section>' % sid, LEGACY_HOME, re.S)
     out = m.group(0)
+    if sid == "nexus":
+        strip = '<div class="eo-nx-strip"><div><b>More than 4,900 business apps</b><span>Nexus connects your AI to your CRM, email, calendar, documents, marketing tools and more.</span></div><div><b>Need just the MCP?</b><span>That works too. Agencies and builders can use Nexus as a standalone MCP server.</span></div><a class="btn btn-gold" href="/nexus/#mcp-option">See the options</a></div>'
+        i = out.rfind("</section>")
+        j = out.rfind("</div>", 0, i)
+        out = out[:j] + strip + out[j:]
     if sid == "works-with":
         out = out.replace('Nexus, our integration technology, connects them.', 'Nexus, our integration technology, connects them, and reaches more than 4,900 business apps.')
         out = out.replace('<span class="chip">and more</span></div></div>', '<span class="chip">and more</span></div><h3 style="margin-top:26px">Business apps</h3><p style="font-size:1.05rem;line-height:1.5;margin:6px 0 0"><b>More than 4,900.</b> Email, calendars, documents, marketing tools and the other business apps you already use.</p></div>', 1)
@@ -378,7 +383,7 @@ def nexus_page():
           ("Pre-Foreclosure Lead Research","Search distressed homeowners in my county, skip trace the owners, run DNC checks and log the ones who clear to my CRM with a pre-foreclosure tag.","Distressed homeowner search, skip trace, DNC check and CRM logging in one request.")]
     wcards = "".join(f'<div class="eo-card"><h3>{t}</h3><p style="font-style:italic">"{q}"</p><p>{d}</p></div>' for t, q, d in wf)
     flows = sec(head_sec("Product capabilities", "What you can ask Nexus to do", "These are workflows the Parsons Real Estate Team runs. Capabilities vary by CRM, data sources and account permissions, and we confirm what works with your setup.") + f'<div class="eo-grid">{wcards}</div>')
-    agency = sec(head_sec("For agencies and builders", "Need just the MCP? That works too.", "Nexus is also available as a standalone MCP server. Agencies and technical teams use it to connect AI tools to a CRM and to build solutions for their own clients.") + cards([
+    agency = '<span id="mcp-option"></span>' + sec(head_sec("For agencies and builders", "Need just the MCP? That works too.", "Nexus is also available as a standalone MCP server. Agencies and technical teams use it to connect AI tools to a CRM and to build solutions for their own clients.") + cards([
         info_card("i-plug","MCP only","Use Nexus's CRM tools with the AI assistant you already use, without any of our packaged solutions."),
         info_card("i-people","Build for your clients","Agencies use Nexus behind the solutions they build and run for other businesses."),
         info_card("i-gear","Choose your tools","Turn tools on or off per account, so each setup has only the access it needs.")]) + f'<div class="eo-cta-row" style="justify-content:center;margin-top:24px"><a class="btn btn-teal" href="/contact/" data-track="nexus-mcp-contact">Contact us for pricing</a></div>', "deep")
