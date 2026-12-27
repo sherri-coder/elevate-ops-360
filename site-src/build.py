@@ -148,13 +148,38 @@ def cta_band(h="Ready to talk it through?", p="Book a strategy call. We will lis
 def eo_label(): return '<p class="eo-cap">Illustrative example with sample data</p>'
 
 # ---------------- illustrative visuals ----------------
+DK = {
+ "custom": dict(brand="YOUR BRAND", title="Overview", menu=[("i-grid","Overview"),("i-people","Clients"),("i-funnel","Pipeline"),("i-doc","Documents"),("i-chart","Reports")],
+   tiles=[("New requests","24"),("In progress","11"),("Approvals","6"),("Completed","138")], p1="Workflow status", bars=[92,68,44,26], p2="Client portal", lines=["Documents shared","Messages","Approvals waiting"]),
+ "crm": dict(brand="CRM REVIEW", title="CRM scorecard", menu=[("i-grid","Overview"),("i-people","Duplicates"),("i-clock","Activity"),("i-funnel","Lead sources"),("i-check","Action plan")],
+   tiles=[("Contacts","2,400"),("Likely duplicates","310"),("No activity, 12 mo","1,150"),("Sources reviewed","8")], p1="Lead source scorecard", bars=[88,61,34,15], p2="Action plan", lines=["Merge duplicates","Re-engage dormant contacts","Fix tags and fields"]),
+ "leads": dict(brand="LEAD GEN", title="Prospects", menu=[("i-grid","Overview"),("i-search","Research"),("i-funnel","Segments"),("i-plug","Enrichment"),("i-send","Delivery")],
+   tiles=[("Prospects","1,200"),("Segments","4"),("Enriched","860"),("Sent to CRM","640")], p1="Prospect segments", bars=[90,64,41,22], p2="Delivered to your CRM", lines=["Tags applied","Fields filled","Ready to work"]),
+ "tcp": dict(brand="TRANSACTIONS", title="Active deals", menu=[("i-grid","Overview"),("i-home","Deals"),("i-doc","Documents"),("i-shield","Review flags"),("i-cal","Dates and tasks")],
+   tiles=[("Active deals","9"),("Docs to review","5"),("Awaiting approval","3"),("Closing soon","2")], p1="Critical dates", bars=[85,70,52,30], p2="Needs your review", lines=["Missing signature","Date mismatch","Document to confirm"]),
+ "agentlink": dict(brand="MARKETING", title="Your workspace", menu=[("i-grid","Overview"),("i-user","Website"),("i-doc","Flyers"),("i-link","Campaigns"),("i-mail","Newsletters")],
+   tiles=[("Websites","3"),("Flyers","12"),("Campaigns","5"),("Guides","8")], p1="Campaign activity", bars=[88,72,50,33], p2="Leads inbox", lines=["New inquiry","Home value request","Open house sign-in"]),
+ "email": dict(brand="EMAIL", title="Newsletters", menu=[("i-grid","Overview"),("i-mail","Campaigns"),("i-pen","Templates"),("i-people","Audiences"),("i-cal","Schedule")],
+   tiles=[("Subscribers","3,200"),("Scheduled","4"),("Delivered","12k"),("Segments","6")], p1="Upcoming sends", bars=[90,60,45,28], p2="Audience segments", lines=["Past clients","Prospects","Referral partners"]),
+ "nexus": dict(brand="NEXUS", title="Your AI, connected", menu=[("i-grid","Overview"),("i-people","CRM"),("i-mail","Email"),("i-cal","Calendar"),("i-home","Property data")],
+   tiles=[("Tools connected","6"),("Requests today","18"),("Drafts to review","4"),("Tasks created","9")], p1="Workflow progress", bars=[92,74,52,30], p2="Drafted for your review", lines=["Follow-up text","Outreach email","Next task"]),
+ "crmservices": dict(brand="CRM SETUP", title="Your CRM", menu=[("i-grid","Overview"),("i-funnel","Pipelines"),("i-people","Contacts"),("i-gear","Automations"),("i-cap","Training")],
+   tiles=[("Leads","180"),("Follow-ups due","14"),("Open tasks","27"),("Active deals","19")], p1="Pipeline stages", bars=[95,70,48,30], p2="Automations running", lines=["Lead routing","Follow-up plan","Onboarding"]),
+}
+
+def dk_laptop(c):
+    menu = "".join(f'<li{" class=on" if i==0 else ""}>{ic(ico)}{t}</li>' for i,(ico,t) in enumerate(c["menu"]))
+    tiles = "".join(f"<div><small>{k}</small><b>{v}</b></div>" for k,v in c["tiles"])
+    bars = "".join(f'<i style="width:{w}%"></i>' for w in c["bars"])
+    lines = "".join(f"<p>{l}</p>" for l in c["lines"])
+    return f'''<figure class="dk-fig"><div class="dk-laptop" role="img" aria-label="Illustration of a {plain(c["title"]).lower()} screen on a laptop, sample view"><div class="dk-screen"><aside class="dk-side"><b>{c["brand"]}</b><ul>{menu}</ul></aside><div class="dk-main"><div class="dk-top"><h4>{c["title"]}</h4><span>Sample view</span></div><div class="dk-tiles">{tiles}</div><div class="dk-panels"><div><h5>{c["p1"]}</h5>{bars}</div><div><h5>{c["p2"]}</h5>{lines}</div></div></div></div><div class="dk-base"></div></div></figure>'''
+
 def vis(kind, s=None):
     if kind == "home":
         rows = [("i-search","Discover","your goals, tools and gaps"),("i-layers","Design and build","custom pieces or configured tools"),("i-plug","Connect","your CRM, email and calendar"),("i-cap","Train and support","your team, on your tools")]
         return f'''<div class="eo-vis" role="img" aria-label="Illustration: Elevate Ops 360 connects your tools, implements workflows and trains your team"><div class="eo-vis-top">How we work with you <span>Illustration</span></div>{"".join(f'<div class="eo-vrow">{ic(i)}<b>{a}</b> <span>{b}</span></div>' for i,a,b in rows)}<div class="eo-vrow">{ic("i-check")}<b>Result</b> <span>tools your team actually uses</span></div>{eo_label()}</div>'''
-    if kind == "custom":
-        items = ["Website or landing page","Client portal","Internal workflow tool","Dashboard and reporting","CRM and email integrations"]
-        return f'<div class="eo-vis"><div class="eo-vis-top">What we can build <span>Examples</span></div>{"".join(f"<div class=\"eo-vrow\">{ic("i-check")}{i}</div>" for i in items)}<p class="eo-cap">Scope is defined in discovery.</p></div>'
+    if kind in DK:
+        return dk_laptop(DK[kind])
     if kind == "crm":
         return f'''<div class="eo-vis" role="img" aria-label="Illustrative CRM scorecard with sample data"><div class="eo-vis-top">CRM scorecard <span>Sample data</span></div><div class="eo-vis-grid"><div class="eo-stat"><b>2,400</b><small>Contacts</small></div><div class="eo-stat"><b>310</b><small>Likely duplicates</small></div><div class="eo-stat"><b>1,150</b><small>No activity in 12 months</small></div></div><div class="eo-vrow">Source A<div class="eo-bar"><i style="width:72%"></i></div><em>Strong</em></div><div class="eo-vrow">Source B<div class="eo-bar"><i style="width:38%"></i></div><em>Mixed</em></div><div class="eo-vrow">Source C<div class="eo-bar"><i style="width:14%"></i></div><em>Weak</em></div>{eo_label()}</div>'''
     if kind == "leads":
@@ -219,6 +244,8 @@ def crm_industries_section():
     cols = "".join(f'<div class="eo-panel"><span class="eo-ico">{ic(i)}</span><h3>{t}</h3>{ticks(items)}</div>' for i, t, items in data)
     return sec(head_sec("For your type of business", "CRM services for real estate, business and law firms", "The same careful setup, tuned to how your team works.") + f'<div class="eo-grid eo-ind">{cols}</div><p class="eo-note" style="margin:22px auto 0;max-width:760px">Need something beyond a CRM? See the <a href="/solutions/custom-solutions/#business">custom solutions we build for real estate, business and law firms</a>.</p>', "deep")
 
+STREAMLINED = {"custom-solutions", "crm-analysis-cleanup", "lead-generation", "transaction-coordination-pro", "elevate-marketing", "email-newsletter", "crm-services"}
+
 def solution_page(s):
     if s["slug"] in URL_OVERRIDE: return
     path = f"/solutions/{s['slug']}/"
@@ -226,7 +253,7 @@ def solution_page(s):
     banner = ""
     h = hero(s["h1"], s["lede"], s["name"], vis(s["visual"], s), crumbs, banner=banner)
     who = photo_split(s, sec(head_sec("Who it is for", "Built for people like you", left=True) + ticks(s["audience"]), "white"))
-    gets = sec(head_sec("What you get", "What this includes") + cards([info_card("i-check", t, d) for t, d in s["gets"]]))
+    gets = sec(head_sec("What you get", "What we can build for you" if s["slug"] == "custom-solutions" else "What this includes") + cards([info_card("i-check", t, d) for t, d in s["gets"]]))
     how = sec(head_sec("How it works", "A clear path from first call to results") + steps(s["steps"]), "white")
     plan = ""
     conf = sec(head_sec("Good to know", "What we confirm up front", left=True) + ticks(s["confirm"]), "deep")
@@ -242,7 +269,12 @@ def solution_page(s):
     if s["slug"] == "crm-services":
         showcase = sec('<div class="eo-head"><h2>Technology should support your people, not become another job.</h2><p>We choose the approach around the problem. Depending on the work, that may involve CRM improvements, automation, reporting, training or AI-assisted tools with appropriate human review. We will discuss what fits your systems and permissions before proposing a solution.</p></div>', "")
     ind = industries_section() if s["slug"] == "custom-solutions" else (crm_industries_section() if s["slug"] == "crm-services" else "")
-    body = h + showcase + (f'<div class="promo" data-promo="webinar"></div>' if s["slug"] == "ai-workforce" else "") + who + gets + ind + mb + how + plan + conf + f + rel + cta_band()
+    if s["slug"] in STREAMLINED:
+        note = '<section class="eo-sec white tight"><div class="eo-wrap"><p class="eo-note" style="margin:0 auto;max-width:820px">Results depend on your market, your offer and your follow-up, and we do not guarantee leads. Outreach goes only to people you have permission to contact.</p></div></section>' if s["slug"] == "lead-generation" else ('<section class="eo-sec white tight"><div class="eo-wrap"><p class="eo-note" style="margin:0 auto;max-width:820px">We bring these capabilities to the CRMs we serve, including Follow Up Boss, BoldTrail, Lofty, GoHighLevel, BoomTown and SureSend, wherever your CRM and plan support them.</p></div></section>' if s["slug"] == "crm-services" else "")
+        audit = f'<section class="eo-sec deep"><div class="eo-wrap"><div class="eo-panel" style="max-width:860px;margin:0 auto;text-align:center"><span class="eo-kicker">Start here</span><h2 style="font-size:clamp(1.7rem,3vw,2.3rem);margin:6px 0 10px">Start with a free CRM audit.</h2><p style="color:var(--eo-slate);margin:0 auto 18px;max-width:60ch">We review your CRM through secure, read-only access and show you what we find. Nothing changes until you approve it.</p><div class="eo-cta-row" style="justify-content:center"><a class="btn btn-teal" href="{CAL}" data-track="audit-book">Book your free audit</a></div></div></div></section>' if s["slug"] == "crm-analysis-cleanup" else ""
+        body = h + showcase + who + gets + audit + note + ind + rel + f + cta_band()
+    else:
+        body = h + showcase + (f'<div class="promo" data-promo="webinar"></div>' if s["slug"] == "ai-workforce" else "") + who + gets + ind + mb + how + plan + conf + f + rel + cta_band()
     page(path, s["title"], s["desc"], body, noindex=not s["index"], schema=schema, extra_js=extra)
 
 EMPS = [("eva","Eva","Executive Assistant","Emails answered, meetings booked, notes taken."),
@@ -368,12 +400,7 @@ def mcp_cards_section():
     onboard = sec(head_sec("Onboarding", "Up and running in one session", "You do not set it up alone. We connect everything with you, live.") + steps([("Book your working session","30 minutes with the Elevate Ops 360 team. We set everything up with you, live."),("Connect your tools","Authorize your CRM, email and calendar. No code, no IT department."),("Connect your AI","One link. Works with Claude, ChatGPT, Perplexity, Gemini and other AI assistants."),("Start working differently","Give your AI instructions that actually execute.")]), "white")
 
 def nexus_page():
-    vis_chat = f'''<div class="eo-vis" role="img" aria-label="Illustration of a request to an AI assistant and the steps Nexus helps it take, sample content"><div class="eo-vis-top">You ask <span>Illustration</span></div>
-<div class="eo-vrow"><b>"Find the past clients I have not touched in a year who have built up equity, and draft their outreach."</b></div>
-<div class="eo-vrow">{ic("i-search")}<b>Searching your CRM</b> <span>past clients with no recent contact</span></div>
-<div class="eo-vrow">{ic("i-chart")}<b>Checking ownership and equity</b> <span>where your data sources allow</span></div>
-<div class="eo-vrow">{ic("i-funnel")}<b>Ranking the opportunities</b> <span>who is worth a call first</span></div>
-<div class="eo-vrow">{ic("i-doc")}<b>Outreach drafted for your review</b> <span>nothing is sent without you</span></div>{eo_label()}</div>'''
+    vis_chat = dk_laptop(DK["nexus"])
     h = hero("Nexus powers the solutions we build for you.", "Elevate Ops 360 builds the solutions. Nexus is the integration technology that powers them, connecting the AI you already use to your CRM and business systems through permissioned access.", "The technology behind our solutions", vis_chat, ctas=False).replace('</div></div></section>', f'<div class="eo-cta-row"><a class="btn btn-teal" href="{CAL}" data-track="nexus-book">Book a Strategy Call</a><a class="btn btn-ghost-light" href="#how" data-track="nexus-how">See how it works</a></div></div></div></section>', 1) if False else hero("Nexus powers the solutions we build for you.", "Elevate Ops 360 builds the solutions. Nexus is the integration technology that powers them, connecting the AI you already use to your CRM and business systems through permissioned access.", "The technology behind our solutions", vis_chat)
     stats = sec('<div class="eo-nx-strip" style="margin-top:0"><div><b>More than 4,900 business apps</b><span>Nexus connects your AI to your CRM, email, calendar, documents, marketing tools and more.</span></div><div><b>Need just the MCP?</b><span>That works too. Agencies and builders can use Nexus as a standalone MCP server.</span></div><a class="btn btn-gold" href="#mcp-option" data-track="nexus-mcp-strip">See the options</a></div>', "nxd")
     problem = sec(head_sec("The problem", "Your tools do not talk to each other. So you became the messenger.", "You have a CRM, email, a calendar, property data, marketing tools and an AI that is smart enough to help with all of it, except it cannot touch any of it. So every workflow runs through you.") + '''<div class="eo-grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))"><div class="eo-card"><h3>Without Nexus</h3><ol style="margin:8px 0 0 18px;color:var(--eo-slate)"><li>Ask AI to write a follow-up</li><li>Open your CRM and find the contact</li><li>Copy the history</li><li>Paste it into the AI</li><li>Send it yourself</li><li>Update the CRM yourself</li></ol></div><div class="eo-card"><h3>With Nexus</h3><p style="font-style:italic">"Pull this lead, review our history, research the property, draft a follow-up and create my next task."</p><p>One connection, and your AI can read your CRM, research the property, draft the follow-up and set the next task, while you stay focused on clients.</p></div></div>''')
