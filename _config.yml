@@ -6,3 +6,5 @@ defaults:
     values: { layout: "post", author: "Elevate Ops 360" }
 exclude:
   - BLOG.md
+  - site-src
+  - docs
