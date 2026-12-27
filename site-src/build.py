@@ -228,14 +228,14 @@ def home():
     hero_h = re.sub(r'<h1>.*?</h1>', '<h1>Business Technology <em>Built Around You.</em></h1>', hero_h, flags=re.S)
     hero_h = re.sub(r'<p class="lede">.*?</p>', '<p class="lede">Elevate Ops 360 builds custom applications, improves CRM performance, develops lead generation systems and helps teams put AI employees to work. We connect your tools, implement workflows and train your team to use them.</p>', hero_h, flags=re.S)
     hero_h = hero_h.replace('href="#solutions"', 'href="/solutions/"').replace('https://www.elevateops360.com/live/', '/live/')
-    sols = sec(head_sec("Solutions", "Eight ways we help", "Find the problem you are solving. Each solution links to a page with what you get, how it works and what we confirm up front.") + cards([sol_card(x) for x in SOLUTIONS]))
+    sols = sec(head_sec("Solutions", "Eight ways we help", "We build it. We connect it. We implement it. We maintain it. Find the problem you are solving, and each solution links to a page with what you get and how it works.") + cards([sol_card(x) for x in SOLUTIONS]))
     how = sec(head_sec("How we work", "Discover. Design. Build. Test. Train. Support.", "The same careful path on every project, so there are no surprises.") + steps(HOW_STEPS) + '<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-ghost" href="/how-it-works/">See how it works</a></div>', "white")
     tr = sec(head_sec("Training and support", "We do not hand over tools and disappear", "Training for you and your team, written guides, and the support terms we agree on up front.") + cards([
         info_card("i-cap","Training","Individual and team sessions on your CRM, your new tools and connected AI workflows."),
         info_card("i-people","Elevate Academy and Elevate Live","Free learning resources and live sessions from the Elevate Ops 360 team."),
         info_card("i-shield","Agreed support","Support and maintenance terms are written into your agreement.")]) + '<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-ghost" href="/training-support/">Training and support</a></div>', "white")
     schema = {"@context": "https://schema.org", "@type": "Organization", "name": "Elevate Ops 360", "url": SITE, "logo": SITE + "/logo-web.png", "email": EMAIL}
-    body = (hero_h + legacy_sec("services") + '<div class="eo-page">' + sols + '</div>' + legacy_sec("crm-services") + legacy_sec("more-solutions") + legacy_sec("nexus") + legacy_sec("works-with") + legacy_sec("more-how")
+    body = (hero_h + '<div class="eo-page">' + sols + '</div>' + legacy_sec("crm-services") + legacy_sec("more-solutions") + legacy_sec("nexus") + legacy_sec("works-with") + legacy_sec("more-how")
             + '<div class="eo-page">' + tr + cta_band("Let's talk about your business.") + '</div>')
     page("/", "Business Technology Built Around You", "Elevate Ops 360 builds custom applications, improves CRM performance, develops lead generation systems and helps teams put AI employees to work.", body, schema=schema, legacy_css=True, body_class="")
 
