@@ -31,7 +31,7 @@ def header(current=""):
         lis = "".join(f'<li><a href="{h}"{cur(h)}>{t}{("<small>"+d+"</small>") if d else ""}</a></li>' for h, t, d in items)
         return f'<li><button class="eo-drop-btn" type="button" aria-expanded="false" aria-controls="eo-drop-{i}">{label} {CHEV}</button><ul class="eo-drop" id="eo-drop-{i}">{lis}</ul></li>'
     def link(href, label): return f'<li><a href="{href}"{cur(href)}>{label}</a></li>'
-    sol_items = [("/solutions/", "All solutions", "The full Elevate Ops 360 portfolio")] + [(surl(x), x["name"], "") for x in SOLUTIONS]
+    sol_items = [("/solutions/", "All solutions", "The full Elevate Ops 360 portfolio")] + [(surl(x), x["name"], "") for x in SOLUTIONS if x["slug"] != "nexus"]
     acad_items = [("/academy/", "Elevate Academy", "Learning resources and events"), ("/live/", "Elevate Live", "Live training sessions"), ("/training-support/", "Training &amp; Support", "Training for you and your team")]
     co_items = [("/how-it-works/", "How It Works", ""), ("/who-we-work-with/", "Who We Work With", ""), ("/about/", "About", ""), ("/faq/", "FAQ", ""), ("/contact/", "Contact", "")]
     return f'''<header class="eo-chrome eo-header"><div class="eo-wrap"><nav class="eo-nav" aria-label="Primary">
@@ -45,7 +45,7 @@ def header(current=""):
 </nav></div></header>'''
 
 def footer():
-    sol = "".join(f'<li><a href="{surl(s)}">{s["name"]}</a></li>' for s in SOLUTIONS)
+    sol = "".join(f'<li><a href="{surl(s)}">{s["name"]}</a></li>' for s in SOLUTIONS if s["slug"] != "nexus")
     return f'''<footer class="eo-chrome eo-footer"><div class="eo-wrap"><div class="eo-foot-grid">
 <div><a class="eo-brand" href="/" aria-label="Elevate Ops 360 home"><img src="/assets/brand/eo360-mark.svg" alt="" width="46" height="48"><span>Elevate <span>Ops 360</span></span></a><p>{FOOT_LINE}</p></div>
 <div><h3>Solutions</h3><ul>{sol}</ul></div>
