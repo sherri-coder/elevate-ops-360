@@ -227,7 +227,7 @@ def home():
     hero_h = hero_h.replace("Practical solutions for your business", "Elevate Ops 360")
     hero_h = re.sub(r'<h1>.*?</h1>', '<h1>Business Technology <em>Built Around You.</em></h1>', hero_h, flags=re.S)
     hero_h = re.sub(r'<p class="lede">.*?</p>', '<p class="lede">Elevate Ops 360 builds custom applications, improves CRM performance, develops lead generation systems and helps teams put AI employees to work. We connect your tools, implement workflows and train your team to use them.</p>', hero_h, flags=re.S)
-    hero_h = hero_h.replace('href="#solutions"', 'href="/solutions/"')
+    hero_h = hero_h.replace('href="#solutions"', 'href="/solutions/"').replace('https://www.elevateops360.com/live/', '/live/')
     sols = sec(head_sec("Solutions", "Eight ways we help", "Find the problem you are solving. Each solution links to a page with what you get, how it works and what we confirm up front.") + cards([sol_card(x) for x in SOLUTIONS]))
     how = sec(head_sec("How we work", "Discover. Design. Build. Test. Train. Support.", "The same careful path on every project, so there are no surprises.") + steps(HOW_STEPS) + '<div class="eo-cta-row" style="justify-content:center"><a class="btn btn-ghost" href="/how-it-works/">See how it works</a></div>', "white")
     tr = sec(head_sec("Training and support", "We do not hand over tools and disappear", "Training for you and your team, written guides, and the support terms we agree on up front.") + cards([
